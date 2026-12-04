@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RUAH高中物理及地球科學 | 入口分流頁</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="config.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'] },
+          colors: {
+            space: { 950: '#050914', 900: '#0b1224', 800: '#131e38' },
+            physics: { 400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb' },
+            earth: { 400: '#34d399', 500: '#10b981', 600: '#059669' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .cosmic-grid {
+      background-image: radial-gradient(rgba(96, 165, 250, 0.16) 1px, transparent 1px),
+                        radial-gradient(rgba(52, 211, 153, 0.12) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-space-950 dark:text-slate-100 min-h-screen flex flex-col cosmic-grid transition-colors duration-300">
+
+  <!-- 頂部簡潔列 -->
+  <header class="w-full py-4 px-6 flex items-center justify-between max-w-6xl mx-auto">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-physics-600 via-indigo-500 to-earth-500 flex items-center justify-center text-white shadow-lg">
+        <i data-lucide="atom" class="w-6 h-6"></i>
+      </div>
+      <div>
+        <span class="font-extrabold text-base sm:text-lg bg-gradient-to-r from-physics-500 to-earth-500 bg-clip-text text-transparent">
+          RUAH高中物理及地球科學
+        </span>
+      </div>
+    </div>
+    <button onclick="toggleTheme()" title="切換明暗主題" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/80 dark:bg-space-800 hover:border-physics-500 transition">
+      <i id="theme-icon" data-lucide="sun" class="w-4 h-4 text-amber-400"></i>
+    </button>
+  </header>
+
+  <!-- 中央分流主視覺 -->
+  <main class="flex-grow flex items-center justify-center px-4 py-10">
+    <div class="max-w-4xl w-full">
+      <div class="text-center mb-10">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-physics-500/10 border border-physics-500/25 text-physics-600 dark:text-physics-400 text-xs sm:text-sm font-bold mb-4">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>RUAH High School Physics & Earth Science</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 dark:text-white mb-4">
+          歡迎來到 RUAH 科學數位學習基地
+        </h1>
+        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+          請選擇您的身分進入專屬系統。學生可直接進入瀏覽課程講義、互動模擬與提問留言；教師請輸入管理密碼進入後台維護課程與回覆學生提問。
+        </p>
+      </div>
+
+      <!-- 雙入口卡片 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- 學生入口卡片 -->
+        <a href="student.html" class="group relative overflow-hidden bg-white dark:bg-space-900 rounded-3xl border-2 border-slate-200 dark:border-slate-800 hover:border-physics-500 dark:hover:border-physics-400 p-8 shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+          <div class="absolute -right-10 -top-10 w-36 h-36 bg-physics-500/10 rounded-full blur-2xl group-hover:bg-physics-500/20 transition"></div>
+          <div>
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-physics-600 to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-physics-500/30 mb-6 group-hover:scale-105 transition-transform">
+              <i data-lucide="graduation-cap" class="w-8 h-8"></i>
+            </div>
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-physics-500/10 text-physics-600 dark:text-physics-400">免密碼直接進入</span>
+            <h2 class="text-2xl font-black text-slate-900 dark:text-white mt-3 mb-2">我是學生</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+              閱讀物理與地球科學各單元講義、操作 PhET 與天文模擬實驗、追蹤自主學習進度，並在留言板向老師發問。
+            </p>
+          </div>
+          <div class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-2xl bg-physics-600 group-hover:bg-physics-500 text-white font-bold text-sm transition shadow-md">
+            <span>進入學生主頁</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+          </div>
+        </a>
+
+        <!-- 老師入口卡片 -->
+        <button onclick="openTeacherModal()" class="text-left group relative overflow-hidden bg-white dark:bg-space-900 rounded-3xl border-2 border-slate-200 dark:border-slate-800 hover:border-earth-500 dark:hover:border-earth-400 p-8 shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col justify-between">
+          <div class="absolute -right-10 -top-10 w-36 h-36 bg-earth-500/10 rounded-full blur-2xl group-hover:bg-earth-500/20 transition"></div>
+          <div>
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-earth-600 to-teal-600 text-white flex items-center justify-center shadow-lg shadow-earth-500/30 mb-6 group-hover:scale-105 transition-transform">
+              <i data-lucide="shield-check" class="w-8 h-8"></i>
+            </div>
+            <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-earth-500/10 text-earth-600 dark:text-earth-400">需輸入教師管理密碼</span>
+            <h2 class="text-2xl font-black text-slate-900 dark:text-white mt-3 mb-2">我是老師</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+              增刪與編輯課程單元、發佈置頂公告與學習資源、設定或歸零訪客計數器、回覆學生留言與管理防洗版開關。
+            </p>
+          </div>
+          <div class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-2xl bg-earth-600 group-hover:bg-earth-500 text-white font-bold text-sm transition shadow-md">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+            <span>輸入密碼進入老師主頁</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="py-6 text-center text-xs text-slate-500 dark:text-slate-500">
+    © 2026 RUAH高中物理及地球科學教學團隊 · Powered by GitHub Pages & Google Apps Script
+  </footer>
+
+  <!-- 教師密碼驗證彈窗 -->
+  <div id="teacher-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-space-900 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-earth-500/15 text-earth-500 flex items-center justify-center">
+            <i data-lucide="key-round" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">教師身分驗證</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">驗證將透過雲端後端安全比對</p>
+          </div>
+        </div>
+        <button onclick="closeTeacherModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-space-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleTeacherLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">教師管理密碼</label>
+          <input id="teacher-pwd-input" type="password" required autocomplete="current-password"
+            placeholder="請輸入教師密碼..."
+            class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-space-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-earth-500 text-sm" />
+        </div>
+
+        <p id="login-error" class="hidden text-xs font-semibold text-rose-500 bg-rose-500/10 border border-rose-500/20 rounded-xl px-3 py-2"></p>
+
+        <button id="login-submit-btn" type="submit"
+          class="w-full py-3 rounded-xl bg-earth-600 hover:bg-earth-500 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+          <span>驗證並進入管理主頁</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const THEME_KEY = 'RUAH_STUDENT_THEME';
+    const API_URL = (window.RUAH_CONFIG && window.RUAH_CONFIG.API_URL) || '';
+
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'light') document.documentElement.classList.remove('dark');
+      else document.documentElement.classList.add('dark');
+      updateThemeIcon();
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      updateThemeIcon();
+    }
+    function updateThemeIcon() {
+      const icon = document.getElementById('theme-icon');
+      const isDark = document.documentElement.classList.contains('dark');
+      icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+      icon.className = isDark ? 'w-4 h-4 text-amber-400' : 'w-4 h-4 text-slate-700';
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openTeacherModal() {
+      // 若本分頁已驗證過，直接進入
+      if (sessionStorage.getItem('RUAH_TEACHER_TOKEN')) {
+        window.location.href = 'teacher.html';
+        return;
+      }
+      document.getElementById('teacher-modal').classList.remove('hidden');
+      document.getElementById('login-error').classList.add('hidden');
+      setTimeout(() => document.getElementById('teacher-pwd-input').focus(), 50);
+    }
+
+    function closeTeacherModal() {
+      document.getElementById('teacher-modal').classList.add('hidden');
+    }
+
+    async function handleTeacherLogin(e) {
+      e.preventDefault();
+      const pwd = document.getElementById('teacher-pwd-input').value.trim();
+      const errEl = document.getElementById('login-error');
+      const btn = document.getElementById('login-submit-btn');
+
+      if (!API_URL || API_URL.includes('請替換為您的部署ID')) {
+        errEl.textContent = '尚未在 config.js 設定 Google Apps Script 網址，請先完成後端部署。';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.innerHTML = '<span>雲端驗證中...</span>';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'verifyPassword', password: pwd })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          sessionStorage.setItem('RUAH_TEACHER_TOKEN', pwd);
+          window.location.href = 'teacher.html';
+        } else {
+          errEl.textContent = data.error || '密碼錯誤，請再試一次。';
+          errEl.classList.remove('hidden');
+        }
+      } catch (err) {
+        errEl.textContent = '無法連線至雲端驗證伺服器，請檢查網路或 GAS 部署權限是否設為「所有人」。';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>驗證並進入管理主頁</span><i data-lucide="arrow-right" class="w-4 h-4"></i>';
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

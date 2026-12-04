@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>學生學習專區 | RUAH高中物理及地球科學</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="config.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'] },
+          colors: {
+            space: { 950: '#050914', 900: '#0b1224', 800: '#131e38', 700: '#1e2d52' },
+            physics: { 400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' },
+            earth: { 400: '#34d399', 500: '#10b981', 600: '#059669', 700: '#047857' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', 'Noto Sans TC', sans-serif; }
+    .cosmic-grid {
+      background-image: radial-gradient(rgba(59, 130, 246, 0.12) 1px, transparent 1px),
+                        radial-gradient(rgba(16, 185, 129, 0.09) 1px, transparent 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+    .dark .cosmic-grid {
+      background-image: radial-gradient(rgba(96, 165, 250, 0.16) 1px, transparent 1px),
+                        radial-gradient(rgba(52, 211, 153, 0.12) 1px, transparent 1px);
+    }
+    .lecture-content h3 { font-size: 1.25rem; font-weight: 800; margin-top: 1.75rem; margin-bottom: 0.75rem; padding-left: 0.85rem; border-left: 4px solid #3b82f6; }
+    .earth-lecture h3 { border-left-color: #10b981; }
+    .lecture-content p { margin-bottom: 1rem; line-height: 1.85; }
+    .lecture-content ul { list-style-type: disc; padding-left: 1.5rem; margin-bottom: 1.15rem; }
+    .lecture-content li { margin-bottom: 0.5rem; line-height: 1.75; }
+    .formula-box { font-family: 'Courier New', 'Inter', monospace; letter-spacing: 0.03em; }
+    @keyframes pulse-glow { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    .live-dot { animation: pulse-glow 2s infinite; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-space-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- 預設課程資料庫（當雲端尚未寫入或離線時的備援） -->
+  <script id="ruah-default-database" type="application/json">
+{
+  "siteInfo": {
+    "title": "RUAH高中物理及地球科學",
+    "subtitle": "RUAH High School Physics & Earth Science",
+    "bannerDesc": "探索從微觀基本粒子到宏觀星系演化的宇宙奧秘，結合高中物理核心思維與地球科學系統探究的學生專屬數位學習基地。"
+  },
+  "categories": [
+    {
+      "id": "physics-basic",
+      "title": "高中基礎物理",
+      "subject": "physics",
+      "icon": "atom",
+      "description": "建立物理學核心素養，涵蓋科學方法、物質組成、運動學、電磁統一、量子現象與能量守恆。",
+      "units": [
+        {
+          "id": "pb-1",
+          "title": "1. 科學的態度與方法",
+          "summary": "認識科學探究歷程、國際單位制（SI）、因次分析與實驗誤差處理。",
+          "goals": [
+            "理解假說、定律與理論的演進與可證偽性",
+            "熟練 SI 七大基本單位與數量級估算（費米問題）",
+            "區分實驗中的系統誤差與隨機誤差"
+          ],
+          "content": "<h3>一、科學方法與態度</h3><p>科學的核心精神在於<strong>懷疑、實證與理性思辨</strong>。從伽利略的斜面理想實驗到現代大型強子對撞機，物理學透過觀察現象、提出可驗證的假說、設計實驗控制變因，逐步建構出能解釋自然規律的理論模型。</p><h3>二、物理量與國際單位制（SI）</h3><p>國際單位制包含七個基本物理量：<strong>長度（m）、質量（kg）、時間（s）、電流（A）、熱力學溫度（K）、物質的量（mol）、發光強度（cd）</strong>。其餘如速度、加速度、力、能量等皆由基本量組合而成，稱為<strong>導出量</strong>。</p><ul><li><strong>數量級估算</strong>：將物理量寫成科學記號 a × 10ⁿ（其中 1 ≤ a < 10），若 a ≥ √10（約 3.16），則數量級進位為 10ⁿ⁺¹；若 a < 3.16，則數量級為 10ⁿ。</li><li><strong>實驗誤差</strong>：系統誤差（如儀器未歸零）可透過校正消除；隨機誤差可透過多次測量取平均值降低影響。</li></ul>",
+          "formula": "v = Δx / Δt  |  [F] = M · L · T⁻²  |  10⁰·⁵ ≈ 3.16",
+          "resources": [
+            {
+              "label": "PhET 單位換算與測量模擬實驗",
+              "url": "https://phet.colorado.edu/zh_TW/"
+            }
+          ]
+        },
+        {
+          "id": "pb-2",
+          "title": "2. 物質的組成與交互作用",
+          "summary": "從原子的發現歷程、夸克基本粒子模型，到自然界四大基本交互作用力。",
+          "goals": [
+            "掌握湯姆森、拉塞福、查兌克發現電子、原子核與中子的關鍵實驗",
+            "認識夸克模型與強子（質子、中子）的組成結構",
+            "比較重力、電磁力、強力與弱力的特性與作用範圍"
+          ],
+          "content": "<h3>一、原子的結構與探索歷程</h3><p>1897年湯姆森藉由陰極射線管實驗發現<strong>電子</strong>；1911年拉塞福以 α 粒子散射實驗提出<strong>原子核模型</strong>，證實原子絕大部分空間是空的，正電荷與絕大部分質量集中於極小的原子核內（半徑約 10⁻¹⁵ m）；1932年查兌克發現不帶電的<strong>中子</strong>。</p><h3>二、基本粒子與四大基本力</h3><p>質子與中子屬於重子，由<strong>上夸克（u, +2/3e）</strong>與<strong>下夸克（d, -1/3e）</strong>透過強交互作用束縛而成：質子為 <strong>uud</strong>，中子為 <strong>udd</strong>。</p><ul><li><strong>重力</strong>：萬有引力，強度最弱但作用範圍無限遠，主導行星與星系運行。</li><li><strong>電磁力</strong>：電荷間的吸引力與排斥力，主導原子分子結構與日常生活接觸力（正向力、摩擦力、彈力）。</li><li><strong>強交互作用</strong>：束縛夸克與核子（克服原子核內質子間庫侖斥力），作用範圍極短（約 10⁻¹⁵ m）。</li><li><strong>弱交互作用</strong>：主導原子核的 β 衰變與太陽核心核融合的關鍵步驟，作用範圍約 10⁻¹⁸ m。</li></ul>",
+          "formula": "F_g = G(m₁m₂)/r²  |  F_e = k|q₁q₂|/r²  |  質子 = uud, 中子 = udd",
+          "resources": [
+            {
+              "label": "PhET 拉塞福散射模擬實驗",
+              "url": "https://phet.colorado.edu/sims/html/rutherford-scattering/latest/rutherford-scattering_zh_TW.html"
+            }
+          ]
+        },
+        {
+          "id": "pb-3",
+          "title": "3. 物體的運動",
+          "summary": "運動學圖形分析、牛頓三大運動定律、克卜勒行星運動定律與萬有引力。",
+          "goals": [
+            "精準判讀 x-t、v-t、a-t 運動函數圖形的斜率與面積意義",
+            "應用牛頓三大運動定律分析受力系統與慣性現象",
+            "結合萬有引力與圓周運動向心力推導克卜勒第三定律"
+          ],
+          "content": "<h3>一、運動學與圖形斜率面積</h3><p>在直線運動中，<strong>x-t 圖的切線斜率代表瞬時速度</strong>；<strong>v-t 圖的切線斜率代表瞬時加速度，而圖線與時間軸所圍面積代表位移</strong>。</p><h3>二、牛頓三大運動定律</h3><ul><li><strong>第一定律（慣性定律）</strong>：物體若不受外力或合力為零，靜者恆靜，動者恆作等速度直線運動。質量是衡量物體慣性大小的物理量。</li><li><strong>第二定律（運動定律）</strong>：物體的加速度與所受淨外力成正比，與質量成反比（F_net = ma）。</li><li><strong>第三定律（作用力與反作用力）</strong>：大小相等、方向相反、作用在同一直線上，且<strong>分別作用於兩個不同物體上</strong>，彼此不可互相抵銷。</li></ul><h3>三、克卜勒行星運動三定律</h3><p>第一定律（軌道定律）：行星繞太陽公轉軌道為橢圓，太陽位於其中一個焦點。第二定律（等面積定律）：行星與太陽連線在相等時間內掃過相等面積（近日點速率快、遠日點速率慢）。第三定律（週期定律）：所有繞同一中心天體運行的行星，其平均軌道半徑三次方與週期平方比值為定值（R³ / T² = GM / 4π²）。</p>",
+          "formula": "v = v₀ + at  |  Δx = v₀t + ½at²  |  R³ / T² = GM / 4π²",
+          "resources": [
+            {
+              "label": "PhET 力與運動：基礎實驗室",
+              "url": "https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_zh_TW.html"
+            },
+            {
+              "label": "PhET 重力與行星軌道模擬",
+              "url": "https://phet.colorado.edu/sims/html/gravity-and-orbits/latest/gravity-and-orbits_zh_TW.html"
+            }
+          ]
+        },
+        {
+          "id": "pb-4",
+          "title": "4. 電與磁的統一",
+          "summary": "電流磁效應、電磁感應、馬克士威電磁波理論、光的波粒二象性與都卜勒效應。",
+          "goals": [
+            "運用安培右手定則判斷載流直導線與螺線管的磁場方向",
+            "理解法拉第電磁感應與冷次定律之能量守恆本質",
+            "認識電磁波譜、光的干涉繞射與都卜勒效應天文應用"
+          ],
+          "content": "<h3>一、電生磁與磁生電</h3><p>1820年厄斯特發現<strong>電流磁效應</strong>（電生磁）；1831年法拉第發現<strong>電磁感應</strong>（磁生電）：當封閉線圈內的磁通量發生變化時，線圈會產生感應電動勢與感應電流，且感應電流產生的磁場總是<strong>抵抗原磁通量的變化</strong>（冷次定律）。</p><h3>二、馬克士威電磁波理論</h3><p>馬克士威統整電磁學方程式，預測<strong>變化的電場會產生磁場，變化的磁場會產生電場</strong>，兩者互相垂直並以光速 c = 3 × 10⁸ m/s 在真空中傳播，證實光就是一種電磁波。電磁波譜依波長由長至短依序為：無線電波、微波、紅外線、可見光（紅橙黃綠藍靛紫）、紫外線、X射線、γ射線。</p><h3>三、光的波動性與都卜勒效應</h3><p>楊格雙狹縫干涉與單狹縫繞射證實了光的波動性。當波源與觀察者有相對接近或遠離運動時，觀察者測得的頻率會改變，稱為<strong>都卜勒效應</strong>（接近時頻率變高、波長變短稱藍移；遠離時頻率變低、波長變長稱紅移）。</p>",
+          "formula": "c = f · λ = 3 × 10⁸ m/s  |  ε = -N (ΔΦ_B / Δt)",
+          "resources": [
+            {
+              "label": "PhET 法拉第電磁實驗室",
+              "url": "https://phet.colorado.edu/sims/html/faradays-electromagnetic-lab/latest/faradays-electromagnetic-lab_zh_TW.html"
+            }
+          ]
+        },
+        {
+          "id": "pb-5",
+          "title": "5. 量子現象",
+          "summary": "黑體輻射與普朗克量子論、光電效應、波耳氫原子能階與物質波。",
+          "goals": [
+            "解釋光電效應實驗為何支持光的粒子性而非古典波動說",
+            "計算光子能量、金屬功函數與光電子最大動能",
+            "理解原子明線/暗線光譜與電子能階躍遷的關係"
+          ],
+          "content": "<h3>一、光電效應與光量子論</h3><p>1905年愛因斯坦提出<strong>光量子論</strong>，認為光是由一份份能量為 E = hf 的光子所組成。金屬表面電子吸收單一光子能量後，若超過金屬的<strong>功函數（W = hf₀）</strong>，即可逸出成為光電子：</p><ul><li>光電子最大動能 <strong>K_max = hf - W</strong>，僅與<strong>入射光頻率</strong>有關，與光強度無關。</li><li>入射光頻率必須大於或等於截止頻率 f₀ 才能產生光電子；一旦產生，幾乎無時間延遲。</li><li>增加光強度（增加每秒入射光子數目），會增加單位時間逸出的<strong>光電子數量（光電流變大）</strong>。</li></ul><h3>二、原子光譜與波耳原子模型</h3><p>原子內部電子只能存在於特定不連續的<strong>能階</strong>上。當電子由高能階躍遷至低能階時，會釋放出特定頻率的光子（ΔE = E_高 - E_低 = hf），形成明線發射光譜。</p>",
+          "formula": "E = hf = hc / λ  |  K_max = hf - W  |  λ_物質波 = h / p",
+          "resources": [
+            {
+              "label": "PhET 光電效應互動模擬實驗",
+              "url": "https://phet.colorado.edu/sims/html/photoelectric/latest/photoelectric_zh_TW.html"
+            }
+          ]
+        },
+        {
+          "id": "pb-6",
+          "title": "6. 能量",
+          "summary": "功與動能、位能與力學能守恆、熱功當量與能量轉換效率、質能互換與核能。",
+          "goals": [
+            "區分保守力與非保守力作功對力學能的影響",
+            "應用力學能守恆定律解決自由落體、斜面與單擺問題",
+            "理解 E = mc² 與核分裂、核融合的能量來源"
+          ],
+          "content": "<h3>一、力學能守恆定律</h3><p>當系統僅受重力或彈力等<strong>保守力</strong>作功（或非保守力作功總和為零）時，系統的動能（K = ½mv²）與重力位能（U_g = mgh）總和保持不變，即 <strong>K₁ + U₁ = K₂ + U₂</strong>。</p><h3>二、熱能與熱力學定律</h3><p>焦耳的熱功當量實驗證實<strong>熱是能量的一種形式</strong>（1 cal ≈ 4.186 J）。根據熱力學第二定律，能量在轉換過程中總能量守恆，但可用能量品質會逐漸降低（部分能量以廢熱形式散失），因此熱機效率永遠小於 100%。</p><h3>三、質能互換與核能</h3><p>愛因斯坦狹義相對論指出質量與能量可互相轉換：<strong>ΔE = Δm · c²</strong>。無論是重核分裂（如核電廠鈾-235）或輕核融合（如太陽內部氫融合成氦），反應後的總質量皆會減少，虧損的質量轉化為巨大的核能釋放。</p>",
+          "formula": "K = ½mv²  |  U_g = mgh  |  ΔE = Δmc²",
+          "resources": [
+            {
+              "label": "PhET 能量滑板公園（力學能守恆模擬）",
+              "url": "https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_zh_TW.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "physics-elective",
+      "title": "高中選修物理",
+      "subject": "physics",
+      "icon": "activity",
+      "description": "深化進階力學、熱學、波動光學、電磁學與近代物理定量推導，銜接大學理工領域。",
+      "units": [
+        {
+          "id": "pe-1",
+          "title": "選修物理 I：力學一（平面運動與靜力平衡）",
+          "summary": "向量分解運算、平面拋體運動、等速率圓周運動與剛體靜力平衡條件。",
+          "goals": [
+            "熟練二維運動獨立性分析水平拋射與斜向拋射軌跡",
+            "掌握向心加速度與向心力公式推導及圓錐擺應用",
+            "運用合力為零與合力矩為零求解剛體靜力平衡問題"
+          ],
+          "content": "<h3>一、平面拋體運動</h3><p>拋體運動可分解為水平方向的<strong>等速度運動（v_x = v₀ cosθ）</strong>與鉛直方向的<strong>等加速度運動（a_y = -g）</strong>。當仰角 θ = 45° 時，水平射程 R 具有最大值。</p><h3>二、等速率圓周運動</h3><p>物體作等速率圓周運動時，雖然速率不變，但速度方向時刻改變，具有指向圓心的向心加速度 <strong>a_c = v²/R = ω²R = 4π²R/T²</strong>。</p>",
+          "formula": "R = (v₀² sin 2θ) / g  |  a_c = v² / R = ω²R  |  τ = r × F",
+          "resources": [
+            {
+              "label": "PhET 拋體運動實驗室",
+              "url": "https://phet.colorado.edu/sims/html/projectile-motion/latest/projectile-motion_zh_TW.html"
+            }
+          ]
+        },
+        {
+          "id": "pe-2",
+          "title": "選修物理 II：力學二與熱學（動量、轉動與理想氣體）",
+          "summary": "動量守恆、彈性與非彈性碰撞、角動量守恆及理想氣體動力論。",
+          "goals": [
+            "判斷系統動量守恆與角動量守恆的成立條件",
+            "推導並計算一維彈性碰撞後的末速公式",
+            "理解理想氣體方程式 PV = nRT 與氣體分子平均移動動能"
+          ],
+          "content": "<h3>一、動量守恆與碰撞</h3><p>當系統所受合外力為零時，系統總動量 <strong>P = Σmᵢvᵢ</strong> 守恆。一維彈性碰撞中，不僅總動量守恆，系統總動能亦守恆，且兩物體的接近相對速度等於分離相對速度。</p><h3>二、理想氣體動力論</h3><p>單原子理想氣體分子的平均移動動能僅與絕對溫度（K）成正比：<strong>E_k = (3/2) k_B T</strong>，氣體分子方均根速率 v_rms = √(3RT/M)。</p>",
+          "formula": "J = ΔP = FΔt  |  PV = nRT = Nk_B T  |  E_k = (3/2)k_B T",
+          "resources": [
+            {
+              "label": "PhET 碰撞實驗室模擬",
+              "url": "https://phet.colorado.edu/sims/html/collision-lab/latest/collision-lab_zh_TW.html"
+            }
+          ]
+        },
+        {
+          "id": "pe-3",
+          "title": "選修物理 III：波動、光與聲音",
+          "summary": "機械波傳播、駐波與共鳴、幾何光學折射反射、物理光學雙狹縫干涉與單狹縫繞射。",
+          "goals": [
+            "推導繩波波速與兩端固定弦線駐波節點腹點條件",
+            "應用司乃耳定律分析光線折射與全反射臨界角",
+            "計算雙狹縫干涉亮暗紋間距 Δy = Lλ/d"
+          ],
+          "content": "<h3>波動干涉與幾何光學</h3><p>當光線由光密介質（折射率較大）射向光疏介質（折射率較小），且入射角大於臨界角 θ_c（sin θ_c = n₂/n₁）時，會發生<strong>全反射現象</strong>（光纖通訊原理）。在楊格雙狹縫實驗中，相鄰兩亮紋間距為 <strong>Δy = Lλ / d</strong>。</p>",
+          "formula": "n₁ sin θ₁ = n₂ sin θ₂  |  Δy = Lλ / d",
+          "resources": [
+            {
+              "label": "PhET 波動干涉與雙狹縫模擬",
+              "url": "https://phet.colorado.edu/sims/html/wave-interference/latest/wave-interference_zh_TW.html"
+            }
+          ]
+        },
+        {
+          "id": "pe-4",
+          "title": "選修物理 IV & V：電磁現象與量子現象",
+          "summary": "庫侖定律與電位能、直流電路、帶電粒子在磁場中運動、法拉第定律與物質波。",
+          "goals": [
+            "區分電場強度（向量）與電位（純量）的疊加計算",
+            "計算帶電粒子垂直射入均勻磁場的迴旋半徑與週期",
+            "掌握德布羅意物質波波長 λ = h/p 與氫原子能階公式"
+          ],
+          "content": "<h3>帶電粒子在磁場中的迴旋運動</h3><p>帶電粒子垂直射入均勻磁場時，磁力 F = qvB 扮演向心力角色，其迴旋半徑 <strong>R = mv / (qB)</strong>，迴旋週期 <strong>T = 2πm / (qB)</strong> 與粒子速率無關（迴旋加速器基本原理）。</p>",
+          "formula": "F = q(E + v × B)  |  R = mv / (qB)  |  E_n = -13.6 / n² (eV)",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "physics-gsat",
+      "title": "高中物理學測複習",
+      "subject": "physics",
+      "icon": "target",
+      "description": "針對大考中心學測自然科物理考題設計，強化跨章節觀念整合、圖表判讀與探究實作。",
+      "units": [
+        {
+          "id": "pg-1",
+          "title": "學測物理核心觀念與高頻陷阱總整理",
+          "summary": "快速掃描學測必考物理重點：運動學圖形、克卜勒定律、電磁波譜、光電效應與質能互換。",
+          "goals": [
+            "釐清學測最常混淆的觀念陷阱（平衡力 vs 作用力與反作用力）",
+            "熟練星體軌道週期比例與光電效應定性判斷題型"
+          ],
+          "content": "<h3>學測物理五大高頻陷阱提醒</h3><ul><li><strong>平衡力 vs 作用力與反作用力</strong>：平衡力作用在「同一物體」上（例如書本受重力與桌面正向力）；作用力與反作用力必作用在「不同物體」上（例如地球吸書本與書本吸地球）。</li><li><strong>光電效應</strong>：增加光源亮度只會增加「每秒逸出的光電子數」，不會改變單一光電子的最大動能！</li><li><strong>核能計算</strong>：核反應中質量數守恆、原子序守恆，但總靜止質量不守恆（質量虧損 Δm 轉為能量 Δmc²）。</li><li><strong>電磁波速度</strong>：所有電磁波（無線電波、可見光、X射線）在<strong>真空中</strong>波速皆為光速 c。</li></ul>",
+          "formula": "學測必背：E = hf = hc/λ  |  ΔE = Δmc²  |  R³ ∝ T²",
+          "resources": [
+            {
+              "label": "大考中心（CEEC）歷屆學測自然科試題下載",
+              "url": "https://www.ceec.edu.tw/"
+            }
+          ]
+        },
+        {
+          "id": "pg-2",
+          "title": "探究與實作：實驗數據分析與圖表判讀攻略",
+          "summary": "學習控制變因法、線性迴歸斜率意義、變數變換作圖與混合題型作答策略。",
+          "goals": [
+            "從實驗數據表格推導物理量之間的函數關係",
+            "掌握作圖題（座標軸標註、描點、趨勢直線）完整得分要領"
+          ],
+          "content": "<h3>實驗作圖與變數變換斜率判讀</h3><p>在探究實作混合題型中，若兩物理量呈非線性關係（例如單擺週期 T 與擺長 L 滿足 T = 2π√(L/g)），常透過「變數變換」（將縱軸設為 T²、橫軸設為 L）使圖形化為通過原點的直線，進而由<strong>斜率 = 4π²/g</strong> 求得重力加速度 g。</p>",
+          "formula": "T = 2π√(L/g)  ⇒  T² = (4π²/g) · L",
+          "resources": []
+        }
+      ]
+    },
+    {
+      "id": "earth-science",
+      "title": "高中地球科學",
+      "subject": "earth",
+      "icon": "globe",
+      "description": "以地球系統科學為視角，探索宇宙演化、板塊構造、大氣海洋環流、台灣地質與永續發展。",
+      "units": [
+        {
+          "id": "es-1",
+          "title": "1. 地球環境",
+          "summary": "地球四大圈層系統交互作用、早期大氣與海洋演化，以及地球具備生命條件的獨特性。",
+          "goals": [
+            "理解大氣圈、水圈、岩石圈與生物圈的物質與能量交換",
+            "說明地球大氣成分從原始大氣演變至現今富氧大氣的歷程"
+          ],
+          "content": "<h3>一、地球四大圈層與系統觀</h3><p>地球是一個動態平衡的<strong>開放能量、封閉物質</strong>系統。太陽輻射驅動大氣圈與水圈的環流，地球內部熱能驅動岩石圈的板塊運動，四者交互作用孕育出獨特的生物圈。</p><h3>二、大氣與海洋的演化四階段</h3><ul><li><strong>原始大氣</strong>：主要為氫氣（H₂）與氦氣（He），因地球初期引力不足且太陽風吹拂而散逸。</li><li><strong>次生大氣</strong>：火山噴發釋出大量水氣（H₂O）、二氧化碳（CO₂）與氮氣（N₂）。</li><li><strong>海洋形成與固碳</strong>：地表冷卻後水氣凝結成雨形成原始海洋，大量 CO₂ 溶入海水中並與鈣離子沉澱形成碳酸鈣（石灰岩），大幅降低溫室效應。</li><li><strong>氧氣累積</strong>：藍綠菌行光合作用釋放氧氣，先氧化海水中的亞鐵離子形成帶狀鐵礦，之後氧氣進入大氣形成臭氧層，阻擋紫外線使生物得以登陸。</li></ul>",
+          "formula": "CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻",
+          "resources": []
+        },
+        {
+          "id": "es-2",
+          "title": "2. 浩瀚的宇宙",
+          "summary": "天文觀測波段、星等與光度、赫羅圖恆星演化、太陽系結構與大霹靂宇宙膨脹。",
+          "goals": [
+            "區分視星等（m）與絕對星等（M）及距離對亮度的影響",
+            "解讀赫羅圖（H-R Diagram）上主序星、紅巨星與白矮星位置",
+            "認識哈伯定律與宇宙微波背景輻射（CMB）的大霹靂證據"
+          ],
+          "content": "<h3>一、恆星的亮度與星等</h3><p><strong>視星等（m）</strong>代表地球上觀測到的天體明亮程度，每差 1 星等亮度差約 2.512 倍（差 5 星等亮度差 100 倍），數字愈小愈亮。<strong>絕對星等（M）</strong>則是將恆星置於 <strong>10 秒差距（32.6 光年）</strong>處測得的視星等，可直接反映恆星真實的<strong>光度（L）</strong>。</p><h3>二、赫羅圖與恆星演化</h3><p>赫羅圖橫軸為表面溫度（左高右低，光譜型 OBAFGKM），縱軸為光度。約 90% 恆星位於<strong>主序帶</strong>（核心進行氫核融合）。質量越大的主序星溫度越高、光度越亮，但核燃料消耗極快，壽命反而越短。</p><h3>三、大霹靂理論與宇宙膨脹</h3><p>哈伯發現遙遠星系光譜普遍呈現<strong>紅移</strong>，且退行速度與距離成正比（v = H₀d），配合 2.7 K 宇宙微波背景輻射與輕元素豐度，證實宇宙起源於約 138 億年前的大霹靂（Big Bang）。</p>",
+          "formula": "L = 4πR²σT⁴  |  m - M = 5 log(d/10)  |  v = H₀ · d",
+          "resources": [
+            {
+              "label": "NASA 每日一天文圖 (APOD)",
+              "url": "https://apod.nasa.gov/apod/astropix.html"
+            },
+            {
+              "label": "Stellarium 線上星空模擬器",
+              "url": "https://stellarium-web.org/"
+            }
+          ]
+        },
+        {
+          "id": "es-3",
+          "title": "3. 固體的地球",
+          "summary": "地球內部化學與物理分層、地震波特性、大陸漂移、海底擴張與板塊構造學說。",
+          "goals": [
+            "比較 P 波與 S 波傳播速度與介質限制，解釋液態外核的發現",
+            "區分岩石圈與軟流圈的物理性質與深度範圍",
+            "辨識張裂性、聚合性與錯動性板塊邊界的地質特徵"
+          ],
+          "content": "<h3>一、地震波與地球內部結構</h3><p><strong>P 波（縱波）</strong>波速最快，可通過固體、液體與氣體；<strong>S 波（橫波）</strong>波速較慢，<strong>僅能通過固體</strong>。地震波在地下約 2900 公里（古氏不連續面）處 S 波完全消失、P 波速度驟降，證實地球外核為液態。</p><h3>二、三大板塊邊界類型</h3><ul><li><strong>張裂性板塊邊界</strong>：軟流圈熱對流上升處，形成中洋脊（海洋）或裂谷（大陸），具淺源地震與玄武岩質火山活動。</li><li><strong>聚合性板塊邊界</strong>：板塊互相推擠隱沒或碰撞，形成海溝、島弧、褶皺山脈，具有<strong>淺、中、深源地震（班尼奧夫帶）</strong>與安山岩質火山。</li><li><strong>錯動性板塊邊界</strong>：板塊水平錯動（如轉形斷層、聖安德魯斯斷層），多淺源地震，少有火山活動。</li></ul>",
+          "formula": "岩石圈 ＝ 地殼 ＋ 最上部地函（剛性固體，約 0~100 km）",
+          "resources": [
+            {
+              "label": "中央氣象署地震測報中心",
+              "url": "https://scweb.cwa.gov.tw/"
+            }
+          ]
+        },
+        {
+          "id": "es-4",
+          "title": "4. 氣體的地球",
+          "summary": "大氣垂直分層、大氣穩定度與絕熱變化、風向受力平衡（地轉風）與天氣系統。",
+          "goals": [
+            "說明對流層、平流層、中氣層與增溫層的溫度垂直變化原因",
+            "分析氣壓梯度力、科氏力與摩擦力對高空風及地面風的影響",
+            "判讀地面天氣圖上的冷鋒、暖鋒、滯留鋒與高低氣壓"
+          ],
+          "content": "<h3>一、大氣的垂直分層</h3><p>大氣依溫度垂直變化分為四層：<strong>對流層</strong>（熱源來自地表長波輻射，高度越高氣溫越低，天氣現象集中於此）、<strong>平流層</strong>（臭氧吸收紫外線增溫，大氣穩定適合長程客機飛行）、<strong>中氣層</strong>（溫度隨高度遞減至最低）、<strong>增溫層</strong>（吸收高能太陽輻射，包含電離層可反射無線電波）。</p><h3>二、大氣水平運動與風向</h3><p>高空風不受地面摩擦力影響，當<strong>氣壓梯度力</strong>與<strong>科氏力</strong>達到平衡時，風向平行於等壓線吹拂，稱為<strong>地轉風</strong>（北半球高壓順時針向外旋出、低壓逆時針向內旋入）。</p>",
+          "formula": "風速 ∝ 水平氣壓梯度（等壓線愈密集，風速愈強）",
+          "resources": [
+            {
+              "label": "中央氣象署即時天氣圖與雷達回波",
+              "url": "https://www.cwa.gov.tw/V8/C/"
+            }
+          ]
+        },
+        {
+          "id": "es-5",
+          "title": "5. 液體的地球",
+          "summary": "海水溫鹽結構、全球表層洋流與深層溫鹽環流、波浪與潮汐成因、聖嬰現象（ENSO）。",
+          "goals": [
+            "解讀海洋混合層、斜溫層與深水層的垂直剖面",
+            "比較湧升流區與沉降流區的漁業資源差異",
+            "說明聖嬰年與反聖嬰年太平洋東西岸的氣壓、海溫與降雨異常"
+          ],
+          "content": "<h3>一、海水結構與洋流系統</h3><p>表層海洋受風吹拂形成<strong>風吹流</strong>（受科氏力影響形成副熱帶環流）；深層海洋則由溫度與鹽度差異造成的密度差驅動<strong>溫鹽環流</strong>（全球大洋輸送帶），在北大西洋高緯度海域冷卻下沉。</p><h3>二、聖嬰現象（El Niño）</h3><p>正常年份赤道東風強盛，將暖海水推向西太平洋，東太平洋（秘魯外海）有冷海水湧升；<strong>聖嬰年</strong>時赤道東風減弱，西太平洋暖水向東回流，導致秘魯外海湧升流減弱（漁獲銳減、暴雨成災），而西太平洋（印尼、澳洲）則出現乾旱。</p>",
+          "formula": "海水密度 ↑ ⇐ 溫度 ↓ 或 鹽度 ↑",
+          "resources": []
+        },
+        {
+          "id": "es-6",
+          "title": "6. 台灣與世界",
+          "summary": "台灣板塊構造背景、造山運動與三大地質區、台灣四季氣象災害（梅雨、颱風、寒潮）。",
+          "goals": [
+            "指出台灣位於歐亞板塊與菲律賓海板塊的交界帶及雙向隱沒特徵",
+            "認識花東縱谷為兩大板塊的碰撞縫合線",
+            "分析台灣梅雨季滯留鋒面與西北颱的成因與防災重點"
+          ],
+          "content": "<h3>一、台灣的地質構造特色</h3><p>台灣位於<strong>歐亞板塊</strong>與<strong>菲律賓海板塊</strong>的聚合碰撞帶。東北部菲律賓海板塊向北隱沒至歐亞板塊之下（形成琉球海溝與大屯火山群）；南部則是歐亞板塊向東隱沒至菲律賓海板塊之下（形成馬尼拉海溝與綠島、蘭嶼火山島弧）。<strong>花東縱谷</strong>即為兩板塊的碰撞縫合帶。</p><h3>二、台灣的季節天氣特徵</h3><ul><li><strong>春季與梅雨季（5-6月）</strong>：北方冷氣團與太平洋暖濕氣團勢均力敵形成滯留鋒，伴隨西南氣流易致豪雨。</li><li><strong>夏秋季颱風（7-9月）</strong>：西北颱路徑（中心通過基隆與彭佳嶼之間）常引進強勁西北風與海水倒灌。</li></ul>",
+          "formula": "台灣造山運動速率：約 7~8 cm/年（菲律賓海板塊向西北推進）",
+          "resources": [
+            {
+              "label": "經濟部地質調查及礦業管理中心（台灣地質知識服務網）",
+              "url": "https://www.gsmma.gov.tw/"
+            }
+          ]
+        },
+        {
+          "id": "es-7",
+          "title": "7. 永續環境",
+          "summary": "天然災害風險評估、溫室效應與全球暖化、氣候變遷調適與淨零碳排永續發展目標。",
+          "goals": [
+            "辨析溫室氣體吸收地表紅外線長波輻射的機制",
+            "評估海平面上升與極端氣候對台灣海岸與水資源的衝擊",
+            "了解碳中和、再生能源與永續發展（SDGs）行動"
+          ],
+          "content": "<h3>一、溫室效應與全球暖化</h3><p>太陽短波輻射穿透大氣加熱地表，地表向外輻射<strong>紅外線長波輻射</strong>，被大氣中的水氣（H₂O）、二氧化碳（CO₂）、甲烷（CH₄）等溫室氣體吸收並再輻射回地表，維持地球適宜溫度。但工業革命後人為排放過量溫室氣體，造成<strong>強化溫室效應</strong>與全球平均氣溫上升。</p><h3>二、冰川融化與正回饋機制</h3><p>北極海冰融化後，原本高反照率（約 0.8）的冰雪表面變成低反照率（約 0.1）的深色海水，吸收更多太陽輻射並進一步加速升溫，形成<strong>冰反照率正回饋</strong>。</p>",
+          "formula": "反照率（Albedo） = 反射太陽輻射能量 / 入射太陽輻射能量",
+          "resources": [
+            {
+              "label": "環境部氣候變遷署 - 國家溫室氣體排放與調適資訊",
+              "url": "https://www.cca.gov.tw/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "earth-gsat",
+      "title": "高中地球科學學測複習",
+      "subject": "earth",
+      "icon": "compass",
+      "description": "整合天文、地質、氣象、海洋跨單元圖表判讀，掌握最新素養導向與時事防災命題趨勢。",
+      "units": [
+        {
+          "id": "eg-1",
+          "title": "地科跨科整合與核心圖表判讀秘笈",
+          "summary": "精選學測必考五大圖表：赫羅圖、地震波走時曲線、地面天氣圖、海水溫鹽剖面、潮汐預報圖。",
+          "goals": [
+            "30秒內精準判讀天氣圖高低壓風向與鋒面移動",
+            "從地震波 S-P 波到時差估算震央距離與地質剖面相對年代"
+          ],
+          "content": "<h3>學測地科五大必考圖表重點</h3><ul><li><strong>地質剖面圖判讀</strong>：掌握截切定律（被切斷的岩層或斷層較老）與疊置定律（未翻轉地層下老上新）。</li><li><strong>天氣圖判讀</strong>：鋒面永遠位於低氣壓中心延伸出的<strong>氣壓槽線</strong>上，冷鋒後有冷空氣推進（氣溫驟降、風向轉偏北風）。</li><li><strong>潮汐圖判讀</strong>：農曆初一（朔）與十五（望）太陽、地球、月球成一直線，引潮力疊加形成<strong>大潮（潮差最大）</strong>；初七、八（上弦）與廿二、廿三（下弦）形成<strong>小潮</strong>。</li></ul>",
+          "formula": "震央距離 D ≈ k · (t_S - t_P)",
+          "resources": []
+        },
+        {
+          "id": "eg-2",
+          "title": "時事地科與台灣防災科學專題",
+          "summary": "結合近期強震預警原理、極端暴雨、太陽黑子極大期極光觀測等時事命題演練。",
+          "goals": [
+            "解釋地震速報系統利用 P 波比 S 波快與電波比地震波快的時間差",
+            "理解太陽風暴（日冕物質拋射）對地磁與高緯度極光的影響"
+          ],
+          "content": "<h3>地震預警系統科學原理</h3><p>地震發生時，破壞力較小但速度較快的 <strong>P 波（約 6~7 km/s）</strong>先抵達震央附近測站，測站立即透過<strong>電磁波（光速 300,000 km/s）</strong>將訊號傳回中心並發送災防告警細胞簡訊，趕在破壞力大的 <strong>S 波（約 3~4 km/s）</strong>與表面波到達遠處都市前爭取數秒至數十秒的避難時間。</p>",
+          "formula": "預警時間 Δt = (D / v_S) - (D / v_P)",
+          "resources": []
+        }
+      ]
+    }
+  ],
+  "announcements": [
+    {
+      "id": "ann-1",
+      "title": "【歡迎同學】RUAH高中物理及地球科學學生學習網正式啟用！",
+      "category": "課程通知",
+      "date": "2026-12-03",
+      "pinned": true,
+      "content": "歡迎各位同學使用 RUAH 高中物理及地球科學專屬學習網站！本平台收錄高中基礎物理、選修物理、地球科學及學測總複習講義。同學可點擊各單元進入閱讀重點與操作 PhET 互動模擬實驗，並在每個單元底部點擊「標記為已完成學習」，隨時掌握自己的複習進度！"
+    },
+    {
+      "id": "ann-2",
+      "title": "高一基礎物理：第三次段考範圍與光電效應模擬學習單提醒",
+      "category": "實驗提醒",
+      "date": "2026-11-30",
+      "pinned": true,
+      "content": "第三次段考範圍為「第4章 電與磁的統一」至「第5章 量子現象」。請同學務必複習法拉第電磁感應定律與光電效應截止頻率計算，並利用「5. 量子現象」單元內的 PhET 光電效應互動模擬實驗完成線上探究練習。"
+    },
+    {
+      "id": "ann-3",
+      "title": "116學年度學測自然科考前衝刺：跨科圖表判讀重點彙整已更新",
+      "category": "學測資訊",
+      "date": "2026-11-26",
+      "pinned": false,
+      "content": "「高中物理學測複習」與「高中地球科學學測複習」專區已整理完成五大必考圖表與實驗變數變換斜率攻略，歡迎高三同學多加利用進行考前總檢核。"
+    },
+    {
+      "id": "ann-4",
+      "title": "高中地球科學：冬季天文觀測與雙子座流星雨觀賞指南",
+      "category": "課程通知",
+      "date": "2026-11-22",
+      "pinned": false,
+      "content": "雙子座流星雨極大期即將來臨！建議同學先開啟網站中「浩瀚的宇宙」單元所附之 Stellarium 線上星空模擬器，熟悉冬季大三角（天狼星、參宿四、南河三）與輻射點位置，夜間觀星請務必注意保暖。"
+    }
+  ],
+  "resourceLinks": [
+    {
+      "id": "res-1",
+      "category": "物理互動模擬 PhET",
+      "title": "PhET 互動科學模擬實驗室 (繁體中文版)",
+      "description": "美國科羅拉多大學開發，涵蓋力學、電磁學、量子現象、光學與地球科學的免費互動模擬實驗，將抽象公式視覺化。",
+      "url": "https://phet.colorado.edu/zh_TW/",
+      "badge": "物理 / 地科必備"
+    },
+    {
+      "id": "res-2",
+      "category": "地球科學觀測",
+      "title": "交通部中央氣象署 (CWA) 即時天氣與地震資訊",
+      "description": "查詢最新地面天氣圖、衛星雲圖、雷達回波、潮汐預報與台灣區域有感地震報告與震度分布。",
+      "url": "https://www.cwa.gov.tw/V8/C/",
+      "badge": "即時氣象地震"
+    },
+    {
+      "id": "res-3",
+      "category": "地球科學觀測",
+      "title": "NASA 每日一天文圖 (APOD)",
+      "description": "美國太空總署每日精選一張震撼宇宙影像，並由專業天文學家撰寫詳細的天體物理與宇宙學解說。",
+      "url": "https://apod.nasa.gov/apod/astropix.html",
+      "badge": "天文宇宙探索"
+    },
+    {
+      "id": "res-4",
+      "category": "地球科學觀測",
+      "title": "Stellarium Web 線上星象館",
+      "description": "免安裝軟體，直接在瀏覽器模擬任何時間、地點的真實星空、星座連線、深空天體與行星運行軌跡。",
+      "url": "https://stellarium-web.org/",
+      "badge": "線上觀星模擬"
+    },
+    {
+      "id": "res-5",
+      "category": "學測歷屆試題與資源",
+      "title": "大學入學考試中心 (CEEC) 歷屆學測試題庫",
+      "description": "下載歷年學測自然科試題本、參考答案與非選擇題評分原則說明，熟悉大考素養與混合題型。",
+      "url": "https://www.ceec.edu.tw/",
+      "badge": "學測歷屆試題"
+    },
+    {
+      "id": "res-6",
+      "category": "學測歷屆試題與資源",
+      "title": "均一教育平台 / 臺北酷課雲自然科學專區",
+      "description": "提供高中物理與地球科學完整概念教學短片、解題示範與線上自我評量練習題庫。",
+      "url": "https://www.junyiacademy.org/",
+      "badge": "開放教育資源"
+    }
+  ]
+}
+  </script>
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-space-900/90 border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-3 gap-3">
+        <a href="#/" onclick="navigateTo('#/'); return false;" class="flex items-center gap-3 group shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-physics-600 via-indigo-500 to-earth-500 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+            <i data-lucide="atom" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-physics-600 to-earth-600 dark:from-physics-400 dark:to-earth-400 bg-clip-text text-transparent">
+              RUAH高中物理及地球科學
+            </h1>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">學生自主學習專區</p>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold">
+          <button onclick="goHomeSection('top')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-space-800 transition-colors">
+            <i data-lucide="home" class="w-4 h-4 text-physics-500"></i>首頁總覽
+          </button>
+          <button onclick="goHomeSection('courses-section')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-space-800 transition-colors">
+            <i data-lucide="book-open" class="w-4 h-4 text-physics-500"></i>課程教學
+          </button>
+          <button onclick="goHomeSection('announcements-section')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-space-800 transition-colors">
+            <i data-lucide="megaphone" class="w-4 h-4 text-amber-500"></i>公佈欄
+          </button>
+          <button onclick="goHomeSection('resources-section')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-space-800 transition-colors">
+            <i data-lucide="compass" class="w-4 h-4 text-earth-500"></i>資源連結
+          </button>
+          <button onclick="goHomeSection('guestbook-section')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-space-800 transition-colors">
+            <i data-lucide="message-square-text" class="w-4 h-4 text-indigo-500"></i>提問留言板
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <div class="relative hidden xl:block w-52">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="nav-search-input" type="text" oninput="handleSearchInput(this.value)" placeholder="搜尋單元或關鍵字..."
+              class="w-full pl-9 pr-7 py-1.5 rounded-xl bg-slate-100 dark:bg-space-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-physics-500" />
+            <button id="nav-search-clear" onclick="handleSearchInput('')" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <div title="全站累積訪客人次" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-space-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-earth-500 live-dot"></span>
+            <span class="text-slate-500 dark:text-slate-400">訪客</span>
+            <span class="visitor-count-display font-mono font-extrabold text-physics-600 dark:text-physics-400">---</span>
+          </div>
+
+          <a href="index.html" title="返回分流首頁" class="px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-space-800 hover:border-physics-500 text-xs font-bold flex items-center gap-1 transition">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">分流頁</span>
+          </a>
+
+          <button onclick="toggleTheme()" title="切換主題" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-space-800 hover:border-physics-500 transition">
+            <i id="theme-icon" data-lucide="sun" class="w-4 h-4 text-amber-400"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- 手機版導覽 -->
+      <div class="flex lg:hidden items-center justify-around py-2 border-t border-slate-200/70 dark:border-slate-800 text-xs font-semibold">
+        <button onclick="goHomeSection('top')" class="py-1 px-1.5 text-slate-600 dark:text-slate-300">首頁</button>
+        <button onclick="goHomeSection('courses-section')" class="py-1 px-1.5 text-slate-600 dark:text-slate-300">課程</button>
+        <button onclick="goHomeSection('announcements-section')" class="py-1 px-1.5 text-slate-600 dark:text-slate-300">公佈欄</button>
+        <button onclick="goHomeSection('resources-section')" class="py-1 px-1.5 text-slate-600 dark:text-slate-300">資源</button>
+        <button onclick="goHomeSection('guestbook-section')" class="py-1 px-1.5 text-indigo-500 font-bold">留言板</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-root" class="flex-grow cosmic-grid"></main>
+
+  <footer class="bg-white dark:bg-space-900 border-t border-slate-200 dark:border-slate-800 py-10 mt-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <div class="flex items-center justify-center md:justify-start gap-2.5 mb-1.5">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-physics-600 to-earth-500 flex items-center justify-center text-white">
+              <i data-lucide="atom" class="w-4 h-4"></i>
+            </div>
+            <span class="font-extrabold text-base text-slate-800 dark:text-white">RUAH高中物理及地球科學</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">學生自主數位學習平台 · 資料與老師端即時雲端同步</p>
+        </div>
+
+        <div class="flex items-center gap-3 bg-slate-50 dark:bg-space-950 border border-slate-200 dark:border-slate-800 px-5 py-3.5 rounded-2xl shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-physics-500/10 text-physics-500 flex items-center justify-center">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400">全站累積訪客人次</span>
+              <span id="visitor-sync-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-earth-500/15 text-earth-500">雲端同步中</span>
+            </div>
+            <div class="visitor-count-display font-mono text-2xl font-black bg-gradient-to-r from-physics-500 to-earth-500 bg-clip-text text-transparent">---</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    const API_URL = (window.RUAH_CONFIG && window.RUAH_CONFIG.API_URL) || '';
+    const THEME_KEY = 'RUAH_STUDENT_THEME';
+    const PROGRESS_KEY = 'RUAH_STUDENT_COMPLETED_UNITS_V1';
+    const SESSION_VISITED_KEY = 'RUAH_GAS_SESSION_VISITED_V1';
+    const LAST_POST_TIME_KEY = 'RUAH_LAST_MSG_TIME';
+
+    let appData = JSON.parse(document.getElementById('ruah-default-database').textContent);
+    let visitorCount = 0;
+    let messages = [];
+    let guestbookSettings = { guestbookEnabled: true, requireApproval: false };
+    let completedUnits = new Set();
+    let searchQuery = '';
+    let selectedAnnCategory = '全部';
+    let captchaA = 3, captchaB = 4;
+
+    function resetCaptcha() {
+      captchaA = Math.floor(Math.random() * 9) + 1;
+      captchaB = Math.floor(Math.random() * 9) + 1;
+    }
+
+    function loadLocalProgress() {
+      try {
+        const saved = localStorage.getItem(PROGRESS_KEY);
+        if (saved) completedUnits = new Set(JSON.parse(saved));
+      } catch (e) {}
+    }
+
+    function toggleUnitCompleted(unitId) {
+      if (completedUnits.has(unitId)) {
+        completedUnits.delete(unitId);
+        showToast('已取消此單元的完成標記', 'info');
+      } else {
+        completedUnits.add(unitId);
+        showToast('太棒了！已將此單元標記為完成學習 🎉', 'success');
+      }
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(Array.from(completedUnits)));
+      renderCurrentRoute();
+    }
+
+    function getProgressStats() {
+      let total = 0, done = 0;
+      appData.categories.forEach(cat => cat.units.forEach(u => {
+        total++;
+        if (completedUnits.has(u.id)) done++;
+      }));
+      return { total, done, percent: total > 0 ? Math.round((done / total) * 100) : 0 };
+    }
+
+    async function fetchCloudData() {
+      const badge = document.getElementById('visitor-sync-badge');
+      if (!API_URL || API_URL.includes('請替換為您的部署ID')) {
+        if (badge) badge.textContent = '離線預覽模式';
+        updateVisitorDisplays();
+        return;
+      }
+      const isNewSession = !sessionStorage.getItem(SESSION_VISITED_KEY);
+      const url = `${API_URL}?action=getAll&trackVisit=${isNewSession ? '1' : '0'}`;
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.ok) {
+          if (data.courseData && data.courseData.categories) appData = data.courseData;
+          visitorCount = Number(data.visitorCount || 0);
+          messages = Array.isArray(data.messages) ? data.messages : [];
+          if (data.settings) guestbookSettings = data.settings;
+          sessionStorage.setItem(SESSION_VISITED_KEY, '1');
+          if (badge) badge.textContent = '雲端即時同步';
+          renderCurrentRoute();
+          updateVisitorDisplays();
+        }
+      } catch (err) {
+        console.warn('雲端載入失敗，改用內建資料', err);
+        if (badge) badge.textContent = '離線備援模式';
+      }
+    }
+
+    function updateVisitorDisplays() {
+      document.querySelectorAll('.visitor-count-display').forEach(el => {
+        el.textContent = visitorCount.toLocaleString();
+      });
+    }
+
+    // 學生送出留言（強制姓名/暱稱 + 驗證題 + 防連發冷卻）
+    async function submitStudentMessage(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('msg-name');
+      const contentInput = document.getElementById('msg-content');
+      const captchaInput = document.getElementById('msg-captcha');
+      const honeypotInput = document.getElementById('msg-website');
+      const btn = document.getElementById('msg-submit-btn');
+
+      const name = nameInput.value.trim();
+      const content = contentInput.value.trim();
+      const captchaVal = parseInt(captchaInput.value.trim(), 10);
+
+      if (!name) {
+        showToast('請務必填寫您的姓名或暱稱才能留言！', 'error');
+        nameInput.focus();
+        return;
+      }
+      if (content.length < 2) {
+        showToast('留言內容至少需要 2 個字。', 'error');
+        contentInput.focus();
+        return;
+      }
+      if (captchaVal !== captchaA + captchaB) {
+        showToast('算術驗證答案錯誤，請重新計算！', 'error');
+        captchaInput.focus();
+        return;
+      }
+
+      // 前端 30 秒防連發冷卻
+      const lastTime = parseInt(localStorage.getItem(LAST_POST_TIME_KEY) || '0', 10);
+      const diffSec = Math.floor((Date.now() - lastTime) / 1000);
+      if (diffSec < 30) {
+        showToast(`發送過於頻繁，請於 ${30 - diffSec} 秒後再試。`, 'error');
+        return;
+      }
+
+      if (!API_URL || API_URL.includes('請替換為您的部署ID')) {
+        showToast('尚未串接雲端後端，請先設定 config.js。', 'error');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '傳送中...';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'addMessage',
+            name: name,
+            content: content,
+            honeypot: honeypotInput ? honeypotInput.value : ''
+          })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          localStorage.setItem(LAST_POST_TIME_KEY, String(Date.now()));
+          showToast(data.message || '留言成功！', 'success');
+          resetCaptcha();
+          await fetchCloudData();
+        } else {
+          showToast(data.error || '留言失敗', 'error');
+        }
+      } catch (err) {
+        showToast('網路連線失敗，請稍後再試。', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '送出留言';
+      }
+    }
+
+    // 主題與路由
+    function initTheme() {
+      if (localStorage.getItem(THEME_KEY) === 'light') document.documentElement.classList.remove('dark');
+      else document.documentElement.classList.add('dark');
+      updateThemeIcon();
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      updateThemeIcon();
+    }
+    function updateThemeIcon() {
+      const iconEl = document.getElementById('theme-icon');
+      if (!iconEl) return;
+      const isDark = document.documentElement.classList.contains('dark');
+      iconEl.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+      iconEl.className = isDark ? 'w-4 h-4 text-amber-400' : 'w-4 h-4 text-slate-700';
+      if (window.lucide) lucide.createIcons();
+    }
+    function navigateTo(hash) { window.location.hash = hash; }
+    function goHomeSection(sectionId) {
+      const h = window.location.hash || '#/';
+      if (h !== '#/' && h !== '') {
+        window.location.hash = '#/';
+        setTimeout(() => scrollToElement(sectionId), 60);
+      } else scrollToElement(sectionId);
+    }
+    function scrollToElement(sectionId) {
+      if (sectionId === 'top') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderCurrentRoute() {
+      const hash = window.location.hash || '#/';
+      const courseMatch = hash.match(/^#\/course\/([^/]+)\/([^/]+)$/);
+      const categoryMatch = hash.match(/^#\/category\/([^/]+)$/);
+      if (courseMatch) {
+        renderUnitPage(courseMatch[1], courseMatch[2]);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } else if (categoryMatch) {
+        renderCategoryDetailPage(categoryMatch[1]);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } else {
+        renderHomePage();
+      }
+      updateVisitorDisplays();
+      if (window.lucide) lucide.createIcons();
+    }
+    window.addEventListener('hashchange', renderCurrentRoute);
+
+    function renderHomePage() {
+      const root = document.getElementById('app-root');
+      const stats = getProgressStats();
+      const q = searchQuery.trim().toLowerCase();
+      const filteredCategories = appData.categories.map(cat => {
+        if (!q) return cat;
+        const catMatch = cat.title.toLowerCase().includes(q) || cat.description.toLowerCase().includes(q);
+        const unitMatches = cat.units.filter(u =>
+          u.title.toLowerCase().includes(q) || u.summary.toLowerCase().includes(q) ||
+          (u.formula && u.formula.toLowerCase().includes(q)) || (u.content && u.content.toLowerCase().includes(q))
+        );
+        if (catMatch) return cat;
+        return unitMatches.length > 0 ? { ...cat, units: unitMatches } : null;
+      }).filter(Boolean);
+
+      const annCategories = ['全部', '課程通知', '學測資訊', '實驗提醒'];
+      const filteredAnnouncements = appData.announcements
+        .filter(a => selectedAnnCategory === '全部' || a.category === selectedAnnCategory)
+        .sort((a, b) => (a.pinned !== b.pinned ? (a.pinned ? -1 : 1) : new Date(b.date) - new Date(a.date)));
+
+      root.innerHTML = `
+        <!-- Hero -->
+        <section class="relative overflow-hidden border-b border-slate-200 dark:border-slate-800 bg-gradient-to-br from-slate-900 via-space-900 to-indigo-950 text-white py-14 sm:py-18">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs text-physics-400 font-semibold mb-4">
+                <i data-lucide="sparkles" class="w-4 h-4"></i><span>${escapeHTML(appData.siteInfo.subtitle)}</span>
+              </div>
+              <h2 class="text-3xl sm:text-5xl font-black tracking-tight mb-4">${escapeHTML(appData.siteInfo.title)}</h2>
+              <p class="text-slate-300 text-base leading-relaxed mb-7 max-w-2xl">${escapeHTML(appData.siteInfo.bannerDesc)}</p>
+              <div class="flex flex-col sm:flex-row gap-3">
+                <div class="relative flex-grow max-w-lg">
+                  <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                  <input type="text" value="${escapeHTML(searchQuery)}" oninput="handleSearchInput(this.value)"
+                    placeholder="搜尋課程單元、物理定律或地科關鍵字..."
+                    class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-physics-400 text-sm" />
+                </div>
+                <button onclick="scrollToElement('guestbook-section')" class="px-5 py-3.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                  <i data-lucide="message-square-text" class="w-4 h-4"></i>提問留言 (${messages.length})
+                </button>
+              </div>
+            </div>
+            <div class="lg:col-span-4">
+              <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 space-y-5">
+                <div>
+                  <div class="flex items-center justify-between text-xs font-bold text-slate-300 mb-2">
+                    <span class="flex items-center gap-1.5"><i data-lucide="award" class="w-4 h-4 text-amber-400"></i>我的學習進度</span>
+                    <span class="text-amber-300 font-mono">${stats.done} / ${stats.total} (${stats.percent}%)</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-physics-400 to-earth-400 rounded-full transition-all" style="width: ${stats.percent}%"></div>
+                  </div>
+                </div>
+                <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-earth-500/20 text-earth-400 flex items-center justify-center"><i data-lucide="users" class="w-5 h-5"></i></div>
+                    <div>
+                      <div class="text-[11px] text-slate-400">全站累積訪客人次</div>
+                      <div class="visitor-count-display font-mono text-lg font-black text-white">---</div>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-earth-500/20 text-earth-300 text-xs font-bold">學習中</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 課程教學專區 -->
+        <section id="courses-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
+          <div class="mb-8">
+            <div class="flex items-center gap-2 text-physics-500 font-bold text-xs uppercase tracking-wider mb-1">
+              <i data-lucide="graduation-cap" class="w-4 h-4"></i><span>CURRICULUM & LECTURES</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">課程教學專區</h2>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            ${filteredCategories.map(cat => {
+              const isPhysics = cat.subject === 'physics';
+              const catDone = cat.units.filter(u => completedUnits.has(u.id)).length;
+              return `
+                <div class="bg-white dark:bg-space-900 rounded-2xl border border-slate-200 dark:border-slate-800 border-t-4 ${isPhysics ? 'border-t-physics-500' : 'border-t-earth-500'} shadow-sm flex flex-col">
+                  <div class="p-6 pb-4">
+                    <div class="flex items-start justify-between gap-3">
+                      <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${isPhysics ? 'from-physics-600 to-indigo-600' : 'from-earth-600 to-teal-600'} text-white flex items-center justify-center shrink-0">
+                          <i data-lucide="${escapeHTML(cat.icon || 'book-open')}" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                          <div class="flex items-center gap-2 mb-1">
+                            <span class="px-2 py-0.5 rounded-md text-xs font-bold ${isPhysics ? 'bg-physics-500/10 text-physics-500' : 'bg-earth-500/10 text-earth-500'}">${isPhysics ? '物理學科' : '地球科學'}</span>
+                            <span class="text-xs text-slate-400">已完成 ${catDone}/${cat.units.length}</span>
+                          </div>
+                          <h3 class="text-xl font-extrabold"><a href="#/category/${cat.id}" onclick="navigateTo('#/category/${cat.id}'); return false;" class="hover:text-physics-500">${escapeHTML(cat.title)}</a></h3>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm mt-3">${escapeHTML(cat.description)}</p>
+                  </div>
+                  <div class="px-6 pb-6 pt-2 space-y-2">
+                    ${cat.units.map(unit => {
+                      const isDone = completedUnits.has(unit.id);
+                      return `
+                        <a href="#/course/${cat.id}/${unit.id}" onclick="navigateTo('#/course/${cat.id}/${unit.id}'); return false;"
+                          class="group flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-space-950/70 border border-slate-200/70 dark:border-slate-800 hover:border-physics-500 transition">
+                          <div class="flex items-center gap-2.5 min-w-0">
+                            ${isDone ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-earth-500 shrink-0"></i>' : `<span class="w-2 h-2 rounded-full ${isPhysics ? 'bg-physics-500' : 'bg-earth-500'} mx-1 shrink-0"></span>`}
+                            <span class="font-semibold text-sm truncate group-hover:text-physics-500">${escapeHTML(unit.title)}</span>
+                          </div>
+                          <span class="text-xs text-slate-400 shrink-0">${isDone ? '複習' : '進入'} →</span>
+                        </a>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- 公佈欄 -->
+        <section id="announcements-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="bg-white dark:bg-space-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+              <div>
+                <div class="flex items-center gap-2 text-amber-500 font-bold text-xs uppercase mb-1"><i data-lucide="megaphone" class="w-4 h-4"></i><span>ANNOUNCEMENTS</span></div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold">最新公佈欄</h2>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${annCategories.map(c => `
+                  <button onclick="selectedAnnCategory='${c}'; renderHomePage(); lucide.createIcons();"
+                    class="px-3 py-1.5 rounded-xl text-xs font-bold ${selectedAnnCategory === c ? 'bg-amber-500 text-slate-950' : 'bg-slate-100 dark:bg-space-800 text-slate-600 dark:text-slate-300'}">${c}</button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="divide-y divide-slate-200 dark:divide-slate-800">
+              ${filteredAnnouncements.map(ann => `
+                <div class="py-4 first:pt-0 last:pb-0">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      ${ann.pinned ? '<span class="px-2 py-0.5 rounded-md text-xs font-bold bg-amber-500 text-white">置頂</span>' : ''}
+                      <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-physics-500/15 text-physics-500">${escapeHTML(ann.category)}</span>
+                      <span class="font-bold text-base">${escapeHTML(ann.title)}</span>
+                    </div>
+                    <span class="text-xs text-slate-400 font-mono">${escapeHTML(ann.date)}</span>
+                  </div>
+                  <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHTML(ann.content)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- 資源連結 -->
+        <section id="resources-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="mb-6">
+            <div class="flex items-center gap-2 text-earth-500 font-bold text-xs uppercase mb-1"><i data-lucide="compass" class="w-4 h-4"></i><span>RESOURCES</span></div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">精選科學資源連結</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${appData.resourceLinks.map(res => `
+              <div class="bg-white dark:bg-space-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-earth-500/10 text-earth-500">${escapeHTML(res.category)}</span>
+                    <span class="text-[11px] text-slate-400">${escapeHTML(res.badge || '')}</span>
+                  </div>
+                  <h3 class="font-bold text-base mb-2">${escapeHTML(res.title)}</h3>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4">${escapeHTML(res.description)}</p>
+                </div>
+                <a href="${escapeHTML(res.url)}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-slate-100 dark:bg-space-800 hover:bg-earth-600 hover:text-white text-xs sm:text-sm font-bold transition">
+                  前往外部網站 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- 學生提問留言板（學生僅可留言，老師於後台回覆） -->
+        <section id="guestbook-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="bg-white dark:bg-space-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+            <div class="mb-6">
+              <div class="flex items-center gap-2 text-indigo-500 font-bold text-xs uppercase mb-1">
+                <i data-lucide="message-square-text" class="w-4 h-4"></i><span>STUDENT Q&A GUESTBOOK</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold">學生提問留言板</h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                對課程觀念、題目或實驗有疑問嗎？歡迎填寫姓名/暱稱留言提問，老師將會親自回覆顯示於下方。
+              </p>
+            </div>
+
+            ${!guestbookSettings.guestbookEnabled ? `
+              <div class="p-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-300 text-sm font-bold mb-6 flex items-center gap-2">
+                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                <span>老師目前已暫停留言板發佈功能，請稍後再試或於課堂直接詢問。</span>
+              </div>
+            ` : `
+              <form onsubmit="submitStudentMessage(event)" class="bg-slate-50 dark:bg-space-950/70 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 mb-8 space-y-4">
+                ${guestbookSettings.requireApproval ? `
+                  <div class="text-xs font-semibold text-physics-600 dark:text-physics-400 bg-physics-500/10 px-3 py-2 rounded-xl">
+                    ℹ️ 目前為「先審後發」模式，您的留言送出後將於老師審核通過時公開顯示。
+                  </div>
+                ` : ''}
+                <!-- 防機器人隱藏蜜罐欄位 -->
+                <input id="msg-website" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold mb-1.5">姓名 / 暱稱 <span class="text-rose-500">*必填</span></label>
+                    <input id="msg-name" type="text" required maxlength="20" placeholder="例如：高一3班 王小明"
+                      class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-space-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold mb-1.5">防機器人驗證：${captchaA} + ${captchaB} = ? <span class="text-rose-500">*必填</span></label>
+                    <input id="msg-captcha" type="number" required placeholder="請輸入數字答案"
+                      class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-space-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1.5">提問或留言內容 <span class="text-rose-500">*必填（限 500 字內）</span></label>
+                  <textarea id="msg-content" required rows="3" maxlength="500" placeholder="請清楚描述您的問題，例如單元名稱與疑問處..."
+                    class="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-space-900 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                </div>
+                <div class="flex justify-end">
+                  <button id="msg-submit-btn" type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition shadow">
+                    送出留言
+                  </button>
+                </div>
+              </form>
+            `}
+
+            <!-- 留言列表 -->
+            <div class="space-y-4">
+              ${messages.length === 0 ? `
+                <p class="text-center py-8 text-sm text-slate-500">目前尚無留言，成為第一位提問的同學吧！</p>
+              ` : messages.map(m => `
+                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-space-950/60 border border-slate-200 dark:border-slate-800">
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-2">
+                      <span class="w-7 h-7 rounded-full bg-indigo-500/15 text-indigo-500 flex items-center justify-center text-xs font-bold">${escapeHTML(m.name.slice(0,1))}</span>
+                      <span class="font-bold text-sm">${escapeHTML(m.name)}</span>
+                    </div>
+                    <span class="text-xs text-slate-400 font-mono">${escapeHTML(m.createdAt)}</span>
+                  </div>
+                  <p class="text-sm text-slate-700 dark:text-slate-200 whitespace-pre-wrap leading-relaxed pl-9">${escapeHTML(m.content)}</p>
+                  ${m.reply ? `
+                    <div class="mt-3 ml-9 p-4 rounded-xl bg-earth-500/10 border border-earth-500/25">
+                      <div class="flex items-center justify-between text-xs font-bold text-earth-600 dark:text-earth-400 mb-1">
+                        <span class="flex items-center gap-1.5"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i>老師回覆</span>
+                        <span class="font-mono text-slate-400">${escapeHTML(m.repliedAt)}</span>
+                      </div>
+                      <p class="text-sm text-slate-800 dark:text-slate-100 whitespace-pre-wrap leading-relaxed">${escapeHTML(m.reply)}</p>
+                    </div>
+                  ` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderCategoryDetailPage(catId) {
+      const root = document.getElementById('app-root');
+      const cat = appData.categories.find(c => c.id === catId);
+      if (!cat) { navigateTo('#/'); return; }
+      const isPhysics = cat.subject === 'physics';
+      root.innerHTML = `
+        <div class="max-w-5xl mx-auto px-4 py-10">
+          <button onclick="navigateTo('#/')" class="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-physics-500">← 返回首頁</button>
+          <div class="bg-white dark:bg-space-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 mb-6">
+            <h2 class="text-2xl sm:text-3xl font-black">${escapeHTML(cat.title)}</h2>
+            <p class="text-slate-600 dark:text-slate-300 mt-2">${escapeHTML(cat.description)}</p>
+          </div>
+          <div class="space-y-4">
+            ${cat.units.map((u, idx) => `
+              <div class="bg-white dark:bg-space-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span class="text-xs font-bold text-slate-400">單元 ${idx + 1}</span>
+                  <h3 class="text-lg font-bold">${escapeHTML(u.title)}</h3>
+                  <p class="text-sm text-slate-500">${escapeHTML(u.summary)}</p>
+                </div>
+                <a href="#/course/${cat.id}/${u.id}" onclick="navigateTo('#/course/${cat.id}/${u.id}'); return false;"
+                  class="px-4 py-2.5 rounded-xl ${isPhysics ? 'bg-physics-600' : 'bg-earth-600'} text-white text-sm font-bold shrink-0 text-center">閱讀講義 →</a>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderUnitPage(catId, unitId) {
+      const root = document.getElementById('app-root');
+      const cat = appData.categories.find(c => c.id === catId);
+      if (!cat) { navigateTo('#/'); return; }
+      const idx = cat.units.findIndex(u => u.id === unitId);
+      if (idx === -1) { navigateTo('#/'); return; }
+      const unit = cat.units[idx];
+      const prevUnit = idx > 0 ? cat.units[idx - 1] : null;
+      const nextUnit = idx < cat.units.length - 1 ? cat.units[idx + 1] : null;
+      const isPhysics = cat.subject === 'physics';
+      const isDone = completedUnits.has(unit.id);
+
+      root.innerHTML = `
+        <div class="max-w-5xl mx-auto px-4 py-8 sm:py-12">
+          <div class="mb-6 flex items-center gap-2 text-xs sm:text-sm text-slate-500">
+            <a href="#/" onclick="navigateTo('#/'); return false;" class="hover:text-physics-500">首頁</a> /
+            <a href="#/category/${cat.id}" onclick="navigateTo('#/category/${cat.id}'); return false;" class="hover:text-physics-500">${escapeHTML(cat.title)}</a> /
+            <span class="font-bold text-slate-800 dark:text-slate-200">${escapeHTML(unit.title)}</span>
+          </div>
+          <article class="bg-white dark:bg-space-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+            <div class="p-6 sm:p-10 bg-gradient-to-r ${isPhysics ? 'from-slate-900 to-indigo-950' : 'from-slate-900 to-emerald-950'} text-white">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10">${escapeHTML(cat.title)}</span>
+              <h1 class="text-2xl sm:text-4xl font-black mt-3 mb-2">${escapeHTML(unit.title)}</h1>
+              <p class="text-slate-300 text-sm sm:text-base">${escapeHTML(unit.summary)}</p>
+            </div>
+            <div class="p-6 sm:p-10 space-y-8">
+              ${unit.goals && unit.goals.length ? `
+                <div class="p-5 rounded-2xl bg-physics-500/5 border border-physics-500/20">
+                  <h2 class="text-base font-extrabold mb-3">本單元學習目標</h2>
+                  <ul class="space-y-2 text-sm">${unit.goals.map(g => `<li>✓ ${escapeHTML(g)}</li>`).join('')}</ul>
+                </div>` : ''}
+              ${unit.formula ? `
+                <div class="p-5 rounded-2xl bg-slate-900 text-cyan-300 border border-slate-700">
+                  <div class="text-xs font-bold text-slate-400 mb-1">核心公式與定律速覽</div>
+                  <div class="formula-box text-base sm:text-lg font-bold overflow-x-auto">${escapeHTML(unit.formula)}</div>
+                </div>` : ''}
+              <div class="lecture-content ${isPhysics ? '' : 'earth-lecture'} text-base">${unit.content}</div>
+              ${unit.resources && unit.resources.length ? `
+                <div class="pt-6 border-t border-slate-200 dark:border-slate-800">
+                  <h3 class="text-base font-extrabold mb-3">互動實驗與延伸資源</h3>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    ${unit.resources.map(r => `<a href="${escapeHTML(r.url)}" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-slate-50 dark:bg-space-950 border border-slate-200 dark:border-slate-800 hover:border-earth-500 font-bold text-sm flex justify-between"><span>${escapeHTML(r.label)}</span><span>↗</span></a>`).join('')}
+                  </div>
+                </div>` : ''}
+              <div class="pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="text-xs text-slate-500">完成學習後可標記進度（儲存於本機瀏覽器）</div>
+                <button onclick="toggleUnitCompleted('${unit.id}')" class="px-5 py-3 rounded-xl text-sm font-bold ${isDone ? 'bg-earth-600 text-white' : 'border-2 border-earth-500 text-earth-500'}">
+                  ${isDone ? '✓ 已完成學習（點擊取消）' : '標記為已完成學習'}
+                </button>
+              </div>
+            </div>
+          </article>
+          <div class="mt-8 flex justify-between gap-3">
+            ${prevUnit ? `<button onclick="navigateTo('#/course/${cat.id}/${prevUnit.id}')" class="px-4 py-3 rounded-xl bg-white dark:bg-space-900 border border-slate-200 dark:border-slate-800 text-sm font-semibold">← 上一單元</button>` : '<div></div>'}
+            <button onclick="navigateTo('#/')" class="px-5 py-3 rounded-xl bg-slate-200 dark:bg-space-800 text-sm font-bold">返回首頁</button>
+            ${nextUnit ? `<button onclick="navigateTo('#/course/${cat.id}/${nextUnit.id}')" class="px-4 py-3 rounded-xl bg-physics-600 text-white text-sm font-semibold">下一單元 →</button>` : '<div></div>'}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleSearchInput(val) {
+      searchQuery = val;
+      const navInput = document.getElementById('nav-search-input');
+      if (navInput && navInput.value !== val) navInput.value = val;
+      if ((window.location.hash || '#/') !== '#/') window.location.hash = '#/';
+      else { renderHomePage(); lucide.createIcons(); }
+    }
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, type = 'info') {
+      const c = document.getElementById('toast-container');
+      const t = document.createElement('div');
+      const cls = type === 'success' ? 'bg-emerald-950 text-emerald-100 border-emerald-700' : type === 'error' ? 'bg-rose-950 text-rose-100 border-rose-700' : 'bg-slate-900 text-white border-slate-700';
+      t.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-sm font-semibold ${cls}`;
+      t.textContent = msg;
+      c.appendChild(t);
+      setTimeout(() => t.remove(), 3500);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      resetCaptcha();
+      loadLocalProgress();
+      renderCurrentRoute();
+      fetchCloudData();
+    });
+  </script>
+</body>
+</html>
