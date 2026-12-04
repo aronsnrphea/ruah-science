@@ -1,0 +1,3116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>第 3 章 物體的運動 — 互動學習講義與 40 題精選評量</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+
+      /* 2. Shared foundation tokens */
+      --positive: #2b6e52;
+      --positive-bg: #eaf4ef;
+      --warning: #92600a;
+      --warning-bg: #fcf3df;
+      --error-bg: #fdecec;
+      --secondary-bg: #e9f1f4;
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      letter-spacing: var(--heading-tracking);
+    }
+    p { margin: 0; }
+    .prose-col { max-width: 68ch; }
+    .mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      letter-spacing: 0;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .title {
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      line-height: 1.45;
+      max-width: 65ch;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: var(--space-xs);
+    }
+    .subhead {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--secondary-bg);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    /* Cards & Containers */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Navigation strip */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .nav-anchor {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-anchor:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Status KPI Bar */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Section spacing */
+    section.chapter-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+
+    /* Mind Map Layout */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .mindmap-canvas-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .mindmap-svg {
+      width: 100%;
+      height: auto;
+      min-height: 410px;
+      display: block;
+    }
+    .mm-link {
+      fill: none;
+      stroke: var(--outline-variant);
+      stroke-width: 2;
+      transition: stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out);
+    }
+    .mm-link.active {
+      stroke: var(--data-1);
+      stroke-width: 3;
+    }
+    .mm-node {
+      cursor: pointer;
+    }
+    .mm-node rect {
+      fill: var(--surface-container);
+      stroke: var(--outline-variant);
+      stroke-width: 1.5;
+      rx: 6;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+    .mm-node.root rect {
+      fill: var(--primary);
+      stroke: var(--primary);
+    }
+    .mm-node.branch rect {
+      fill: var(--secondary-bg);
+      stroke: var(--secondary);
+      stroke-width: 1.75;
+    }
+    .mm-node.selected rect {
+      fill: var(--primary-container);
+      stroke: var(--outline);
+      stroke-width: 2;
+    }
+    .mm-node text {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      fill: var(--on-surface);
+      pointer-events: none;
+    }
+    .mm-node.root text {
+      fill: var(--on-primary);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .mm-node.selected text {
+      fill: var(--on-primary-container);
+    }
+    .mm-inspector {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .mm-formula-box {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--secondary);
+      overflow-x: auto;
+    }
+
+    /* Card grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      font-weight: 600;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Formula Derivation Stepper */
+    .derivation-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .step-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .step-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .step-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .derivation-stage {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .formula-display {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--data-2);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      overflow-x: auto;
+    }
+
+    /* Interactive Motion Graph Simulator */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .sim-controls {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .control-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 82px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    input[type="number"], select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+    }
+    select { padding-right: var(--space-lg); }
+
+    .sim-charts-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .track-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 110px;
+    }
+    .charts-trio {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .chart-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .chart-svg {
+      width: 100%;
+      height: 180px;
+      display: block;
+    }
+    .chart-gridline {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: 3 3;
+    }
+    .chart-axis {
+      stroke: var(--on-surface);
+      stroke-width: 1.25;
+    }
+    .chart-label {
+      font-family: var(--font-label);
+      font-size: 10px;
+      fill: var(--on-surface-variant);
+    }
+    .readout-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .readout-item {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .readout-item .label {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .readout-item .val {
+      font-family: var(--font-label);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Guided Examples */
+    .example-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .example-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .guide-steps {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .guide-step {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .guide-step.hidden { display: none; }
+
+    /* Quiz Section */
+    .quiz-toolbar {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-card.status-correct { border-left: 4px solid var(--positive); }
+    .quiz-card.status-partial { border-left: 4px solid var(--warning); }
+    .quiz-card.status-wrong { border-left: 4px solid var(--error); }
+
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .quiz-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .tag-type {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .tag-multi {
+      background: var(--warning-bg);
+      color: var(--tertiary);
+    }
+    .quiz-stem {
+      font-weight: 500;
+      line-height: 1.65;
+    }
+    .quiz-figure {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      max-width: 420px;
+      min-height: 150px;
+    }
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .option-btn.selected {
+      background: var(--secondary-bg);
+      box-shadow: inset 0 0 0 2px var(--secondary);
+    }
+    .option-btn.opt-correct {
+      background: var(--positive-bg);
+      box-shadow: inset 0 0 0 2px var(--positive);
+    }
+    .option-btn.opt-wrong {
+      background: var(--error-bg);
+      box-shadow: inset 0 0 0 2px var(--error);
+    }
+    .option-btn.opt-missed {
+      background: var(--warning-bg);
+      box-shadow: inset 0 0 0 2px var(--warning);
+    }
+    .opt-letter {
+      font-family: var(--font-label);
+      font-weight: 700;
+      min-width: 24px;
+      color: var(--secondary);
+    }
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .feedback-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+    .feedback-correct { background: var(--positive-bg); color: var(--positive); }
+    .feedback-partial { background: var(--warning-bg); color: var(--warning); }
+    .feedback-wrong { background: var(--error-bg); color: var(--error); }
+
+    .solution-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .inline-msg {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* Container Query Example */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 540px) {
+      .split-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 539px) {
+      .split-inner {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .mindmap-grid, .sim-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .figure-card, .quiz-card, .sim-controls {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <span class="dossier-pill">物理（全）</span>
+        <span class="dossier-meta">CHAPTER 03 · 互動式概念學習與評量系統</span>
+      </div>
+      <h1 class="title">第 3 章 物體的運動</h1>
+      <p class="standfirst">從亞里斯多德與伽利略的運動思辨出發，結合 $x\text{-}t$、$v\text{-}t$、$a\text{-}t$ 圖形推導、牛頓三大運動定律與天體克卜勒定律，並透過 40 題分層評量即時檢核學習成效。</p>
+
+      <nav class="chapter-nav" aria-label="章節導覽">
+        <a class="nav-anchor" href="#sec-mindmap">01 章節心智圖</a>
+        <a class="nav-anchor" href="#sec-3-1">02 運動的描述 (3-1)</a>
+        <a class="nav-anchor" href="#sec-3-2">03 牛頓運動定律 (3-2)</a>
+        <a class="nav-anchor" href="#sec-3-3">04 天體運動 (3-3)</a>
+        <a class="nav-anchor" href="#sec-quiz">05 互動評量 40 題</a>
+      </nav>
+
+      <div class="kpi-grid">
+        <div class="kpi-tile">
+          <span class="kpi-label">心智圖探索進度</span>
+          <div class="kpi-value mono" id="kpi-mindmap">1 / 13</div>
+          <div class="kpi-sub">點擊概念節點展開核心公式</div>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">評量完成題數</span>
+          <div class="kpi-value mono" id="kpi-answered">0 / 40</div>
+          <div class="kpi-sub" id="kpi-graded-sub">已即時批改 0 題</div>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">即時答對率</span>
+          <div class="kpi-value mono" id="kpi-accuracy">—</div>
+          <div class="kpi-sub" id="kpi-score-sub">總分計算（含多選部分給分）</div>
+        </div>
+        <div class="kpi-tile">
+          <span class="kpi-label">學習紀錄與匯出</span>
+          <div class="btn-group" style="margin-top: var(--space-xs);">
+            <button type="button" class="btn btn-sm" onclick="exportProgress()"><i data-lucide="download" aria-hidden="true" style="width:16px;height:16px;"></i>匯出紀錄</button>
+            <button type="button" class="btn btn-sm" id="reset-all-btn" onclick="handleResetProgress(this)">重設進度</button>
+          </div>
+          <div class="kpi-sub" id="persistence-status">進度自動儲存中</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: MIND MAP -->
+    <section id="sec-mindmap" class="chapter-section">
+      <div>
+        <div class="dossier-bar">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">CONCEPTUAL ARCHITECTURE · 互動式觀念藍圖</span>
+        </div>
+        <h2 class="section-title">全章心智圖：物體運動的描述、原因與天體規律</h2>
+        <p class="prose-col">點選下方心智圖任一節點，即可在右側檢視該概念的核心定義、重要公式與常見迷思提醒，並可一鍵跳轉至對應課程與練習。</p>
+      </div>
+
+      <div class="mindmap-grid">
+        <div class="mindmap-canvas-wrap">
+          <svg class="mindmap-svg" viewBox="0 0 720 450" role="img" aria-label="第 3 章物體的運動心智圖">
+            <!-- Connector paths -->
+            <g id="mm-links">
+              <!-- Root to 3 main branches -->
+              <path id="link-b1" class="mm-link active" d="M 145 225 C 190 225, 190 85, 240 85" />
+              <path id="link-b2" class="mm-link" d="M 145 225 L 240 225" />
+              <path id="link-b3" class="mm-link" d="M 145 225 C 190 225, 190 365, 240 365" />
+
+              <!-- Branch 1 to subnodes -->
+              <path id="link-s1a" class="mm-link" d="M 410 85 C 445 85, 445 35, 480 35" />
+              <path id="link-s1b" class="mm-link" d="M 410 85 C 445 85, 445 85, 480 85" />
+              <path id="link-s1c" class="mm-link" d="M 410 85 C 445 85, 445 135, 480 135" />
+
+              <!-- Branch 2 to subnodes -->
+              <path id="link-s2a" class="mm-link" d="M 410 225 C 445 225, 445 185, 480 185" />
+              <path id="link-s2b" class="mm-link" d="M 410 225 C 445 225, 445 230, 480 230" />
+              <path id="link-s2c" class="mm-link" d="M 410 225 C 445 225, 445 275, 480 275" />
+
+              <!-- Branch 3 to subnodes -->
+              <path id="link-s3a" class="mm-link" d="M 410 365 C 445 365, 445 335, 480 335" />
+              <path id="link-s3b" class="mm-link" d="M 410 365 C 445 365, 445 385, 480 385" />
+              <path id="link-s3c" class="mm-link" d="M 410 365 C 445 365, 445 430, 480 430" />
+            </g>
+
+            <!-- Root -->
+            <g class="mm-node root selected" id="node-root" onclick="selectMindNode('root')" tabindex="0" role="button" aria-label="第 3 章 物體的運動">
+              <rect x="12" y="198" width="136" height="54" />
+              <text x="80" y="222" text-anchor="middle">第 3 章</text>
+              <text x="80" y="240" text-anchor="middle">物體的運動</text>
+            </g>
+
+            <!-- Main Branches -->
+            <g class="mm-node branch" id="node-b1" onclick="selectMindNode('b1')" tabindex="0" role="button" aria-label="3-1 對物體運動的描述">
+              <rect x="240" y="62" width="170" height="46" />
+              <text x="325" y="90" text-anchor="middle">3-1 運動的描述</text>
+            </g>
+            <g class="mm-node branch" id="node-b2" onclick="selectMindNode('b2')" tabindex="0" role="button" aria-label="3-2 牛頓運動定律">
+              <rect x="240" y="202" width="170" height="46" />
+              <text x="325" y="230" text-anchor="middle">3-2 牛頓運動定律</text>
+            </g>
+            <g class="mm-node branch" id="node-b3" onclick="selectMindNode('b3')" tabindex="0" role="button" aria-label="3-3 天體運動">
+              <rect x="240" y="342" width="170" height="46" />
+              <text x="325" y="370" text-anchor="middle">3-3 天體運動</text>
+            </g>
+
+            <!-- Subnodes 3-1 -->
+            <g class="mm-node" id="node-s1a" onclick="selectMindNode('s1a')" tabindex="0" role="button">
+              <rect x="480" y="15" width="224" height="38" />
+              <text x="592" y="39" text-anchor="middle">亞里斯多德 vs 伽利略落體思辨</text>
+            </g>
+            <g class="mm-node" id="node-s1b" onclick="selectMindNode('s1b')" tabindex="0" role="button">
+              <rect x="480" y="65" width="224" height="38" />
+              <text x="592" y="89" text-anchor="middle">運動學名詞與 x-t / v-t / a-t 圖</text>
+            </g>
+            <g class="mm-node" id="node-s1c" onclick="selectMindNode('s1c')" tabindex="0" role="button">
+              <rect x="480" y="115" width="224" height="38" />
+              <text x="592" y="139" text-anchor="middle">等加速直線運動與自由落體</text>
+            </g>
+
+            <!-- Subnodes 3-2 -->
+            <g class="mm-node" id="node-s2a" onclick="selectMindNode('s2a')" tabindex="0" role="button">
+              <rect x="480" y="165" width="224" height="38" />
+              <text x="592" y="189" text-anchor="middle">第一慣性定律 &amp; 第二 F = ma</text>
+            </g>
+            <g class="mm-node" id="node-s2b" onclick="selectMindNode('s2b')" tabindex="0" role="button">
+              <rect x="480" y="210" width="224" height="38" />
+              <text x="592" y="234" text-anchor="middle">第三作用力與反作用力定律</text>
+            </g>
+            <g class="mm-node" id="node-s2c" onclick="selectMindNode('s2c')" tabindex="0" role="button">
+              <rect x="480" y="255" width="224" height="38" />
+              <text x="592" y="279" text-anchor="middle">重力、彈力、正向力與摩擦力</text>
+            </g>
+
+            <!-- Subnodes 3-3 -->
+            <g class="mm-node" id="node-s3a" onclick="selectMindNode('s3a')" tabindex="0" role="button">
+              <rect x="480" y="315" width="224" height="38" />
+              <text x="592" y="339" text-anchor="middle">地心說 → 日心說 → 第谷觀測</text>
+            </g>
+            <g class="mm-node" id="node-s3b" onclick="selectMindNode('s3b')" tabindex="0" role="button">
+              <rect x="480" y="365" width="224" height="38" />
+              <text x="592" y="389" text-anchor="middle">克卜勒行星三大運動定律</text>
+            </g>
+            <g class="mm-node" id="node-s3c" onclick="selectMindNode('s3c')" tabindex="0" role="button">
+              <rect x="480" y="410" width="224" height="38" />
+              <text x="592" y="434" text-anchor="middle">歸納法 vs 牛頓萬有引力演繹法</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="mm-inspector" id="mm-inspector">
+          <div class="dossier-bar" style="margin-bottom: 0;">
+            <span class="dossier-pill" id="mm-tag">全章架構</span>
+            <span class="dossier-meta" id="mm-code">ROOT NODE</span>
+          </div>
+          <h3 class="subhead" id="mm-title">第 3 章 物體的運動</h3>
+          <p id="mm-desc">本章建立經典力學的核心架構：先學會精確「描述」運動（位置、速度、加速度與圖形），再探討改變運動的「原因」（牛頓三大定律與常見接觸力/超距力），最後將地面力學延伸至「天體運動」，連結克卜勒定律與萬有引力。</p>
+          <div class="mm-formula-box" id="mm-formula">$$F = ma \quad \Longleftrightarrow \quad \frac{R^3}{T^2} = \text{定值}$$</div>
+          <div id="mm-tip" class="aside-box">
+            <strong>學習要領：</strong>先分清純量（路徑長、速率）與向量（位移、速度、加速度、力），再透過 $v\text{-}t$ 圖面積與斜率貫穿公式。
+          </div>
+          <div>
+            <a class="btn btn-primary" id="mm-jump" href="#sec-3-1">前往課程重點整理</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 3-1 -->
+    <section id="sec-3-1" class="chapter-section">
+      <div>
+        <div class="dossier-bar">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">SECTION 3-1 · 運動學描述、圖形解析與等加速公式</span>
+        </div>
+        <h2 class="section-title">3-1 對物體運動的描述</h2>
+        <p class="prose-col">運動是指物體相對於參考點的位置隨時間變化。理解運動的關鍵在於區分「幾何路徑」與「向量改變量」，並能讀懂 $x\text{-}t$、$v\text{-}t$、$a\text{-}t$ 圖形中的斜率與面積意義。</p>
+      </div>
+
+      <!-- Aristotle vs Galileo -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>比較維度</th>
+              <th>亞里斯多德（古希臘）</th>
+              <th>伽利略（近代科學實驗與思辨）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>運動分類與原因</strong></td>
+              <td>分「自然運動」（土水向下、火氣向上，天體等速圓周）與「強制運動」。主張<strong>力是維持物體持續運動的原因</strong>，外力停止物體即靜止。</td>
+              <td>透過光滑斜面思想實驗推翻亞氏觀點，指出物體靜止是因為<strong>摩擦力</strong>存在；若無外力干擾，物體將維持原運動狀態（慣性概念雛形）。</td>
+            </tr>
+            <tr>
+              <td><strong>自由落體規律</strong></td>
+              <td>重性愈大的物體掉落得愈快（如大石塊比小石頭落得快）。</td>
+              <td>忽略空氣阻力時，所有物體自由落下皆具<strong>相同重力加速度</strong>；速度與落下<strong>時間</strong>成正比（非距離），等時間間隔所走距離呈 $1:3:5:7\dots$ 奇數比。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Kinematics Terms -->
+      <div class="card-grid">
+        <div class="figure-card">
+          <span class="index-num">向量 vs 純量</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">位移 $\Delta x$ 與路徑長 $l$</h3>
+          <p><strong>位移</strong>：$\Delta x = x - x_0$，由初位置指向末位置的有向線段，與過程無關（向量）。</p>
+          <p style="margin-top: var(--space-xs);"><strong>路徑長</strong>：$l$ 為運動軌跡總長度（純量）。恆有 $l \ge |\Delta x|$，僅在直線無折返時等號成立。</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">位置變化率</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">速度與速率</h3>
+          <p><strong>平均速度</strong>：$\bar{v} = \frac{\Delta x}{\Delta t} = \frac{x - x_0}{t - t_0}$（方向同 $\Delta x$）。</p>
+          <p style="margin-top: var(--space-xs);"><strong>平均速率</strong>：$\frac{l}{\Delta t}$（純量）。<strong>瞬時速度</strong>：$v = \lim_{\Delta t \to 0}\frac{\Delta x}{\Delta t}$，即 $x\text{-}t$ 圖切線斜率。</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">速度變化率</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">加速度 $a$</h3>
+          <p><strong>平均加速度</strong>：$\bar{a} = \frac{\Delta v}{\Delta t} = \frac{v - v_0}{t - t_0}$。</p>
+          <p style="margin-top: var(--space-xs);"><strong>方向判斷</strong>：當 $v$ 與 $a$ 同向時速率增加；當 $v$ 與 $a$ 反向時速率減少（減速），切勿誤認「負加速度必減速」。</p>
+        </div>
+      </div>
+
+      <!-- Graph Meaning Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>物理意義</th>
+              <th>位置對時間圖 ($x\text{-}t$)</th>
+              <th>速度對時間圖 ($v\text{-}t$)</th>
+              <th>加速度對時間圖 ($a\text{-}t$)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>割線斜率</strong></td>
+              <td>兩點間的<strong>平均速度</strong> $\frac{\Delta x}{\Delta t}$</td>
+              <td>兩點間的<strong>平均加速度</strong> $\frac{\Delta v}{\Delta t}$</td>
+              <td>（高中階段不討論）</td>
+            </tr>
+            <tr>
+              <td><strong>切線斜率</strong></td>
+              <td>該時刻的<strong>瞬時速度</strong> $v$</td>
+              <td>該時刻的<strong>瞬時加速度</strong> $a$</td>
+              <td>（高中階段不討論）</td>
+            </tr>
+            <tr>
+              <td><strong>與 $t$ 軸包圍面積</strong></td>
+              <td>（無直接物理意義）</td>
+              <td>時距內的<strong>位移 $\Delta x$</strong>（$t$ 軸上方為正，下方為負；面積絕對值和為路徑長）</td>
+              <td>時距內的<strong>速度變化量 $\Delta v$</strong>（$t$ 軸上方為正，下方為負）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Derivation: Uniformly Accelerated Motion -->
+      <div class="derivation-box">
+        <div class="dossier-bar" style="margin-bottom: 0;">
+          <span class="dossier-pill">公式推導</span>
+          <span class="dossier-meta">從 v-t 圖斜率與面積推導等加速直線運動三大公式</span>
+        </div>
+        <div class="step-pills" id="kin-step-pills" role="tablist" aria-label="等加速運動推導步驟">
+          <button type="button" class="step-pill active" onclick="showKinDerivation(0, this)">步驟 1：斜率求末速</button>
+          <button type="button" class="step-pill" onclick="showKinDerivation(1, this)">步驟 2：面積求位移</button>
+          <button type="button" class="step-pill" onclick="showKinDerivation(2, this)">步驟 3：消去時間 t</button>
+          <button type="button" class="step-pill" onclick="showKinDerivation(3, this)">步驟 4：自由落體特例</button>
+        </div>
+        <div class="derivation-stage" id="kin-derivation-stage">
+          <h4 class="subhead" style="margin-bottom: 0;">步驟 1：由等加速定義（v-t 圖斜率為定值 a）推導速度公式</h4>
+          <p>設物體在 $t = 0$ 時初速度為 $v_0$，經時間 $t$ 後速度變為 $v$，作等加速度 $a$ 運動。在 $v\text{-}t$ 圖中，直線斜率等於加速度 $a$：</p>
+          <div class="formula-display">$$a = \frac{\Delta v}{\Delta t} = \frac{v - v_0}{t - 0} \implies v = v_0 + at$$</div>
+          <p><strong>物理直覺：</strong>每經過 $1$ 秒，速度均勻改變 $a$；經 $t$ 秒共改變 $at$。</p>
+        </div>
+      </div>
+
+      <!-- Interactive Motion Graph Simulator -->
+      <div class="figure-card">
+        <div class="dossier-bar">
+          <span class="dossier-pill">互動圖表實驗室</span>
+          <span class="dossier-meta">同步觀察 x-t、v-t、a-t 圖形、切線斜率與曲線下面積</span>
+        </div>
+        <div class="sim-layout">
+          <div class="sim-controls">
+            <div class="control-field">
+              <label class="control-label" for="sim-preset">預設運動情境</label>
+              <select id="sim-preset" onchange="applySimPreset(this.value)">
+                <option value="custom">自訂參數實驗</option>
+                <option value="uniform">等速運動 (v0 = 6, a = 0)</option>
+                <option value="accel" selected>靜止出發等加速 (v0 = 0, a = 3)</option>
+                <option value="brake">煞車減速折返 (v0 = 12, a = -4)</option>
+                <option value="freefall">自由落體向下 (x0 = 0, v0 = 0, a = 9.8)</option>
+              </select>
+            </div>
+
+            <div class="control-field">
+              <label class="control-label" for="input-x0">初位置 $x_0$ (m)</label>
+              <div class="dual-input-row">
+                <input type="range" id="slider-x0" min="-20" max="20" step="1" value="0" oninput="syncX0FromSlider(this.value)">
+                <input type="number" id="input-x0" min="-20" max="20" step="1" value="0" oninput="syncX0FromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-field">
+              <label class="control-label" for="input-v0">初速度 $v_0$ (m/s)</label>
+              <div class="dual-input-row">
+                <input type="range" id="slider-v0" min="-15" max="15" step="1" value="0" oninput="syncV0FromSlider(this.value)">
+                <input type="number" id="input-v0" min="-15" max="15" step="1" value="0" oninput="syncV0FromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-field">
+              <label class="control-label" for="input-a">等加速度 $a$ (m/s²)</label>
+              <div class="dual-input-row">
+                <input type="range" id="slider-a" min="-10" max="10" step="0.5" value="3" oninput="syncAFromSlider(this.value)">
+                <input type="number" id="input-a" min="-10" max="10" step="0.5" value="3" oninput="syncAFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="control-field">
+              <label class="control-label" for="input-t">觀測時刻 $t$ (s)</label>
+              <div class="dual-input-row">
+                <input type="range" id="slider-t" min="0" max="6" step="0.1" value="4" oninput="syncTFromSlider(this.value)">
+                <input type="number" id="input-t" min="0" max="6" step="0.1" value="4" oninput="syncTFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="btn-group">
+              <button type="button" class="btn btn-primary" id="sim-play-btn" onclick="toggleSimPlay()"><i data-lucide="play" aria-hidden="true" style="width:16px;height:16px;"></i><span id="sim-play-label">播放運動動畫</span></button>
+              <button type="button" class="btn" onclick="resetSimTime()"><i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i>時間歸零</button>
+            </div>
+          </div>
+
+          <div class="sim-charts-panel">
+            <!-- Particle Track -->
+            <div class="track-card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs);">
+                <span class="mono" style="font-size: var(--label-size); color: var(--on-surface-variant);">質點一維直線軌跡 ($-40\text{ m} \sim +80\text{ m}$)</span>
+                <span class="mono" id="sim-status-label" style="font-size: var(--label-size); color: var(--secondary); font-weight: 600;">正向加速中</span>
+              </div>
+              <svg id="sim-track-svg" viewBox="0 0 600 62" style="width: 100%; height: 62px; display: block;" aria-label="質點一維運動軌跡"></svg>
+            </div>
+
+            <!-- Readouts -->
+            <div class="readout-strip">
+              <div class="readout-item">
+                <span class="label">位置 x(t)</span>
+                <span class="val" id="ro-x">24.0 m</span>
+              </div>
+              <div class="readout-item">
+                <span class="label">位移 Δx (v-t 面積)</span>
+                <span class="val" id="ro-dx">+24.0 m</span>
+              </div>
+              <div class="readout-item">
+                <span class="label">瞬時速度 v(t)</span>
+                <span class="val" id="ro-v">+12.0 m/s</span>
+              </div>
+              <div class="readout-item">
+                <span class="label">速度變化 Δv (a-t 面積)</span>
+                <span class="val" id="ro-dv">+12.0 m/s</span>
+              </div>
+            </div>
+
+            <!-- 3 synchronized charts -->
+            <div class="charts-trio">
+              <div class="chart-box">
+                <span class="mono" style="font-weight: 600; font-size: 0.875rem;">位置-時間圖 ($x\text{-}t$)</span>
+                <span class="mono" style="font-size: 0.75rem; color: var(--on-surface-variant);">切線斜率 = 瞬時速度 $v$</span>
+                <svg id="chart-xt" class="chart-svg" viewBox="0 0 260 180"></svg>
+              </div>
+              <div class="chart-box">
+                <span class="mono" style="font-weight: 600; font-size: 0.875rem;">速度-時間圖 ($v\text{-}t$)</span>
+                <span class="mono" style="font-size: 0.75rem; color: var(--on-surface-variant);">斜率 = $a$，塗色面積 = $\Delta x$</span>
+                <svg id="chart-vt" class="chart-svg" viewBox="0 0 260 180"></svg>
+              </div>
+              <div class="chart-box">
+                <span class="mono" style="font-weight: 600; font-size: 0.875rem;">加速度-時間圖 ($a\text{-}t$)</span>
+                <span class="mono" style="font-size: 0.75rem; color: var(--on-surface-variant);">塗色面積 = 速度變化 $\Delta v$</span>
+                <svg id="chart-at" class="chart-svg" viewBox="0 0 260 180"></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-1 Guided Examples -->
+      <div class="two-col">
+        <article class="example-card">
+          <div class="example-header">
+            <div>
+              <span class="index-num">範例 1</span>
+              <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: 0;">折返直線運動之位移、路徑長與平均加速度</h3>
+            </div>
+            <button type="button" class="btn btn-sm" onclick="revealNextStep('ex1')">顯示下一步提示</button>
+          </div>
+          <p>一質點在 $t=0$ 由靜止自 $A$ 點（$x=+2\text{ cm}$）向左移動，$t=3\text{ s}$ 到達 $B$ 點（$x=-4\text{ cm}$）反轉，$t=5\text{ s}$ 向右經過 $C$ 點（$x=0\text{ cm}$），此時瞬時速度為 $10\text{ cm/s}$。求 $t=0\sim 5\text{ s}$ 的：(1) 位移與路徑長；(2) 平均速度與平均速率；(3) 平均加速度。</p>
+          <div class="guide-steps" id="ex1-steps">
+            <div class="guide-step"><strong>引導關鍵：</strong>區分「向量」看初末位置、「純量」看軌跡總長；平均加速度只需初末瞬時速度。</div>
+            <div class="guide-step hidden"><strong>步驟 1（位移與路徑長）：</strong>位移 $\Delta x = x_{\text{末}} - x_{\text{初}} = 0 - 2 = -2\text{ cm}$；折返點在 $B(-4)$，故路徑長 $l = |(-4)-2| + |0-(-4)| = 6 + 4 = 10\text{ cm}$。</div>
+            <div class="guide-step hidden"><strong>步驟 2（平均速度與速率）：</strong>平均速度 $\bar{v} = \frac{\Delta x}{\Delta t} = \frac{-2}{5} = -0.4\text{ cm/s}$；平均速率 $= \frac{l}{\Delta t} = \frac{10}{5} = 2\text{ cm/s}$。</div>
+            <div class="guide-step hidden"><strong>步驟 3（平均加速度）：</strong>$t=0$ 靜止 ($v_0=0$)，$t=5\text{ s}$ 速度 $v = +10\text{ cm/s}$，故 $\bar{a} = \frac{10 - 0}{5} = +2\text{ cm/s}^2$。</div>
+          </div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-header">
+            <div>
+              <span class="index-num">範例 2</span>
+              <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: 0;">等加速減速與煞車最大位移</h3>
+            </div>
+            <button type="button" class="btn btn-sm" onclick="revealNextStep('ex2')">顯示下一步提示</button>
+          </div>
+          <p>一質點作等加速直線運動，$t=0$ 時從 $x=5\text{ m}$ 以初速 $v_0 = 20\text{ m/s}$ 朝 $+x$ 方向移動，加速度大小為 $4\text{ m/s}^2$ 朝 $-x$ 方向（$a = -4\text{ m/s}^2$）。求：(1) $t=3\text{ s}$ 時的速度與位置坐標；(2) 朝 $+x$ 方向移動的最大位移。</p>
+          <div class="guide-steps" id="ex2-steps">
+            <div class="guide-step"><strong>引導關鍵：</strong>先訂方向正負號（$+x$ 為正，故 $v_0=+20, a=-4$）；最大位移發生在「折返瞬間」，此時瞬時速度 $v = 0$。</div>
+            <div class="guide-step hidden"><strong>步驟 1（$t=3\text{ s}$ 速度）：</strong>$v = v_0 + at = 20 + (-4)\times 3 = 8\text{ m/s}$。</div>
+            <div class="guide-step hidden"><strong>步驟 2（$t=3\text{ s}$ 位置）：</strong>$\Delta x = v_0 t + \frac{1}{2}at^2 = 20(3) + \frac{1}{2}(-4)(3^2) = 60 - 18 = 42\text{ m}$，末位置 $x = 5 + 42 = 47\text{ m}$。</div>
+            <div class="guide-step hidden"><strong>步驟 3（最大位移）：</strong>代 $v^2 = v_0^2 + 2a\Delta x \implies 0 = 20^2 + 2(-4)\Delta x \implies \Delta x = \frac{400}{8} = 50\text{ m}$。</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 3-2 -->
+    <section id="sec-3-2" class="chapter-section">
+      <div>
+        <div class="dossier-bar">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">SECTION 3-2 · 牛頓三大運動定律與日常生活常見的力</span>
+        </div>
+        <h2 class="section-title">3-2 牛頓運動定律—運動的原因</h2>
+        <p class="prose-col">伽利略與笛卡兒提出運動「狀態」後，牛頓於 1686 年提出力學三大定律，闡明物體不受力時的慣性、合力如何產生加速度，以及受力必成雙成對的交互作用本質。</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="figure-card">
+          <span class="index-num">第一定律</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">慣性定律</h3>
+          <p>物體不受外力或所受合力為零時，靜者恆靜，動者恆沿直線作等速運動。質量愈大，慣性愈大（運動狀態愈難改變）。</p>
+          <div class="aside-box" style="margin-top: var(--space-sm); padding: var(--space-sm);">
+            <strong>生活實例：</strong>拍打衣服去塵、急煞車人向前傾、等速飛行飛機投下炸彈（不計阻力）恆在飛機正下方。
+          </div>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">第二定律</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">運動定律 ($F = ma$)</h3>
+          <p>合力不為零時，物體產生沿合力方向的加速度：$a$ 與合力 $F$ 成正比，與質量 $m$ 成反比。</p>
+          <div class="formula-display" style="margin-top: var(--space-sm);">$$F_{\text{合}} = ma = m\frac{\Delta v}{\Delta t}$$</div>
+          <p style="margin-top: var(--space-xs); font-size: 0.875rem;">單位：$1\text{ N} = 1\text{ kg}\cdot\text{m/s}^2$；$1\text{ kgw} = 9.8\text{ N}$。</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">第三定律</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">作用力與反作用力</h3>
+          <p>兩物體交互作用時，作用力與反作用力<strong>量值相等、方向相反、同時發生與消失、作用在同一直線上的不同物體</strong>。</p>
+          <div class="aside-box" style="margin-top: var(--space-sm); padding: var(--space-sm);">
+            <strong>重要區別：</strong>因作用在「不同物體」上，故<strong>不可互相抵銷</strong>！兩力平衡則是作用在「同一物體」上。
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Derivation: F = ma & Applications -->
+      <div class="derivation-box">
+        <div class="dossier-bar" style="margin-bottom: 0;">
+          <span class="dossier-pill">公式推導</span>
+          <span class="dossier-meta">牛頓第二運動定律 F=ma 的實驗比例建立與力學應用推導</span>
+        </div>
+        <div class="step-pills" id="dyn-step-pills" role="tablist" aria-label="牛頓第二定律推導步驟">
+          <button type="button" class="step-pill active" onclick="showDynDerivation(0, this)">步驟 1：比例律建立 F=ma</button>
+          <button type="button" class="step-pill" onclick="showDynDerivation(1, this)">步驟 2：電梯視重與失重</button>
+          <button type="button" class="step-pill" onclick="showDynDerivation(2, this)">步驟 3：重力與萬有引力結合</button>
+          <button type="button" class="step-pill" onclick="showDynDerivation(3, this)">步驟 4：行星向心力平方反比</button>
+        </div>
+        <div class="derivation-stage" id="dyn-derivation-stage">
+          <h4 class="subhead" style="margin-bottom: 0;">步驟 1：由控制變因實驗歸納出 $F_{\text{合}} = ma$</h4>
+          <p>實驗發現：(1) 同一質量 $m$ 下，加速度 $a$ 與所受合力 $F$ 成正比（$a \propto F$）；(2) 相同合力 $F$ 下，加速度 $a$ 與質量 $m$ 成反比（$a \propto \frac{1}{m}$）。合併寫為：</p>
+          <div class="formula-display">$$a \propto \frac{F}{m} \implies F = k \cdot ma \xrightarrow{\text{定義 } 1\text{ N} = 1\text{ kg}\cdot\text{m/s}^2,\; k=1} F_{\text{合}} = ma$$</div>
+          <p><strong>動量變化視角：</strong>代回 $a = \frac{\Delta v}{\Delta t}$，可得平均作用力 $F = m\frac{\Delta v}{\Delta t}$，表示「受力時間愈短、速度變化量愈大，平均衝擊力愈強」。</p>
+        </div>
+      </div>
+
+      <!-- Common Forces & Interactive Friction Simulator -->
+      <div class="two-col">
+        <div class="figure-card">
+          <div class="dossier-bar">
+            <span class="dossier-pill">常見的力</span>
+            <span class="dossier-meta">重力、正向力、彈力、摩擦力</span>
+          </div>
+          <div style="display: grid; gap: var(--space-md);">
+            <div>
+              <strong>1. 重力 ($W = mg$)：</strong>地球對物體的萬有引力，方向指向地心。不同星球 $g$ 不同，同一物體質量不變但重量改變。
+            </div>
+            <div>
+              <strong>2. 正向力 ($N$)：</strong>接觸面垂直擠壓之力（本質為電磁力）。電梯中：向上加速 $N = m(g+a)$（視重＞物重）；向下加速 $N = m(g-a)$；自由落下 $N = 0$（<strong>失重狀態</strong>，但物體仍受重力 $mg$）。
+            </div>
+            <div>
+              <strong>3. 彈力（虎克定律）：</strong>比例限度內 $F = k\Delta\ell$。若一條彈簧兩端各以 $2F$ 的力拉之，彈簧內部張力即為 $2F$（非 $4F$），伸長量為單端掛 $F$ 時的 2 倍。
+            </div>
+            <div>
+              <strong>4. 摩擦力：</strong>靜摩擦力 $0 \le f_s \le f_{s,\max} = \mu_s N$（隨外力等量改變）；克服後進入滑動，動摩擦力 $f_k = \mu_k N$ 為定值，與接觸面積及滑行速度無關，且通常 $f_k < f_{s,\max}$。
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-bar">
+            <span class="dossier-pill">互動實驗</span>
+            <span class="dossier-meta">水平推力與摩擦力關係圖 ($f\text{-}F$ 圖)</span>
+          </div>
+          <p style="font-size: 0.9375rem; margin-bottom: var(--space-sm);">設定物體質量 $m = 2\text{ kg}$ 靜置於水平桌面上（取 $g = 10\text{ m/s}^2$，正向力 $N = 20\text{ N}$，$\mu_s = 0.5$ 故最大靜摩擦力 $f_{s,\max} = 10\text{ N}$；動摩擦係數 $\mu_k = 0.35$ 故動摩擦力 $f_k = 7\text{ N}$）。調整水平施力 $F$：</p>
+
+          <div class="control-field" style="margin-bottom: var(--space-sm);">
+            <label class="control-label" for="input-fric-f">水平施力 $F$ (N)</label>
+            <div class="dual-input-row">
+              <input type="range" id="slider-fric-f" min="0" max="25" step="0.5" value="6" oninput="syncFricFromSlider(this.value)">
+              <input type="number" id="input-fric-f" min="0" max="25" step="0.5" value="6" oninput="syncFricFromNumber(this.value)">
+            </div>
+          </div>
+
+          <svg id="chart-friction" viewBox="0 0 360 190" style="width: 100%; height: 190px; display: block; background: var(--background); border: 1px solid var(--outline-variant); border-radius: var(--rounded);" aria-label="摩擦力與水平作用力關係圖"></svg>
+
+          <div class="readout-strip" style="margin-top: var(--space-sm);">
+            <div class="readout-item">
+              <span class="label">物體狀態</span>
+              <span class="val" id="fric-state">靜止平衡</span>
+            </div>
+            <div class="readout-item">
+              <span class="label">所受摩擦力 f</span>
+              <span class="val" id="fric-f">6.0 N</span>
+            </div>
+            <div class="readout-item">
+              <span class="label">加速度 a</span>
+              <span class="val" id="fric-a">0.00 m/s²</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-2 Guided Examples -->
+      <div class="two-col">
+        <article class="example-card">
+          <div class="example-header">
+            <div>
+              <span class="index-num">範例 3</span>
+              <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: 0;">牛頓第二定律與打擊平均作用力</h3>
+            </div>
+            <button type="button" class="btn btn-sm" onclick="revealNextStep('ex3')">顯示下一步提示</button>
+          </div>
+          <p>某棒球質量 $0.15\text{ kg}$，投手以 $144\text{ km/h}$ 水平投進本壘，打擊者以 $60\text{ m/s}$ 反向擊出。若球與球棒接觸時間為 $0.02\text{ s}$，求球棒對棒球的平均打擊力量值。</p>
+          <div class="guide-steps" id="ex3-steps">
+            <div class="guide-step"><strong>引導關鍵：</strong>先統一單位為 SI 制（$\text{km/h} \div 3.6 = \text{m/s}$），並設定反向符號！</div>
+            <div class="guide-step hidden"><strong>步驟 1（單位換算與方向設定）：</strong>入射速率 $144\text{ km/h} = 40\text{ m/s}$，設入射方向為負（$v_0 = -40\text{ m/s}$），擊出方向為正（$v = +60\text{ m/s}$）。</div>
+            <div class="guide-step hidden"><strong>步驟 2（計算速度變化量）：</strong>$\Delta v = v - v_0 = 60 - (-40) = 100\text{ m/s}$。</div>
+            <div class="guide-step hidden"><strong>步驟 3（代入 $F=ma$）：</strong>$F = m\frac{\Delta v}{\Delta t} = 0.15 \times \frac{100}{0.02} = 750\text{ N}$。</div>
+          </div>
+        </article>
+
+        <article class="example-card">
+          <div class="example-header">
+            <div>
+              <span class="index-num">範例 4</span>
+              <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: 0;">電梯視重變化與位移綜合題（學測經典）</h3>
+            </div>
+            <button type="button" class="btn btn-sm" onclick="revealNextStep('ex4')">顯示下一步提示</button>
+          </div>
+          <p>質量 $50\text{ kg}$ 學生站在電梯體重計上，電梯原靜止於 1 樓，起動後最初 $10\text{ s}$ 體重計讀數均為 $60\text{ kgw}$，之後 $20\text{ s}$ 讀數均為 $45\text{ kgw}$。取 $g = 10\text{ m/s}^2$，求電梯經過 $30\text{ s}$ 的總位移。</p>
+          <div class="guide-steps" id="ex4-steps">
+            <div class="guide-step"><strong>引導關鍵：</strong>體重計讀數即為正向力 $N$（視重）。先求兩階段加速度，再畫出 $v\text{-}t$ 圖求面積！</div>
+            <div class="guide-step hidden"><strong>步驟 1（前 10 s 加速度）：</strong>合力 $F_1 = N_1 - mg = 600 - 500 = +100\text{ N} \implies a_1 = \frac{100}{50} = +2\text{ m/s}^2$（向上加速），$10\text{ s}$ 末速 $v_1 = 0 + 2 \times 10 = 20\text{ m/s}$。</div>
+            <div class="guide-step hidden"><strong>步驟 2（後 20 s 加速度）：</strong>合力 $F_2 = N_2 - mg = 450 - 500 = -50\text{ N} \implies a_2 = \frac{-50}{50} = -1\text{ m/s}^2$（向上減速），$30\text{ s}$ 末速 $v_2 = 20 + (-1)\times 20 = 0\text{ m/s}$。</div>
+            <div class="guide-step hidden"><strong>步驟 3（計算 $v\text{-}t$ 面積）：</strong>圖形為底 $30\text{ s}$、高 $20\text{ m/s}$ 之三角形，總位移 $\Delta x = \frac{1}{2} \times 30 \times 20 = 300\text{ m}$。</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 3-3 -->
+    <section id="sec-3-3" class="chapter-section">
+      <div>
+        <div class="dossier-bar">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">SECTION 3-3 · 天文學演進、克卜勒三大定律與科學方法</span>
+        </div>
+        <h2 class="section-title">3-3 天體運動</h2>
+        <p class="prose-col">人類對行星軌道的探索，從地心說到日心說的簡化，經第谷多年精密觀測，由克卜勒以<strong>歸納法</strong>總結出三大定律，最終讓牛頓以<strong>演繹法</strong>推導出萬有引力定律。</p>
+      </div>
+
+      <!-- Astronomy Evolution Timeline -->
+      <div class="card-grid">
+        <div class="figure-card">
+          <span class="index-num">01 托勒米</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">地心說</h3>
+          <p>以地球為宇宙中心，須使用複雜的本輪與均輪解釋行星逆行現象。</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">02 哥白尼</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">日心說</h3>
+          <p>以太陽為中心（仍假設行星作正圓軌道），大幅簡化行星視運動的解釋。</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">03 第谷</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">精密天文觀測</h3>
+          <p>累積數十年無望遠鏡下的高精準度行星位置數據，為克卜勒提供實驗基石。</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">04 克卜勒</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">行星三大定律（歸納法）</h3>
+          <p>1609 年提出第一、二定律，1619 年提出第三定律，完全以真實數據歸納出橢圓運動規律。</p>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">05 牛頓</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">萬有引力（演繹法）</h3>
+          <p>結合運動定律與克卜勒定律，演繹證明行星向心力與太陽距離平方成反比（$F \propto \frac{1}{R^2}$）。</p>
+        </div>
+      </div>
+
+      <!-- Kepler Orbit Visualizer + Derivation -->
+      <div class="two-col">
+        <div class="figure-card">
+          <div class="dossier-bar">
+            <span class="dossier-pill">克卜勒三大定律</span>
+            <span class="dossier-meta">軌道、面積與週期規律</span>
+          </div>
+          <svg viewBox="0 0 380 220" style="width: 100%; height: 220px; display: block; background: var(--background); border: 1px solid var(--outline-variant); border-radius: var(--rounded);" aria-label="克卜勒橢圓軌道與面積定律示意圖">
+            <!-- Orbit ellipse: center (190, 110), rx=150, ry=85, c = sqrt(150^2 - 85^2) ≈ 123 -->
+            <!-- Perihelion sector (right): sun at (313, 110) -->
+            <path d="M 313 110 L 340 110 A 150 85 0 0 0 318 65 Z" style="fill: color-mix(in srgb, var(--data-2) 28%, transparent); stroke: var(--data-2); stroke-width: 1.5;" />
+            <!-- Aphelion sector (left) -->
+            <path d="M 313 110 L 40 110 A 150 85 0 0 0 43 125 Z" style="fill: color-mix(in srgb, var(--data-1) 24%, transparent); stroke: var(--data-1); stroke-width: 1.5;" />
+            <ellipse cx="190" cy="110" rx="150" ry="85" style="fill: none; stroke: var(--on-surface); stroke-width: 1.75;" />
+            <!-- Major axis -->
+            <line x1="40" y1="110" x2="340" y2="110" class="chart-gridline" />
+            <!-- Sun at right focus (313, 110) -->
+            <circle cx="313" cy="110" r="10" style="fill: var(--primary-container); stroke: var(--outline); stroke-width: 1.5;" />
+            <text x="313" y="136" text-anchor="middle" class="chart-label" style="font-weight: 700; fill: var(--on-surface);">太陽 (焦點 F1)</text>
+            <!-- Empty focus -->
+            <circle cx="67" cy="110" r="3" style="fill: var(--on-surface-variant);" />
+            <text x="67" y="100" text-anchor="middle" class="chart-label">空焦點 F2</text>
+            <!-- Perihelion & Aphelion Labels -->
+            <text x="328" y="54" text-anchor="middle" class="chart-label" style="fill: var(--tertiary); font-weight: 700;">近日點：面積 A1（弧長大、速率快）</text>
+            <text x="112" y="148" text-anchor="middle" class="chart-label" style="fill: var(--secondary); font-weight: 700;">遠日點：面積 A2 = A1（弧長小、速率慢）</text>
+          </svg>
+          <div style="display: grid; gap: var(--space-xs); margin-top: var(--space-md);">
+            <p><strong>第一定律（軌道定律）：</strong>行星以橢圓軌道繞太陽運行，太陽位於其中一個焦點上。</p>
+            <p><strong>第二定律（面積定律）：</strong>行星與太陽連線在相等時間內掃過相等面積（$A_1 = A_2$），故近日點速率最大、遠日點速率最小。</p>
+            <p><strong>第三定律（週期定律）：</strong>繞同一恆星運轉之行星，平均軌道半徑（半長軸）$R$ 的三次方與週期 $T$ 的平方比值為定值：$\frac{R^3}{T^2} = \text{定值}$。</p>
+          </div>
+        </div>
+
+        <article class="example-card">
+          <div class="example-header">
+            <div>
+              <span class="index-num">推導與範例 5</span>
+              <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: 0;">從克卜勒第三定律演繹萬有引力平方反比關係</h3>
+            </div>
+            <button type="button" class="btn btn-sm" onclick="revealNextStep('ex5')">顯示下一步提示</button>
+          </div>
+          <p>假設行星作半徑為 $R$、週期為 $T$ 的等速率圓周運動，且滿足克卜勒第三定律 $\frac{R^3}{T^2} = k$（定值）。試證明行星所受向心力 $F_c$ 與距離平方成反比；並求某軌道半徑為地球 4 倍的新行星，其公轉週期為幾年？</p>
+          <div class="guide-steps" id="ex5-steps">
+            <div class="guide-step"><strong>引導關鍵：</strong>圓周運動向心加速度 $a_c = \frac{v^2}{R} = \frac{4\pi^2 R}{T^2}$，搭配 $T^2 = \frac{R^3}{k}$ 消去 $T$。</div>
+            <div class="guide-step hidden"><strong>步驟 1（向心力式子）：</strong>$F_c = m a_c = m \frac{4\pi^2 R}{T^2}$。</div>
+            <div class="guide-step hidden"><strong>步驟 2（代入第三定律）：</strong>將 $T^2 = \frac{R^3}{k}$ 代入得 $F_c = \frac{4\pi^2 m k R}{R^3} = \frac{4\pi^2 m k}{R^2} \propto \frac{1}{R^2}$，即牛頓推得之距離平方反比律！</div>
+            <div class="guide-step hidden"><strong>步驟 3（週期計算）：</strong>$\left(\frac{T_{\text{新}}}{T_{\text{地}}}\right)^2 = \left(\frac{R_{\text{新}}}{R_{\text{地}}}\right)^3 = 4^3 = 64 \implies T_{\text{新}} = 8\text{ 年}$。</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 40 QUESTIONS -->
+    <section id="sec-quiz" class="chapter-section">
+      <div>
+        <div class="dossier-bar">
+          <span class="index-num">05</span>
+          <span class="dossier-meta">INTERACTIVE ASSESSMENT · 40 題單選與多選即時評量</span>
+        </div>
+        <h2 class="section-title">第 3 章互動式綜合評量（40 題）</h2>
+        <p class="prose-col">精選 40 題涵蓋 3-1 運動圖形與計算、3-2 牛頓定律與摩擦力／視重、3-3 克卜勒與天體運動（單選 28 題、多選 12 題）。作答後點擊「批改此題」即可獲得即時結果與完整解題步驟。</p>
+      </div>
+
+      <div class="quiz-toolbar">
+        <div class="filter-row" role="group" aria-label="篩選評量題目">
+          <button type="button" class="filter-chip active" onclick="setQuizFilter('all', this)">全部題目 (40)</button>
+          <button type="button" class="filter-chip" onclick="setQuizFilter('3-1', this)">3-1 運動描述 (14)</button>
+          <button type="button" class="filter-chip" onclick="setQuizFilter('3-2', this)">3-2 牛頓定律 (16)</button>
+          <button type="button" class="filter-chip" onclick="setQuizFilter('3-3', this)">3-3 天體運動 (10)</button>
+          <button type="button" class="filter-chip" onclick="setQuizFilter('single', this)">單選題 (28)</button>
+          <button type="button" class="filter-chip" onclick="setQuizFilter('multi', this)">多選題 (12)</button>
+          <button type="button" class="filter-chip" onclick="setQuizFilter('unanswered', this)">未作答</button>
+          <button type="button" class="filter-chip" onclick="setQuizFilter('wrong', this)">錯題複習</button>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); border-top: 1px solid var(--outline-variant); padding-top: var(--space-md);">
+          <div class="inline-msg" id="quiz-summary-msg">目前顯示 40 題；作答進度自動儲存。</div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" onclick="gradeAllAnswered()"><i data-lucide="check-circle-2" aria-hidden="true" style="width:16px;height:16px;"></i>批改所有已作答題目</button>
+            <button type="button" class="btn" onclick="handleResetQuiz(this)">重設評量作答</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-list" id="quiz-container"></div>
+    </section>
+
+    <footer class="aside-box" style="margin-top: var(--space-lg);">
+      <p class="mono" style="font-size: var(--label-size); color: var(--on-surface-variant);">
+        內容編製依據：高中物理（全）第 3 章「物體的運動」課程綱要、課本觀念整理、物理講義範例及歷屆學測概念題型編寫。
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // ==========================================
+    // 1. MIND MAP DATA
+    // ==========================================
+    const mindMapNodes = {
+      root: {
+        tag: `全章架構`, code: `CH 03`, title: `第 3 章 物體的運動`,
+        desc: `本章建立經典力學的核心架構：先學會精確「描述」運動（位置、速度、加速度與圖形），再探討改變運動的「原因」（牛頓三大定律與常見接觸力/超距力），最後將地面力學延伸至「天體運動」。`,
+        formula: `$$F = ma \\quad \\Longleftrightarrow \\quad \\frac{R^3}{T^2} = \\text{定值}$$`,
+        tip: `先分清純量（路徑長、速率）與向量（位移、速度、加速度、力），再透過 v-t 圖面積與斜率貫穿所有公式。`,
+        jump: `#sec-3-1`
+      },
+      b1: {
+        tag: `章節 3-1`, code: `KINEMATICS`, title: `3-1 對物體運動的描述`,
+        desc: `探討如何在空間坐標與時間軸上定量描述運動，包含亞里斯多德與伽利略的落體思辨、位移與速度定義、x-t/v-t/a-t 圖形意義以及等加速運動公式。`,
+        formula: `$$\\bar{v} = \\frac{\\Delta x}{\\Delta t}, \\quad \\bar{a} = \\frac{\\Delta v}{\\Delta t}$$`,
+        tip: `v-t 圖斜率＝加速度，與時間軸所夾面積＝位移；面積絕對值和＝路徑長。`,
+        jump: `#sec-3-1`
+      },
+      s1a: {
+        tag: `3-1 歷史思辨`, code: `GALILEO`, title: `亞里斯多德 vs 伽利略落體思辨`,
+        desc: `亞氏認為重物下落較快且維持運動需要持續施力；伽利略透過光滑斜面思想實驗與落體實驗指出：慣性使物體維持運動，無空氣阻力時所有物體具相同重力加速度 g。`,
+        formula: `$$\\Delta x_1 : \\Delta x_2 : \\Delta x_3 = 1 : 3 : 5$$`,
+        tip: `自靜止等加速下落，第 1、2、3 秒內的位移比為 1:3:5，總位移與時間平方成正比。`,
+        jump: `#sec-3-1`
+      },
+      s1b: {
+        tag: `3-1 圖形與名詞`, code: `GRAPHS`, title: `運動學名詞與 x-t / v-t / a-t 圖`,
+        desc: `位置 x、位移 Δx = x - x0（向量）、路徑長 l（純量）。x-t 圖切線斜率為瞬時速度；v-t 圖切線斜率為瞬時加速度、面積為位移；a-t 圖面積為速度變化 Δv。`,
+        formula: `$$l \\ge |\\Delta x|, \\quad \\Delta x = \\text{Area}_{v\\text{-}t}, \\quad \\Delta v = \\text{Area}_{a\\text{-}t}$$`,
+        tip: `注意：a-t 圖面積是「速度變化 Δv」，不是末速度 v！須加上初速度 v0 才得末速。`,
+        jump: `#sec-3-1`
+      },
+      s1c: {
+        tag: `3-1 核心公式`, code: `UNIFORM ACCEL`, title: `等加速直線運動與自由落體`,
+        desc: `當加速度 a 為定值時，速度隨時間線性變化，可用三大運動公式求解任意時刻的速度與位移。自由落體即 v0 = 0、a = g ≈ 9.8 m/s² 之特例。`,
+        formula: `$$v = v_0 + at, \\quad \\Delta x = v_0 t + \\frac{1}{2}at^2, \\quad v^2 = v_0^2 + 2a\\Delta x$$`,
+        tip: `解題時務必先訂出「正方向」（例如向上為正，則重力加速度 a = -g）。`,
+        jump: `#sec-3-1`
+      },
+      b2: {
+        tag: `章節 3-2`, code: `DYNAMICS`, title: `3-2 牛頓運動定律—運動的原因`,
+        desc: `從運動現象深入背後的原因：力不是維持運動的原因，而是「改變運動狀態（產生加速度）」的原因。包含三大定律與重力、彈力、正向力、摩擦力分析。`,
+        formula: `$$\\vec{F}_{\\text{合}} = m\\vec{a}, \\quad \\vec{F}_{AB} = -\\vec{F}_{BA}$$`,
+        tip: `解力學題固定三步驟：1.選定系統 → 2.畫出所有外力圖 → 3.列 F合 = ma。`,
+        jump: `#sec-3-2`
+      },
+      s2a: {
+        tag: `3-2 第一與第二定律`, code: `F = MA`, title: `第一慣性定律 & 第二運動定律`,
+        desc: `第一定律（慣性）：合力為零時靜者恆靜、動者恆等速直線運動。第二定律：合力不為零時產生加速度 a = F/m，且 a 方向必與合力同向。`,
+        formula: `$$F = ma = m\\frac{\\Delta v}{\\Delta t}, \\quad 1\\text{ kgw} = 9.8\\text{ N}$$`,
+        tip: `物體受力矩陣變小，加速度變小，但只要合力仍與速度同向，速率依然會繼續增加！`,
+        jump: `#sec-3-2`
+      },
+      s2b: {
+        tag: `3-2 第三定律`, code: `ACTION-REACTION`, title: `第三作用力與反作用力定律`,
+        desc: `兩物體互施之作用力與反作用力大小相等、方向相反、同時存在與消失，且作用於「不同物體」（受施力體互換），故絕不能互相抵銷。`,
+        formula: `$$\\vec{F}_{\\text{甲}\\to\\text{乙}} = -\\vec{F}_{\\text{乙}\\to\\text{甲}}$$`,
+        tip: `分辨平衡力與反作用力：把句子主詞受詞對調（倒裝句）就是反作用力，如「地球吸蘋果」對應「蘋果吸地球」。`,
+        jump: `#sec-3-2`
+      },
+      s2c: {
+        tag: `3-2 常見的力`, code: `FORCES`, title: `重力、彈力、正向力與摩擦力`,
+        desc: `重力 W = mg；正向力 N 垂直接觸面（電梯視重 N = m(g±a)，自由落下 N = 0 失重）；虎克定律 F = kΔℓ；靜摩擦力隨外力變化，最大靜摩擦力 > 動摩擦力。`,
+        formula: `$$W = mg, \\quad F = k\\Delta\\ell, \\quad f_{s,\\max} = \\mu_s N > f_k = \\mu_k N$$`,
+        tip: `失重狀態（N = 0）並非不受重力，而是物體與支撐面間擠壓力為零。`,
+        jump: `#sec-3-2`
+      },
+      b3: {
+        tag: `章節 3-3`, code: `CELESTIAL`, title: `3-3 天體運動`,
+        desc: `介紹天文學從地心說到日心說的演進、克卜勒行星三大運動定律，以及科學方法上「歸納法」與「演繹法」如何結合誕生萬有引力定律。`,
+        formula: `$$\\frac{R^3}{T^2} = \\text{定值}, \\quad F = \\frac{GMm}{r^2}$$`,
+        tip: `克卜勒第三定律僅適用於「繞同一中心天體」運行的衛星或行星群。`,
+        jump: `#sec-3-3`
+      },
+      s3a: {
+        tag: `3-3 科學史`, code: `HISTORY`, title: `地心說 → 日心說 → 第谷觀測`,
+        desc: `托勒米地心說需繁複的本輪；哥白尼提出日心說簡化行星逆行；第谷長期進行極高精準度的肉眼天文觀測，留下決定性數據。`,
+        formula: `$$\\text{托勒米（複雜）} \\longrightarrow \\text{哥白尼（簡潔）} \\longrightarrow \\text{第谷（數據）}$$`,
+        tip: `哥白尼當時仍假設行星繞日作「等速圓周運動」，直到克卜勒才修正為「橢圓軌道」。`,
+        jump: `#sec-3-3`
+      },
+      s3b: {
+        tag: `3-3 行星定律`, code: `KEPLER`, title: `克卜勒行星三大運動定律`,
+        desc: `1. 軌道定律：橢圓軌道，太陽在一焦點；2. 面積定律：等時間掃過等面積（近日快、遠日慢）；3. 週期定律：平均軌道半徑立方與週期平方比為定值。`,
+        formula: `$$\\frac{R_1^3}{T_1^2} = \\frac{R_2^3}{T_2^2}, \\quad v_{\\text{近日}} > v_{\\text{遠日}}$$`,
+        tip: `平均軌道半徑 R 等於橢圓的「半長軸」，即（近日距 + 遠日距）/ 2。`,
+        jump: `#sec-3-3`
+      },
+      s3c: {
+        tag: `3-3 科學方法`, code: `METHODOLOGY`, title: `歸納法 vs 牛頓萬有引力演繹法`,
+        desc: `克卜勒不預設立場，從第谷觀測數據找出共同規律，為「歸納法」；牛頓從力學三大定律出發，經數學推導得出行星受力與距離平方成反比，為「演繹法」。`,
+        formula: `$$F_c = m\\frac{4\\pi^2 R}{T^2} \\xrightarrow{T^2 \\propto R^3} F_c \\propto \\frac{1}{R^2}$$`,
+        tip: `科學發現常兼需歸納、演繹與創見靈感；太陽對行星與地球對蘋果遵循同一套引力規律。`,
+        jump: `#sec-3-3`
+      }
+    };
+
+    // ==========================================
+    // 2. FORMULA DERIVATION DATA
+    // ==========================================
+    const kinDerivations = [
+      {
+        title: `步驟 1：由等加速定義（v-t 圖斜率為定值 a）推導速度公式`,
+        body: `設物體在 $t = 0$ 時初速度為 $v_0$，經時間 $t$ 後速度變為 $v$，作等加速度 $a$ 運動。在 $v\\text{-}t$ 圖中，直線斜率等於加速度 $a$：`,
+        formula: `$$a = \\frac{\\Delta v}{\\Delta t} = \\frac{v - v_0}{t - 0} \\implies v = v_0 + at$$`,
+        note: `<strong>物理直覺：</strong>每經過 $1$ 秒，速度均勻改變 $a$；經 $t$ 秒共改變 $at$。`
+      },
+      {
+        title: `步驟 2：由 v-t 圖與時間軸包圍之梯形面積推導位移公式`,
+        body: `在 $v\\text{-}t$ 圖中，從 $0$ 到 $t$ 秒內圖線與 $t$ 軸圍成一個上底為 $v_0$、下底為 $v$、高為 $t$ 的梯形。將步驟 1 的 $v = v_0 + at$ 代入梯形面積公式：`,
+        formula: `$$\\Delta x = \\frac{(v_0 + v)}{2} \\cdot t = \\frac{v_0 + (v_0 + at)}{2} \\cdot t = v_0 t + \\frac{1}{2}at^2$$`,
+        note: `<strong>中世紀平均速度定理：</strong>等加速運動的位移，等同於全程以算術平均速度 $\\bar{v} = \\frac{v_0 + v}{2}$ 作等速運動。`
+      },
+      {
+        title: `步驟 3：聯立前兩式消去時間 t（無時間參數時最常用）`,
+        body: `由 $v = v_0 + at$ 解出 $t = \\frac{v - v_0}{a}$，代入 $\\Delta x = \\frac{v_0 + v}{2} t$ 中整理：`,
+        formula: `$$\\Delta x = \\frac{v + v_0}{2} \\cdot \\frac{v - v_0}{a} = \\frac{v^2 - v_0^2}{2a} \\implies v^2 = v_0^2 + 2a\\Delta x$$`,
+        note: `<strong>使用時機：</strong>當題目未給時間 $t$（例如已知煞車初速與減速度求煞車距離）時最直接！`
+      },
+      {
+        title: `步驟 4：自由落體特例（v0 = 0, a = g）`,
+        body: `忽略空氣阻力，物體由靜止自由落下時，令向下為正方向，則 $v_0 = 0$、$a = g \\approx 9.8\\text{ m/s}^2$，三大公式簡化為：`,
+        formula: `$$v = gt, \\quad h = \\frac{1}{2}gt^2, \\quad v^2 = 2gh$$`,
+        note: `<strong>重要推論：</strong>落地時間 $t = \\sqrt{\\frac{2h}{g}}$ 與物體質量無關；相等時間內走過的距離比為 $1:3:5:7\\dots$。`
+      }
+    ];
+
+    const dynDerivations = [
+      {
+        title: `步驟 1：由控制變因實驗歸納出 $F_{\\text{合}} = ma$`,
+        body: `實驗發現：(1) 同一質量 $m$ 下，加速度 $a$ 與所受合力 $F$ 成正比（$a \\propto F$）；(2) 相同合力 $F$ 下，加速度 $a$ 與質量 $m$ 成反比（$a \\propto \\frac{1}{m}$）。合併寫為：`,
+        formula: `$$a \\propto \\frac{F}{m} \\implies F = k \\cdot ma \\xrightarrow{\\text{定義 } 1\\text{ N} = 1\\text{ kg}\\cdot\\text{m/s}^2,\\; k=1} F_{\\text{合}} = ma$$`,
+        note: `<strong>動量變化視角：</strong>代回 $a = \\frac{\\Delta v}{\\Delta t}$，可得平均作用力 $F = m\\frac{\\Delta v}{\\Delta t}$，表示「受力時間愈短、速度變化量愈大，平均衝擊力愈強」。`
+      },
+      {
+        title: `步驟 2：電梯內的正向力（視重）與失重推導`,
+        body: `質量 $m$ 的人站在電梯體重計上，受向下重力 $mg$ 與向上正向力 $N$（體重計讀數）。以向上為正列 $F_{\\text{合}} = ma$：`,
+        formula: `$$N - mg = ma \\implies \\begin{cases} \\text{向上加速 } (+a): & N = m(g+a) > mg \\\\ \\text{向下加速 } (-a): & N = m(g-a) < mg \\\\ \\text{自由落下 } (a=-g): & N = 0\\text{（失重狀態）} \\end{cases}$$`,
+        note: `<strong>關鍵觀念：</strong>失重時 $N = 0$，但地球重力 $mg$ 依然存在，只是沒有支撐力造成「視重為零」。`
+      },
+      {
+        title: `步驟 3：地表重力與萬有引力定律結合推算行星質量`,
+        body: `在地表處，物體所受重力 $W = mg$ 即為地球對物體的萬有引力 $\\frac{GMm}{R^2}$，兩者相等消去物體質量 $m$：`,
+        formula: `$$\\frac{GMm}{R^2} = mg \\implies g = \\frac{GM}{R^2}, \\quad M = \\frac{gR^2}{G}$$`,
+        note: `<strong>科學意義：</strong>這解釋了為何伽利略發現所有落體加速度 $g$ 與自身質量 $m$ 無關，且只需測得 $g, R, G$ 即可算出地球總質量 $M$！`
+      },
+      {
+        title: `步驟 4：由克卜勒第三定律演繹出萬有引力平方反比律`,
+        body: `牛頓假設行星繞太陽作近似等速率圓周運動（向心加速度 $a_c = \\frac{4\\pi^2 R}{T^2}$），將克卜勒第三定律 $T^2 = kR^3$ 代入 $F = ma_c$：`,
+        formula: `$$F_c = m\\frac{4\\pi^2 R}{T^2} = m\\frac{4\\pi^2 R}{kR^3} = \\left(\\frac{4\\pi^2}{k}\\right)\\frac{m}{R^2} \\propto \\frac{1}{R^2}$$`,
+        note: `<strong>演繹法典範：</strong>牛頓藉此證明太陽對行星的引力與距離平方成反比，並統一了天體運行與蘋果落地的規律。`
+      }
+    ];
+
+    // ==========================================
+    // 3. 40 QUIZ QUESTIONS (28 Single, 12 Multi)
+    // ==========================================
+    const quizQuestions = [
+      // --- 3-1: Q1 - Q14 ---
+      {
+        id: 1, chapter: `3-1`, type: `single`,
+        stem: `關於亞里斯多德與伽利略對「力與運動」的觀點比較，下列敘述何者正確？`,
+        options: [
+          `亞里斯多德認為物體若不受外力作用，會維持等速直線運動`,
+          `伽利略認為重物必定比輕物更早到達地面，因為其重性較大`,
+          `伽利略由斜面思想實驗推論，水平面上的球停下是因為摩擦力而非慣性消失`,
+          `伽利略主張物體自由落下的速度與落下距離成正比`
+        ],
+        answer: [`C`],
+        explanation: `1. 亞里斯多德主張力是維持強制運動的原因，且重性愈大落得愈快（A、B 錯）。\n2. 伽利略主張落體速度與「時間」成正比而非距離（D 錯），並透過光滑斜面思想實驗指出摩擦力才是球停下的原因（C 正確）。`
+      },
+      {
+        id: 2, chapter: `3-1`, type: `single`,
+        stem: `一跑者沿半徑為 $50\\text{ m}$ 的圓形操場跑道跑完恰好半圈，則跑者的路徑長與位移量值之比為何？`,
+        options: [
+          `$\\pi : 2$`,
+          `$2 : \\pi$`,
+          `$1 : 1$`,
+          `$\\pi : 1$`
+        ],
+        answer: [`A`],
+        explanation: `1. 跑完半圈的路徑長（圓周長的一半）：$l = \\pi R = 50\\pi\\text{ m}$。\n2. 位移量值（起點到終點直線距離＝直徑）：$|\\Delta x| = 2R = 100\\text{ m}$。\n3. 比值 $= 50\\pi : 100 = \\pi : 2$。`
+      },
+      {
+        id: 3, chapter: `3-1`, type: `single`,
+        stem: `某車從 $x = -3\\text{ m}$ 出發，先向左移動至 $x = -8\\text{ m}$ 折返，再向右移動至 $x = +7\\text{ m}$，全程耗時 $5\\text{ s}$。試問全程的平均速度與平均速率分別為何？`,
+        options: [
+          `平均速度 $+2\\text{ m/s}$，平均速率 $4\\text{ m/s}$`,
+          `平均速度 $+4\\text{ m/s}$，平均速率 $2\\text{ m/s}$`,
+          `平均速度 $+2\\text{ m/s}$，平均速率 $2\\text{ m/s}$`,
+          `平均速度 $-2\\text{ m/s}$，平均速率 $5\\text{ m/s}$`
+        ],
+        answer: [`A`],
+        explanation: `1. 位移 $\\Delta x = x_{\\text{末}} - x_{\\text{初}} = 7 - (-3) = +10\\text{ m}$，平均速度 $= \\frac{10}{5} = +2\\text{ m/s}$。\n2. 路徑長 $l = |(-8)-(-3)| + |7-(-8)| = 5 + 15 = 20\\text{ m}$，平均速率 $= \\frac{20}{5} = 4\\text{ m/s}$。`
+      },
+      {
+        id: 4, chapter: `3-1`, type: `multi`,
+        stem: `下列有關直線運動中「位置、位移、速度與加速度」的敘述，哪些正確？（應選 2 項）`,
+        options: [
+          `當物體沿直線運動且無折返時，路徑長必定等於位移量值`,
+          `若物體某時刻的速度為零，則其該時刻的加速度也必定為零`,
+          `若物體的速度為正值而加速度為負值，表示物體正在減速`,
+          `物體的瞬時速度大小必定等於該時段的平均速率`
+        ],
+        answer: [`A`, `C`],
+        explanation: `A 正確：無折返直線運動時路徑長等於位移量值。\nB 錯誤：如鉛直上拋最高點，瞬時速度為零，但重力加速度仍為 $g$ 向下。\nC 正確：速度與加速度方向相反時，速率減小（減速）。\nD 錯誤：僅等速運動時才相等，一般變速運動不相等。`
+      },
+      {
+        id: 5, chapter: `3-1`, type: `single`,
+        stem: `一物體作直線運動之 $x\\text{-}t$ 圖如下（0–20 s 由 $x=0$ 等速至 $x=20\\text{ m}$，20–30 s 由 $x=20\\text{ m}$ 等速退至 $x=10\\text{ m}$，30–40 s 退回 $x=0$）。則 $20\\sim 30\\text{ s}$ 內的平均速度為何？`,
+        figureSvg: `<svg viewBox="0 0 320 140" style="width:100%;height:140px;display:block;"><line x1="35" y1="115" x2="295" y2="115" class="chart-axis"/><line x1="35" y1="15" x2="35" y2="115" class="chart-axis"/><polyline points="35,115 165,25 230,70 295,115" style="fill:none;stroke:var(--data-1);stroke-width:2.5;"/><circle cx="165" cy="25" r="3" style="fill:var(--data-1);"/><circle cx="230" cy="70" r="3" style="fill:var(--data-1);"/><text x="165" y="130" text-anchor="middle" class="chart-label">20s</text><text x="230" y="130" text-anchor="middle" class="chart-label">30s</text><text x="295" y="130" text-anchor="middle" class="chart-label">40s</text><text x="28" y="28" text-anchor="end" class="chart-label">20m</text><text x="28" y="73" text-anchor="end" class="chart-label">10m</text><text x="28" y="118" text-anchor="end" class="chart-label">0</text></svg>`,
+        options: [
+          `$+1\\text{ m/s}$`,
+          `$-1\\text{ m/s}$`,
+          `$+2\\text{ m/s}$`,
+          `$-2\\text{ m/s}$`
+        ],
+        answer: [`B`],
+        explanation: `1. 由圖讀取 $t=20\\text{ s}$ 時 $x=20\\text{ m}$，$t=30\\text{ s}$ 時 $x=10\\text{ m}$。\n2. 平均速度 $\\bar{v} = \\frac{10 - 20}{30 - 20} = \\frac{-10}{10} = -1\\text{ m/s}$。`
+      },
+      {
+        id: 6, chapter: `3-1`, type: `multi`,
+        stem: `一公車在平直公路行駛，其 $v\\text{-}t$ 圖如下（$0\\sim 10\\text{ s}$ 由 $0$ 等加速至 $20\\text{ m/s}$，$10\\sim 25\\text{ s}$ 等速 $20\\text{ m/s}$，$25\\sim 30\\text{ s}$ 等減速至 $0$）。下列敘述哪些正確？（應選 2 項）`,
+        figureSvg: `<svg viewBox="0 0 320 140" style="width:100%;height:140px;display:block;"><line x1="35" y1="115" x2="295" y2="115" class="chart-axis"/><line x1="35" y1="15" x2="35" y2="115" class="chart-axis"/><polyline points="35,115 115,25 235,25 275,115" style="fill:none;stroke:var(--data-2);stroke-width:2.5;"/><text x="115" y="130" text-anchor="middle" class="chart-label">10s</text><text x="235" y="130" text-anchor="middle" class="chart-label">25s</text><text x="275" y="130" text-anchor="middle" class="chart-label">30s</text><text x="28" y="28" text-anchor="end" class="chart-label">20m/s</text><text x="28" y="118" text-anchor="end" class="chart-label">0</text></svg>`,
+        options: [
+          `$t=0\\sim 10\\text{ s}$ 內，公車的位移為 $100\\text{ m}$`,
+          `$t=0\\sim 15\\text{ s}$ 內，公車的平均速度為 $10\\text{ m/s}$`,
+          `$t=7\\text{ s}$ 與 $t=27\\text{ s}$ 時，公車運動方向相反`,
+          `$t=25\\sim 30\\text{ s}$ 內，公車的速度與加速度方向相反`
+        ],
+        answer: [`A`, `D`],
+        explanation: `A 正確：$0\\sim 10\\text{ s}$ 三角形面積 $= \\frac{1}{2}\\times 10\\times 20 = 100\\text{ m}$。\nB 錯誤：$0\\sim 15\\text{ s}$ 位移 $= 100 + 20\\times 5 = 200\\text{ m}$，平均速度 $= 200/15 = 40/3\\text{ m/s}$。\nC 錯誤：$t=7\\text{ s}$ 與 $t=27\\text{ s}$ 速度皆在 $t$ 軸上方（皆為正），運動方向相同。\nD 正確：$25\\sim 30\\text{ s}$ 速度為正，斜率（加速度）為負，兩者反向。`
+      },
+      {
+        id: 7, chapter: `3-1`, type: `single`,
+        stem: `高鐵自靜止沿直線前進，全程耗時 $T$，其 $v\\text{-}t$ 圖為對稱梯形：在 $0 \\le t \\le \\frac{T}{4}$ 等加速至 $V$，$\\frac{T}{4} \\le t \\le \\frac{3T}{4}$ 等速為 $V$，$\\frac{3T}{4} \\le t \\le T$ 等減速至 $0$。則全程平均速度量值為何？`,
+        options: [
+          `$\\frac{1}{2}V$`,
+          `$\\frac{5}{8}V$`,
+          `$\\frac{3}{4}V$`,
+          `$\\frac{4}{5}V$`
+        ],
+        answer: [`C`],
+        explanation: `1. $v\\text{-}t$ 圖為梯形，上底（等速段）$= \\frac{3T}{4} - \\frac{T}{4} = \\frac{T}{2}$，下底 $= T$，高 $= V$。\n2. 總位移 $\\Delta x = \\frac{(\\frac{T}{2} + T) \\cdot V}{2} = \\frac{3}{4}VT$。\n3. 平均速度 $= \\frac{\\Delta x}{T} = \\frac{3}{4}V$。`
+      },
+      {
+        id: 8, chapter: `3-1`, type: `single`,
+        stem: `一物體進行直線運動的 $v\\text{-}t$ 圖為一個底邊長 $60\\text{ s}$、頂點位於 $(t_p, 30\\text{ m/s})$ 的三角形（從靜止等加速至 $t_p$ 秒達 $30\\text{ m/s}$，再等減速至 $60\\text{ s}$ 停止）。若全程平均速度為 $15\\text{ m/s}$，則總位移為何？`,
+        options: [
+          `$450\\text{ m}$`,
+          `$900\\text{ m}$`,
+          `$1200\\text{ m}$`,
+          `$1800\\text{ m}$`
+        ],
+        answer: [`B`],
+        explanation: `1. 總位移 $\\Delta x = \\bar{v} \\cdot \\Delta t = 15 \\times 60 = 900\\text{ m}$。\n2. 亦可用三角形面積檢驗：$\\frac{1}{2}\\times 60 \\times 30 = 900\\text{ m}$，與頂點時刻 $t_p$ 無關！`
+      },
+      {
+        id: 9, chapter: `3-1`, type: `single`,
+        stem: `一賽車由靜止起跑，以 $4\\text{ m/s}^2$ 的等加速度在直線跑道上跑完 $200\\text{ m}$，則跑完 $200\\text{ m}$ 時的瞬時速度與全程平均速度分別為何？`,
+        options: [
+          `瞬時速度 $40\\text{ m/s}$，平均速度 $20\\text{ m/s}$`,
+          `瞬時速度 $40\\text{ m/s}$，平均速度 $40\\text{ m/s}$`,
+          `瞬時速度 $20\\text{ m/s}$，平均速度 $10\\text{ m/s}$`,
+          `瞬時速度 $80\\text{ m/s}$，平均速度 $40\\text{ m/s}$`
+        ],
+        answer: [`A`],
+        explanation: `1. 由 $v^2 = v_0^2 + 2a\\Delta x = 0 + 2(4)(200) = 1600 \\implies v = 40\\text{ m/s}$。\n2. 等加速全程平均速度 $\\bar{v} = \\frac{v_0 + v}{2} = \\frac{0 + 40}{2} = 20\\text{ m/s}$。`
+      },
+      {
+        id: 10, chapter: `3-1`, type: `single`,
+        stem: `警車靜止於路口，一搶匪車以 $50\\text{ m/s}$ 等速通過警車旁，警車立即以 $5\\text{ m/s}^2$ 等加速度追趕。出發後經過幾秒警車可追上匪車？`,
+        options: [
+          `$5\\text{ s}$`,
+          `$10\\text{ s}$`,
+          `$15\\text{ s}$`,
+          `$20\\text{ s}$`
+        ],
+        answer: [`D`],
+        explanation: `1. 追上時兩車位移相等：$x_{\\text{警}} = x_{\\text{匪}}$。\n2. $\\frac{1}{2}at^2 = v_{\\text{匪}} t \\implies \\frac{1}{2}(5)t^2 = 50t$。\n3. 解得 $t = 20\\text{ s}$（$t=0$ 為出發瞬間）。`
+      },
+      {
+        id: 11, chapter: `3-1`, type: `multi`,
+        stem: `關於「等加速運動」的敘述，下列哪些正確？（應選 2 項）`,
+        options: [
+          `物體的速度變化量值與方向隨單位時間皆保持一定`,
+          `物體的運動速率必定隨時間一直增加`,
+          `物體所受合外力的量值與方向必保持一定`,
+          `物體的速度方向必定始終保持不變`
+        ],
+        answer: [`A`, `C`],
+        explanation: `A 正確：加速度定義即為單位時間內的速度變化量（含大小與方向），等加速即 $\\vec{a}$ 為定值。\nB 錯誤：若 $v$ 與 $a$ 反向，物體會先減速。\nC 正確：由 $F_{\\text{合}} = ma$，等加速度代表合力為定力。\nD 錯誤：物體若先減速至零再反轉，速度方向會改變（如上拋運動）。`
+      },
+      {
+        id: 12, chapter: `3-1`, type: `single`,
+        stem: `相同體積的實心鐵球與鋁球，從同一高度由靜止同時自由落下（忽略空氣阻力），在尚未著地的同一時刻 $t$，下列哪個物理量兩球「不相同」？`,
+        options: [
+          `下落的距離`,
+          `瞬時速度`,
+          `加速度`,
+          `所受的重力`
+        ],
+        answer: [`D`],
+        explanation: `1. 自由落體加速度均為重力加速度 $g$，與質量無關，故相同時間內的下落距離 $h = \\frac{1}{2}gt^2$、瞬時速度 $v = gt$ 與加速度 $g$ 皆相同。\n2. 鐵密度大於鋁，同體積時鐵球質量較大，故所受重力 $W = mg$ 不同。`
+      },
+      {
+        id: 13, chapter: `3-1`, type: `single`,
+        stem: `一小球由高處自由落下（$g = 10\\text{ m/s}^2$，不計空氣阻力），則小球在第 $3$ 秒內（即 $t=2\\text{ s}$ 至 $t=3\\text{ s}$）落下的距離為多少公尺？`,
+        options: [
+          `$15\\text{ m}$`,
+          `$25\\text{ m}$`,
+          `$35\\text{ m}$`,
+          `$45\\text{ m}$`
+        ],
+        answer: [`B`],
+        explanation: `1. 前 $3$ 秒總距離 $h_3 = \\frac{1}{2}(10)(3^2) = 45\\text{ m}$。\n2. 前 $2$ 秒總距離 $h_2 = \\frac{1}{2}(10)(2^2) = 20\\text{ m}$。\n3. 第 $3$ 秒內距離 $= h_3 - h_2 = 45 - 20 = 25\\text{ m}$（亦符合 $5, 15, 25\\text{ m}$ 奇數比）。`
+      },
+      {
+        id: 14, chapter: `3-1`, type: `multi`,
+        stem: `一質點沿直線運動之 $a\\text{-}t$ 圖顯示：在 $0\\sim 4\\text{ s}$ 加速度恆為 $+3\\text{ m/s}^2$，在 $4\\sim 6\\text{ s}$ 加速度恆為 $-2\\text{ m/s}^2$。已知質點在 $t=0$ 時初速度為 $+2\\text{ m/s}$，則下列哪些正確？（應選 2 項）`,
+        options: [
+          `$t=4\\text{ s}$ 時，質點的瞬時速度為 $+12\\text{ m/s}$`,
+          `$t=4\\text{ s}$ 時，質點的瞬時速度為 $+14\\text{ m/s}$`,
+          `$t=6\\text{ s}$ 時，質點的瞬時速度為 $+10\\text{ m/s}$`,
+          `$t=0\\sim 6\\text{ s}$ 內，質點曾發生折返`
+        ],
+        answer: [`B`, `C`],
+        explanation: `1. $a\\text{-}t$ 圖面積等於速度變化 $\\Delta v$。\n2. $0\\sim 4\\text{ s}$：$\\Delta v_1 = (+3)\\times 4 = +12\\text{ m/s}$，故 $v(4) = v_0 + \\Delta v_1 = 2 + 12 = +14\\text{ m/s}$（B 正確，A 錯）。\n3. $4\\sim 6\\text{ s}$：$\\Delta v_2 = (-2)\\times 2 = -4\\text{ m/s}$，故 $v(6) = 14 - 4 = +10\\text{ m/s}$（C 正確）。\n4. 全程速度恆為正，未折返（D 錯）。`
+      },
+
+      // --- 3-2: Q15 - Q30 ---
+      {
+        id: 15, chapter: `3-2`, type: `single`,
+        stem: `牛頓第一運動定律又稱為「慣性定律」，其核心內容為何？`,
+        options: [
+          `物體的加速度與其質量成反比`,
+          `物體的加速度與所受合力成正比`,
+          `物體不受外力或合力為零時，靜者恆靜，動者恆作等速直線運動`,
+          `兩物體交互作用時，作用力與反作用力量值相等、方向相反`
+        ],
+        answer: [`C`],
+        explanation: `A、B 為牛頓第二運動定律；D 為牛頓第三運動定律；C 為第一運動定律（慣性定律）。`
+      },
+      {
+        id: 16, chapter: `3-2`, type: `multi`,
+        stem: `下列哪些物理現象可以直接用「慣性定律」解釋？（應選 3 項）`,
+        options: [
+          `拍打棉被或衣服可去除附著的灰塵`,
+          `甩動濕雨傘並驟然停止，可將雨傘上的水珠甩飛`,
+          `公車突然加速起動時，車內站立的乘客容易向後仰`,
+          `腳踏車在水平路面上不再踩踏板，最終會慢慢停下`
+        ],
+        answer: [`A`, `B`, `C`],
+        explanation: `A、B、C 皆因物體（灰塵、水珠、乘客上半身）保有原運動狀態之慣性而與載體分離或傾倒。\nD 則是因為地面摩擦力與空氣阻力（外力不為零）改變了運動狀態，屬於受外力減速。`
+      },
+      {
+        id: 17, chapter: `3-2`, type: `single`,
+        stem: `從水平等速飛行的飛機上每隔 $5$ 秒釋放 $1$ 顆救災物資，總共釋放 $4$ 顆，不計空氣阻力。在物資著地前，地面上的觀察者會看見這些物資呈現何種排列？`,
+        options: [
+          `與飛機排列在同一條鉛直線上`,
+          `排列成一條斜向後方直線，且飛機在最前方`,
+          `排列成一條斜向前方直線`,
+          `全部重疊在同一點一起落下`
+        ],
+        answer: [`A`],
+        explanation: `物資脫離飛機瞬間具有與飛機相同的水平初速度 $v$。因水平方向不受力，依慣性定律，物資水平方向維持等速 $v$ 前進，故每一時刻水平位置皆與飛機相同，排列於同一條鉛直線上。`
+      },
+      {
+        id: 18, chapter: `3-2`, type: `single`,
+        stem: `質量為 $0.15\\text{ kg}$ 的靜止棒球，被投手以平均施力加速 $0.15\\text{ s}$ 後，以 $162\\text{ km/h}$ 的水平速度擲出。請問投手對棒球的平均施力量值約為多少牛頓？`,
+        options: [
+          `$16.2\\text{ N}$`,
+          `$30\\text{ N}$`,
+          `$45\\text{ N}$`,
+          `$108\\text{ N}$`
+        ],
+        answer: [`C`],
+        explanation: `1. 單位換算：$v = 162\\text{ km/h} = \\frac{162}{3.6} = 45\\text{ m/s}$。\n2. 由 $F = m\\frac{\\Delta v}{\\Delta t} = 0.15 \\times \\frac{45 - 0}{0.15} = 45\\text{ N}$。`
+      },
+      {
+        id: 19, chapter: `3-2`, type: `single`,
+        stem: `以高速攝影機拍攝質量 $50\\text{ g}$ 網球水平撞擊球拍過程，球水平速度在 $0.2\\text{ s}$ 內由 $+40\\text{ m/s}$ 變為反向 $-40\\text{ m/s}$。則球受到球拍的平均作用力量值為何？`,
+        options: [
+          `$2\\text{ N}$`,
+          `$10\\text{ N}$`,
+          `$20\\text{ N}$`,
+          `$200\\text{ N}$`
+        ],
+        answer: [`C`],
+        explanation: `1. 質量 $m = 50\\text{ g} = 0.05\\text{ kg}$。\n2. 速度變化量值 $|\\Delta v| = |-40 - 40| = 80\\text{ m/s}$。\n3. 平均作用力 $F = 0.05 \\times \\frac{80}{0.2} = 20\\text{ N}$。`
+      },
+      {
+        id: 20, chapter: `3-2`, type: `single`,
+        stem: `質量 $5\\text{ kg}$ 的物體以繩繫住，在鉛直方向以 $59\\text{ N}$ 的拉力向上拉之（取重力加速度 $g = 9.8\\text{ m/s}^2$）。則物體的加速度為何？`,
+        options: [
+          `$1.0\\text{ m/s}^2$ 向上`,
+          `$2.0\\text{ m/s}^2$ 向上`,
+          `$9.8\\text{ m/s}^2$ 向上`,
+          `$11.8\\text{ m/s}^2$ 向上`
+        ],
+        answer: [`B`],
+        explanation: `1. 物體重力 $W = mg = 5 \\times 9.8 = 49\\text{ N}$ 向下。\n2. 向上合力 $F_{\\text{合}} = 59 - 49 = 10\\text{ N}$ 向上。\n3. 加速度 $a = \\frac{F_{\\text{合}}}{m} = \\frac{10}{5} = 2.0\\text{ m/s}^2$ 向上。`
+      },
+      {
+        id: 21, chapter: `3-2`, type: `multi`,
+        stem: `小車靜置於光滑水平面上，以彈簧向右拉小車（拉力方向不變）。若運動過程中彈簧伸長量逐漸變小（但仍大於零），則下列有關小車的敘述哪些正確？（應選 3 項）`,
+        options: [
+          `小車所受的彈力逐漸減小`,
+          `小車的加速度量值逐漸減小`,
+          `小車的速率逐漸減小`,
+          `小車的速率持續增加`
+        ],
+        answer: [`A`, `B`, `D`],
+        explanation: `1. 彈簧伸長量減小，依虎克定律 $F = k\\Delta\\ell$，彈力逐漸減小（A 正確）。\n2. 光滑平面無摩擦，合力即彈力，故加速度 $a = F/m$ 逐漸減小（B 正確）。\n3. 因加速度方向始終與運動方向相同，只要 $a > 0$，速率仍會持續增加（D 正確，C 錯誤）。`
+      },
+      {
+        id: 22, chapter: `3-2`, type: `single`,
+        stem: `一書本靜置於水平桌面上，設地球對書本的萬有引力為 $W$，桌面對書本的正向力為 $N$。下列敘述何者正確？`,
+        options: [
+          `$W$ 與 $N$ 互為作用力與反作用力`,
+          `$W$ 的反作用力是書本壓桌面的力`,
+          `$N$ 的反作用力是書本施於桌面的力`,
+          `若將書本移到月球，正向力 $N$ 量值不變`
+        ],
+        answer: [`C`],
+        explanation: `1. $W$（地球吸書本）與 $N$（桌面撐書本）皆作用在「書本」上，為「兩力平衡」，並非作用力與反作用力（A 錯）。\n2. $W$ 的反作用力是「書本吸引地球的力」（B 錯）。\n3. $N$（桌面施於書本）的反作用力是「書本施於桌面的力」（C 正確）。`
+      },
+      {
+        id: 23, chapter: `3-2`, type: `multi`,
+        stem: `一金屬球以質量可忽略的細線靜止懸掛於天花板。設 $W_1$ 為地球施於金屬球的重力，$W_2$ 為金屬球對地球的引力，$T_1$ 為細線施於金屬球的力，$T_2$ 為細線施於天花板的力，$T_3$ 為金屬球施於細線的力。哪些敘述正確？（應選 3 項）`,
+        options: [
+          `$T_1$ 與 $T_2$ 互為作用力與反作用力`,
+          `$W_1$ 與 $W_2$ 互為作用力與反作用力`,
+          `$T_1$ 與 $T_3$ 互為作用力與反作用力`,
+          `$T_1、T_2、T_3、W_1、W_2$ 五個力的量值均相等`
+        ],
+        answer: [`B`, `C`, `D`],
+        explanation: `1. 作用力與反作用力是兩物體名稱互換：$W_1$（地球→球）與 $W_2$（球→地球）互為反作用力（B 正確）；$T_1$（線→球）與 $T_3$（球→線）互為反作用力（C 正確）。\n2. $T_2$ 是線施於天花板，其反作用力應為天花板拉細線（A 錯）。\n3. 系統靜力平衡且細線質量忽略，故所有張力與重力均相等（D 正確）。`
+      },
+      {
+        id: 24, chapter: `3-2`, type: `single`,
+        stem: `一靜止於水平桌面上的木塊重量為 $W$，今施予一個向上的垂直拉力 $F$（且 $F < W$，木塊仍靜止於桌面）。則桌面給木塊的正向力 $N$ 大小為何？`,
+        options: [
+          `$N = W$`,
+          `$N = W + F$`,
+          `$N = W - F$`,
+          `$N = 0$`
+        ],
+        answer: [`C`],
+        explanation: `木塊靜止平衡，向上總力 $=$ 向下總力 $\\implies N + F = W \\implies N = W - F$。`
+      },
+      {
+        id: 25, chapter: `3-2`, type: `single`,
+        stem: `當電梯鋼索斷裂而處於「自由落下」狀態時，電梯內的物體處於「失重狀態」。關於此失重狀態的物理意義，下列何者正確？`,
+        options: [
+          `物體在此時不受地球萬有引力作用`,
+          `物體的質量暫時變為零`,
+          `地板對物體的正向力（視重）變為零`,
+          `物體的加速度為零`
+        ],
+        answer: [`C`],
+        explanation: `電梯自由落下時，物體仍受重力 $mg$ 並產生向下加速度 $g$；依 $mg - N = mg \\implies N = 0$，僅是接觸面正向力（視重）為零。`
+      },
+      {
+        id: 26, chapter: `3-2`, type: `single`,
+        stem: `兩條完全相同的彈簧 A 與 B，A 一端固定於牆上，另一端以 $200\\text{ gw}$ 拉之，伸長量為 $10\\text{ cm}$。今將 B 彈簧兩端各以 $400\\text{ gw}$ 同時向外拉（未超過彈性限度），則 B 彈簧的伸長量為何？`,
+        options: [
+          `$10\\text{ cm}$`,
+          `$20\\text{ cm}$`,
+          `$30\\text{ cm}$`,
+          `$40\\text{ cm}$`
+        ],
+        answer: [`B`],
+        explanation: `1. A 彈簧固定於牆上，牆壁亦對彈簧施力 $200\\text{ gw}$ 維持平衡，故彈簧內部張力為 $200\\text{ gw}$。\n2. B 彈簧兩端各拉 $400\\text{ gw}$，彈簧內部張力為 $400\\text{ gw}$，為 A 的 $2$ 倍。\n3. 依虎克定律 $F = k\\Delta\\ell$，伸長量亦為 $2$ 倍，即 $20\\text{ cm}$。`
+      },
+      {
+        id: 27, chapter: `3-2`, type: `single`,
+        stem: `一質量 $5\\text{ kg}$ 木塊置於粗糙水平面上，同時受向右水平力 $F_1 = 15\\text{ kgw}$ 與向左水平力 $F_2 = 5\\text{ kgw}$ 作用時仍靜止不動。今撤去 $F_1$，只保留向左的 $F_2 = 5\\text{ kgw}$，則此時木塊所受摩擦力為何？`,
+        options: [
+          `$5\\text{ kgw}$ 向右`,
+          `$10\\text{ kgw}$ 向右`,
+          `$10\\text{ kgw}$ 向左`,
+          `$15\\text{ kgw}$ 向左`
+        ],
+        answer: [`A`],
+        explanation: `1. 原先合力為 $15 - 5 = 10\\text{ kgw}$ 向右時木塊仍靜止，代表最大靜摩擦力 $f_{s,\\max} \\ge 10\\text{ kgw}$。\n2. 僅施以向左 $5\\text{ kgw}$ 時，因小於 $f_{s,\\max}$，木塊依舊靜止；靜摩擦力大小等於外力 $5\\text{ kgw}$，方向向右。`
+      },
+      {
+        id: 28, chapter: `3-2`, type: `single`,
+        stem: `質量 $400\\text{ g}$ 的木塊靜置於水平桌面上，至少須施以 $200\\text{ gw}$ 的水平拉力才可使木塊開始移動。若在木塊上加放一個 $100\\text{ g}$ 的砝碼，則至少須施多少水平拉力才能開始移動？`,
+        options: [
+          `$200\\text{ gw}$`,
+          `$250\\text{ gw}$`,
+          `$300\\text{ gw}$`,
+          `$400\\text{ gw}$`
+        ],
+        answer: [`B`],
+        explanation: `1. 最大靜摩擦力與正向力成正比（$f_{s,\\max} = \\mu_s N$）。\n2. 原質量 $400\\text{ g}$ 需 $200\\text{ gw}$，加放砝碼後總質量變為 $500\\text{ g}$（為原來的 $\\frac{5}{4}$ 倍）。\n3. 所需拉力 $= 200 \\times \\frac{5}{4} = 250\\text{ gw}$。`
+      },
+      {
+        id: 29, chapter: `3-2`, type: `multi`,
+        stem: `一質量 $1\\text{ kg}$ 物體靜止於水平面，受水平外力 $F$ 由小而大作用，所受摩擦力 $f$ 與外力 $F$ 關係如下（最大靜摩擦力在 $F=2\\text{ N}$ 時為 $2\\text{ N}$；$F > 2\\text{ N}$ 滑動後動摩擦力恆為 $1.5\\text{ N}$）。取 $g = 10\\text{ m/s}^2$，下列哪些正確？（應選 3 項）`,
+        figureSvg: `<svg viewBox="0 0 320 140" style="width:100%;height:140px;display:block;"><line x1="40" y1="115" x2="290" y2="115" class="chart-axis"/><line x1="40" y1="15" x2="40" y2="115" class="chart-axis"/><polyline points="40,115 110,35 110,55 270,55" style="fill:none;stroke:var(--data-1);stroke-width:2.5;"/><circle cx="110" cy="35" r="3.5" style="fill:var(--data-2);"/><text x="110" y="25" text-anchor="middle" class="chart-label">P(2N, 2N)</text><text x="160" y="48" class="chart-label">Q→R 動摩擦 1.5N</text><text x="110" y="130" text-anchor="middle" class="chart-label">2N</text><text x="200" y="130" text-anchor="middle" class="chart-label">3N</text><text x="32" y="38" text-anchor="end" class="chart-label">2N</text><text x="32" y="58" text-anchor="end" class="chart-label">1.5N</text></svg>`,
+        options: [
+          `作用力達最高點 $P(2\\text{ N})$ 時，物體加速度為零`,
+          `接觸面最大靜摩擦力為 $2\\text{ N}$，正向力為 $10\\text{ N}$`,
+          `當外力 $F = 3\\text{ N}$ 時，物體加速度為 $1.5\\text{ m/s}^2$`,
+          `滑動後若外力 $F$ 持續增大，物體加速度仍保持不變`
+        ],
+        answer: [`A`, `B`, `C`],
+        explanation: `A 正確：$P$ 點剛要動但仍屬靜摩擦區，合力為零，加速度為零。\nB 正確：$f_{s,\\max} = 2\\text{ N}$，$N = mg = 1\\times 10 = 10\\text{ N}$。\nC 正確：$F=3\\text{ N}$ 時合力 $F - f_k = 3 - 1.5 = 1.5\\text{ N}$，故 $a = \\frac{1.5}{1} = 1.5\\text{ m/s}^2$。\nD 錯誤：動摩擦力 $f_k$ 為定值，外力 $F$ 愈大，合力 $F - f_k$ 愈大，加速度愈大。`
+      },
+      {
+        id: 30, chapter: `3-2`, type: `single`,
+        stem: `下列四個在水平直線上運動的物體，何者所受「合力為零」？`,
+        options: [
+          `剛從樹上脫落向下掉落的蘋果`,
+          `在粗糙平面上滑行而逐漸停下的木塊`,
+          `在高速公路上以時速 $100\\text{ km/h}$ 等速直線行駛的汽車`,
+          `在圓形跑道上以 $10\\text{ m/s}$ 等速率跑步的選手`
+        ],
+        answer: [`C`],
+        explanation: `依牛頓第一與第二運動定律，合力為零等價於「加速度為零」（即靜止或等速直線運動）。D 為等速率「圓周」運動，速度方向持續改變，具有向心加速度，合力不為零。`
+      },
+
+      // --- 3-3: Q31 - Q40 ---
+      {
+        id: 31, chapter: `3-3`, type: `single`,
+        stem: `關於天文學演進史中關鍵科學家的貢獻，下列配對何者「錯誤」？`,
+        options: [
+          `托勒米——提出以地球為中心的「地心說」`,
+          `哥白尼——提出「日心說」，且已將行星軌道修正為橢圓`,
+          `第谷——累積大量高精準度的行星天文觀測數據`,
+          `克卜勒——歸納第谷數據提出行星三大運動定律`
+        ],
+        answer: [`B`],
+        explanation: `哥白尼提出日心說時仍認為行星繞太陽作「正圓」軌道運動；是克卜勒分析第谷的數據後才發現軌道為「橢圓」（第一定律）。`
+      },
+      {
+        id: 32, chapter: `3-3`, type: `single`,
+        stem: `關於「演繹法」與「歸納法」在物理學發展上的對應，下列敘述何者正確？`,
+        options: [
+          `克卜勒從第谷觀測資料中總結出三大定律，屬於演繹法`,
+          `牛頓從運動定律出發推導出萬有引力與距離平方成反比，屬於演繹法`,
+          `亞里斯多德主張自然運動，屬於近代歸納法`,
+          `科學研究只要有歸納法與演繹法即可，不需要創見與實驗`
+        ],
+        answer: [`B`],
+        explanation: `克卜勒從數據找規律是「歸納法」；牛頓從基本公理定律推導結果是「演繹法」（B 正確）。`
+      },
+      {
+        id: 33, chapter: `3-3`, type: `single`,
+        stem: `地球繞太陽作橢圓軌道公轉，當地球位於「近日點」與「遠日點」時，下列比較何者正確？`,
+        options: [
+          `在近日點的公轉速率小於遠日點`,
+          `在近日點的公轉速率大於遠日點`,
+          `兩點速率相等，因為繞太陽作等速率運動`,
+          `在近日點地球受到太陽的引力較小`
+        ],
+        answer: [`B`],
+        explanation: `依克卜勒第二定律（面積定律），單位時間連線掃過面積相等，故距離太陽愈近（近日點）時速率愈快，且引力亦愈大。`
+      },
+      {
+        id: 34, chapter: `3-3`, type: `single`,
+        stem: `若某彗星繞太陽運行的軌道半長軸（平均軌道半徑）為地球軌道半徑的 $9$ 倍，則該彗星繞太陽公轉一週的週期約為幾年？`,
+        options: [
+          `$3$ 年`,
+          `$9$ 年`,
+          `$27$ 年`,
+          `$81$ 年`
+        ],
+        answer: [`C`],
+        explanation: `依克卜勒第三定律 $\\frac{R^3}{T^2} = \\text{定值}$，故 $\\left(\\frac{T_{\\text{彗}}}{T_{\\text{地}}}\\right)^2 = \\left(\\frac{R_{\\text{彗}}}{R_{\\text{地}}}\\right)^3 = 9^3 = 729 \\implies T_{\\text{彗}} = \\sqrt{729} = 27\\text{ 年}$。`
+      },
+      {
+        id: 35, chapter: `3-3`, type: `multi`,
+        stem: `關於克卜勒行星三大運動定律的適用範圍與物理意涵，下列敘述哪些正確？（應選 2 項）`,
+        options: [
+          `太陽與地球的連線，和太陽與火星的連線，在相同時間內掃過的面積必相等`,
+          `同一顆行星與太陽的連線，在相等時間內掃過的面積必相等`,
+          `繞行木星運轉的多顆木星衛星之間，也滿足 $\\frac{R^3}{T^2} = \\text{定值}$`,
+          `地球公轉週期與月球繞地球公轉週期可直接使用同一個 $\\frac{R^3}{T^2}$ 常數比較`
+        ],
+        answer: [`B`, `C`],
+        explanation: `1. 第二定律（面積定律）僅適用於「同一顆行星」（A 錯，B 正確）。\n2. 第三定律適用於繞行「同一中心天體」的星體群，故木星的衛星群可共用同一常數（C 正確），但地球繞太陽與月球繞地球中心天體不同，常數不同（D 錯）。`
+      },
+      {
+        id: 36, chapter: `3-3`, type: `single`,
+        stem: `某人造衛星繞地球作橢圓軌道運行，近日點距地心為 $r$，遠日點距地心為 $3r$。則此橢圓軌道的「平均軌道半徑」為何？`,
+        options: [
+          `$r$`,
+          `$1.5r$`,
+          `$2r$`,
+          `$4r$`
+        ],
+        answer: [`C`],
+        explanation: `平均軌道半徑即橢圓半長軸 $R = \\frac{r_{\\text{近}} + r_{\\text{遠}}}{2} = \\frac{r + 3r}{2} = 2r$。`
+      },
+      {
+        id: 37, chapter: `3-3`, type: `single`,
+        stem: `兩顆人造衛星 A、B 繞地球作圓周運動，若軌道半徑比 $R_A : R_B = 1 : 4$，則兩衛星公轉週期比 $T_A : T_B$ 為何？`,
+        options: [
+          `$1 : 2$`,
+          `$1 : 4$`,
+          `$1 : 8$`,
+          `$1 : 16$`
+        ],
+        answer: [`C`],
+        explanation: `兩者皆繞地球運行，適用克卜勒第三定律：$\\frac{T_A}{T_B} = \\left(\\frac{R_A}{R_B}\\right)^{3/2} = \\left(\\frac{1}{4}\\right)^{3/2} = \\frac{1}{8}$。`
+      },
+      {
+        id: 38, chapter: `3-3`, type: `multi`,
+        stem: `牛頓將地球重力與天體運行統一為萬有引力定律。假設地球半徑為 $R$，若某物體由地表移至離地表高度為 $R$（即距地心 $2R$）的高空，則下列敘述哪些正確？（應選 2 項）`,
+        options: [
+          `物體的質量變為原來的 $\\frac{1}{4}$`,
+          `物體所受的重力（萬有引力）變為原來的 $\\frac{1}{4}$`,
+          `該處的重力加速度變為地表處的 $\\frac{1}{4}$`,
+          `物體處於無重力狀態，完全不受地球吸引`
+        ],
+        answer: [`B`, `C`],
+        explanation: `1. 質量為物體本身屬性，不隨位置改變（A 錯）。\n2. 距地心距離從 $R$ 增為 $2R$（$2$ 倍），依平方反比律 $F = \\frac{GMm}{r^2}$，重力與重力加速度皆變為原來的 $\\frac{1}{2^2} = \\frac{1}{4}$（B、C 正確）。`
+      },
+      {
+        id: 39, chapter: `3-3`, type: `single`,
+        stem: `下雨時雨滴從高空落下，最初受重力而加速，但隨著速度增加，空氣阻力也變大，最終雨滴以穩定的「終端速度」等速落下。當雨滴達終端速度時，下列敘述何者正確？`,
+        options: [
+          `雨滴不受任何力作用`,
+          `雨滴所受空氣阻力大於重力`,
+          `雨滴所受空氣阻力等於重力，合力為零`,
+          `雨滴加速度仍為 $9.8\\text{ m/s}^2$`
+        ],
+        answer: [`C`],
+        explanation: `雨滴以「等速」落下時，依牛頓第一與第二運動定律，其加速度為零，代表所受向上空氣阻力與向下重力大小相等、合力為零。`
+      },
+      {
+        id: 40, chapter: `3-3`, type: `multi`,
+        stem: `【綜合素養】若一顆小行星以極扁平的橢圓軌道繞太陽運行，且已知其公轉週期為 $8$ 年，近日點與太陽距離為 $1\\text{ AU}$（天文單位）。下列推論哪些正確？（應選 2 項）`,
+        options: [
+          `此小行星的平均軌道半徑（半長軸）為 $4\\text{ AU}$`,
+          `此小行星的遠日點與太陽距離為 $7\\text{ AU}$`,
+          `小行星在近日點與遠日點所受太陽萬有引力相等`,
+          `從近日點移動到遠日點的過程中，小行星與太陽連線掃過面積的速率愈來愈慢`
+        ],
+        answer: [`A`, `B`],
+        explanation: `1. 由克卜勒第三定律（以地球 $R=1\\text{ AU}, T=1\\text{ 年}$ 為基準）：$R^3 = T^2 = 8^2 = 64 \\implies R = 4\\text{ AU}$（A 正確）。\n2. 平均軌道半徑 $R = \\frac{r_{\\text{近}} + r_{\\text{遠}}}{2} \\implies 4 = \\frac{1 + r_{\\text{遠}}}{2} \\implies r_{\\text{遠}} = 7\\text{ AU}$（B 正確）。\n3. 近日點距離小引力大（C 錯）；面積定律指出掃過面積的速率處處相等（D 錯）。`
+      }
+    ];
+
+    // ==========================================
+    // 4. APPLICATION STATE & PERSISTENCE
+    // ==========================================
+    let appState = {
+      exploredNodes: [`root`],
+      quizAnswers: {},   // { qId: ['A', ...] }
+      quizGraded: {},    // { qId: true/false }
+      currentFilter: `all`
+    };
+
+    let simParams = { x0: 0, v0: 0, a: 3, t: 4 };
+    let simAnimId = null;
+    let isSimPlaying = false;
+    let lastFrameTime = 0;
+
+    let fricForce = 6;
+
+    async function saveState() {
+      const statusEl = document.getElementById(`persistence-status`);
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+          if (statusEl) statusEl.textContent = `進度已自動儲存`;
+        }
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `本機工作階段中`;
+      }
+    }
+
+    async function loadState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.exploredNodes)) appState.exploredNodes = saved.exploredNodes;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (saved.quizGraded && typeof saved.quizGraded === `object`) appState.quizGraded = saved.quizGraded;
+            if (typeof saved.currentFilter === `string`) appState.currentFilter = saved.currentFilter;
+          }
+        }
+      } catch (err) {
+        // Fallback to default state
+      }
+    }
+
+    // ==========================================
+    // 5. KA-TEX RENDER HELPER
+    // ==========================================
+    function renderMath(targetEl) {
+      if (!targetEl || typeof renderMathInElement !== `function`) return;
+      try {
+        renderMathInElement(targetEl, {
+          delimiters: [
+            { left: `$$`, right: `$$`, display: true },
+            { left: `$`, right: `$`, display: false }
+          ],
+          throwOnError: false
+        });
+      } catch (e) {
+        // ignore render error
+      }
+    }
+
+    // ==========================================
+    // 6. MIND MAP INTERACTION (HOISTED)
+    // ==========================================
+    function selectMindNode(nodeId) {
+      const data = mindMapNodes[nodeId];
+      if (!data) return;
+
+      document.querySelectorAll(`.mm-node`).forEach((el) => el.classList.remove(`selected`));
+      const targetNode = document.getElementById(`node-` + nodeId);
+      if (targetNode) targetNode.classList.add(`selected`);
+
+      document.querySelectorAll(`.mm-link`).forEach((el) => el.classList.remove(`active`));
+      const directLink = document.getElementById(`link-` + nodeId);
+      if (directLink) directLink.classList.add(`active`);
+      if (nodeId.startsWith(`s1`)) {
+        const b1 = document.getElementById(`link-b1`);
+        if (b1) b1.classList.add(`active`);
+      } else if (nodeId.startsWith(`s2`)) {
+        const b2 = document.getElementById(`link-b2`);
+        if (b2) b2.classList.add(`active`);
+      } else if (nodeId.startsWith(`s3`)) {
+        const b3 = document.getElementById(`link-b3`);
+        if (b3) b3.classList.add(`active`);
+      }
+
+      const tagEl = document.getElementById(`mm-tag`);
+      const codeEl = document.getElementById(`mm-code`);
+      const titleEl = document.getElementById(`mm-title`);
+      const descEl = document.getElementById(`mm-desc`);
+      const formulaEl = document.getElementById(`mm-formula`);
+      const tipEl = document.getElementById(`mm-tip`);
+      const jumpEl = document.getElementById(`mm-jump`);
+      const inspector = document.getElementById(`mm-inspector`);
+
+      if (tagEl) tagEl.textContent = data.tag;
+      if (codeEl) codeEl.textContent = data.code;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (formulaEl) formulaEl.textContent = data.formula;
+      if (tipEl) tipEl.innerHTML = `<strong>學習要領：</strong>` + data.tip;
+      if (jumpEl) jumpEl.setAttribute(`href`, data.jump);
+
+      if (inspector) renderMath(inspector);
+
+      if (!appState.exploredNodes.includes(nodeId)) {
+        appState.exploredNodes.push(nodeId);
+        updateKPIs();
+        saveState();
+      }
+    }
+
+    // ==========================================
+    // 7. DERIVATION & GUIDED EXAMPLES (HOISTED)
+    // ==========================================
+    function showKinDerivation(idx, btn) {
+      const step = kinDerivations[idx];
+      if (!step) return;
+      document.querySelectorAll(`#kin-step-pills .step-pill`).forEach((p) => p.classList.remove(`active`));
+      if (btn) btn.classList.add(`active`);
+
+      const stage = document.getElementById(`kin-derivation-stage`);
+      if (!stage) return;
+      stage.innerHTML = `
+        <h4 class="subhead" style="margin-bottom: 0;">${step.title}</h4>
+        <p>${step.body}</p>
+        <div class="formula-display">${step.formula}</div>
+        <p>${step.note}</p>
+      `;
+      renderMath(stage);
+    }
+
+    function showDynDerivation(idx, btn) {
+      const step = dynDerivations[idx];
+      if (!step) return;
+      document.querySelectorAll(`#dyn-step-pills .step-pill`).forEach((p) => p.classList.remove(`active`));
+      if (btn) btn.classList.add(`active`);
+
+      const stage = document.getElementById(`dyn-derivation-stage`);
+      if (!stage) return;
+      stage.innerHTML = `
+        <h4 class="subhead" style="margin-bottom: 0;">${step.title}</h4>
+        <p>${step.body}</p>
+        <div class="formula-display">${step.formula}</div>
+        <p>${step.note}</p>
+      `;
+      renderMath(stage);
+    }
+
+    function revealNextStep(exId) {
+      const container = document.getElementById(exId + `-steps`);
+      if (!container) return;
+      const hiddenStep = container.querySelector(`.guide-step.hidden`);
+      if (hiddenStep) {
+        hiddenStep.classList.remove(`hidden`);
+        renderMath(hiddenStep);
+      }
+    }
+
+    // ==========================================
+    // 8. MOTION SIMULATOR (DEDICATED HANDLERS)
+    // ==========================================
+    function syncX0FromSlider(val) {
+      const num = document.getElementById(`input-x0`);
+      if (num) num.value = val;
+      simParams.x0 = parseFloat(val) || 0;
+      setPresetCustom();
+      renderMotionSimulator();
+    }
+    function syncX0FromNumber(val) {
+      const sld = document.getElementById(`slider-x0`);
+      let v = parseFloat(val);
+      if (isNaN(v)) v = 0;
+      v = Math.max(-20, Math.min(20, v));
+      if (sld) sld.value = v;
+      simParams.x0 = v;
+      setPresetCustom();
+      renderMotionSimulator();
+    }
+
+    function syncV0FromSlider(val) {
+      const num = document.getElementById(`input-v0`);
+      if (num) num.value = val;
+      simParams.v0 = parseFloat(val) || 0;
+      setPresetCustom();
+      renderMotionSimulator();
+    }
+    function syncV0FromNumber(val) {
+      const sld = document.getElementById(`slider-v0`);
+      let v = parseFloat(val);
+      if (isNaN(v)) v = 0;
+      v = Math.max(-15, Math.min(15, v));
+      if (sld) sld.value = v;
+      simParams.v0 = v;
+      setPresetCustom();
+      renderMotionSimulator();
+    }
+
+    function syncAFromSlider(val) {
+      const num = document.getElementById(`input-a`);
+      if (num) num.value = val;
+      simParams.a = parseFloat(val) || 0;
+      setPresetCustom();
+      renderMotionSimulator();
+    }
+    function syncAFromNumber(val) {
+      const sld = document.getElementById(`slider-a`);
+      let v = parseFloat(val);
+      if (isNaN(v)) v = 0;
+      v = Math.max(-10, Math.min(10, v));
+      if (sld) sld.value = v;
+      simParams.a = v;
+      setPresetCustom();
+      renderMotionSimulator();
+    }
+
+    function syncTFromSlider(val) {
+      const num = document.getElementById(`input-t`);
+      if (num) num.value = val;
+      simParams.t = parseFloat(val) || 0;
+      renderMotionSimulator();
+    }
+    function syncTFromNumber(val) {
+      const sld = document.getElementById(`slider-t`);
+      let v = parseFloat(val);
+      if (isNaN(v)) v = 0;
+      v = Math.max(0, Math.min(6, v));
+      if (sld) sld.value = v;
+      simParams.t = v;
+      renderMotionSimulator();
+    }
+
+    function setPresetCustom() {
+      const sel = document.getElementById(`sim-preset`);
+      if (sel && sel.value !== `custom`) sel.value = `custom`;
+    }
+
+    function applySimPreset(preset) {
+      if (preset === `uniform`) {
+        simParams = { x0: -10, v0: 6, a: 0, t: 4 };
+      } else if (preset === `accel`) {
+        simParams = { x0: 0, v0: 0, a: 3, t: 4 };
+      } else if (preset === `brake`) {
+        simParams = { x0: 0, v0: 12, a: -4, t: 4.5 };
+      } else if (preset === `freefall`) {
+        simParams = { x0: 0, v0: 0, a: 9.8, t: 3 };
+      } else {
+        return;
+      }
+      const sets = [
+        [`slider-x0`, `input-x0`, simParams.x0],
+        [`slider-v0`, `input-v0`, simParams.v0],
+        [`slider-a`, `input-a`, simParams.a],
+        [`slider-t`, `input-t`, simParams.t]
+      ];
+      sets.forEach(([sId, nId, val]) => {
+        const s = document.getElementById(sId);
+        const n = document.getElementById(nId);
+        if (s) s.value = val;
+        if (n) n.value = val;
+      });
+      renderMotionSimulator();
+    }
+
+    function resetSimTime() {
+      isSimPlaying = false;
+      if (simAnimId) cancelAnimationFrame(simAnimId);
+      const lbl = document.getElementById(`sim-play-label`);
+      if (lbl) lbl.textContent = `播放運動動畫`;
+      simParams.t = 0;
+      const s = document.getElementById(`slider-t`);
+      const n = document.getElementById(`input-t`);
+      if (s) s.value = 0;
+      if (n) n.value = 0;
+      renderMotionSimulator();
+    }
+
+    function toggleSimPlay() {
+      const lbl = document.getElementById(`sim-play-label`);
+      if (isSimPlaying) {
+        isSimPlaying = false;
+        if (simAnimId) cancelAnimationFrame(simAnimId);
+        if (lbl) lbl.textContent = `播放運動動畫`;
+        return;
+      }
+      if (simParams.t >= 6) simParams.t = 0;
+      isSimPlaying = true;
+      if (lbl) lbl.textContent = `暫停動畫`;
+      lastFrameTime = performance.now();
+      simAnimId = requestAnimationFrame(stepSimAnim);
+    }
+
+    function stepSimAnim(now) {
+      if (!isSimPlaying) return;
+      const dt = (now - lastFrameTime) / 1000;
+      lastFrameTime = now;
+      simParams.t = Math.min(6, simParams.t + dt);
+      const s = document.getElementById(`slider-t`);
+      const n = document.getElementById(`input-t`);
+      if (s) s.value = simParams.t.toFixed(1);
+      if (n) n.value = simParams.t.toFixed(1);
+      renderMotionSimulator();
+      if (simParams.t >= 6) {
+        isSimPlaying = false;
+        const lbl = document.getElementById(`sim-play-label`);
+        if (lbl) lbl.textContent = `播放運動動畫`;
+        return;
+      }
+      simAnimId = requestAnimationFrame(stepSimAnim);
+    }
+
+    function renderMotionSimulator() {
+      const { x0, v0, a, t } = simParams;
+      const v = v0 + a * t;
+      const dx = v0 * t + 0.5 * a * t * t;
+      const x = x0 + dx;
+      const dv = a * t;
+
+      // Update readouts
+      const roX = document.getElementById(`ro-x`);
+      const roDx = document.getElementById(`ro-dx`);
+      const roV = document.getElementById(`ro-v`);
+      const roDv = document.getElementById(`ro-dv`);
+      const statusEl = document.getElementById(`sim-status-label`);
+
+      if (roX) roX.textContent = x.toFixed(1) + ` m`;
+      if (roDx) roDx.textContent = (dx >= 0 ? `+` : ``) + dx.toFixed(1) + ` m`;
+      if (roV) roV.textContent = (v >= 0 ? `+` : ``) + v.toFixed(1) + ` m/s`;
+      if (roDv) roDv.textContent = (dv >= 0 ? `+` : ``) + dv.toFixed(1) + ` m/s`;
+
+      if (statusEl) {
+        if (Math.abs(a) < 0.01 && Math.abs(v) < 0.01) statusEl.textContent = `靜止狀態`;
+        else if (Math.abs(a) < 0.01) statusEl.textContent = `等速運動`;
+        else if (Math.abs(v) < 0.1) statusEl.textContent = `瞬時靜止（折返點）`;
+        else if (v * a > 0) statusEl.textContent = v > 0 ? `正向加速中` : `負向加速中`;
+        else statusEl.textContent = `速度與加速度反向（減速中）`;
+      }
+
+      // 1. Track SVG (-40 to +80)
+      const trackSvg = document.getElementById(`sim-track-svg`);
+      if (trackSvg) {
+        const minX = -40, maxX = 80;
+        const mapTrack = (val) => 30 + ((Math.max(minX, Math.min(maxX, val)) - minX) / (maxX - minX)) * 540;
+        const px = mapTrack(x);
+        const px0 = mapTrack(x0);
+        const zeroX = mapTrack(0);
+        trackSvg.innerHTML = `
+          <line x1="30" y1="34" x2="570" y2="34" style="stroke:var(--outline-variant);stroke-width:2;" />
+          <line x1="${zeroX}" y1="24" x2="${zeroX}" y2="44" style="stroke:var(--on-surface);stroke-width:1.5;" />
+          <text x="${zeroX}" y="56" text-anchor="middle" class="chart-label">0m</text>
+          <text x="30" y="56" text-anchor="middle" class="chart-label">-40m</text>
+          <text x="570" y="56" text-anchor="middle" class="chart-label">+80m</text>
+          <circle cx="${px0}" cy="34" r="4" style="fill:var(--surface-container-low);stroke:var(--secondary);stroke-width:2;" />
+          <line x1="${px0}" y1="34" x2="${px}" y2="34" style="stroke:var(--data-2);stroke-width:3;opacity:0.6;" />
+          <circle cx="${px}" cy="34" r="8" style="fill:var(--data-1);stroke:var(--on-primary);stroke-width:2;" />
+          <text x="${px}" y="18" text-anchor="middle" class="chart-label" style="fill:var(--on-surface);font-weight:700;">x=${x.toFixed(1)}m</text>
+        `;
+      }
+
+      // 2. Helper to compute axis ranges across t=0..6
+      const samples = [];
+      for (let i = 0; i <= 60; i++) {
+        const ti = i * 0.1;
+        samples.push({
+          t: ti,
+          x: x0 + v0 * ti + 0.5 * a * ti * ti,
+          v: v0 + a * ti,
+          a: a
+        });
+      }
+
+      const drawPlot = (svgId, key, curVal, yBoundMin, yBoundMax, colorVar, shadeArea, tangentSlope) => {
+        const svg = document.getElementById(svgId);
+        if (!svg) return;
+        const W = 260, H = 180, padL = 36, padR = 14, padT = 14, padB = 26;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const minY = Math.min(yBoundMin, ...samples.map((s) => s[key]));
+        const maxY = Math.max(yBoundMax, ...samples.map((s) => s[key]));
+        const spanY = Math.max(4, maxY - minY);
+        const y0 = minY - spanY * 0.1;
+        const y1 = maxY + spanY * 0.1;
+
+        const mapX = (ti) => padL + (ti / 6) * plotW;
+        const mapY = (yi) => padT + plotH - ((yi - y0) / (y1 - y0)) * plotH;
+
+        const zeroY = mapY(0);
+        const pts = samples.map((s) => `${mapX(s.t).toFixed(1)},${mapY(s[key]).toFixed(1)}`).join(` `);
+
+        let shadeHtml = ``;
+        if (shadeArea && t > 0) {
+          const areaPts = samples.filter((s) => s.t <= t + 0.001);
+          const polyPts = [
+            `${mapX(0).toFixed(1)},${zeroY.toFixed(1)}`,
+            ...areaPts.map((s) => `${mapX(s.t).toFixed(1)},${mapY(s[key]).toFixed(1)}`),
+            `${mapX(t).toFixed(1)},${mapY(curVal).toFixed(1)}`,
+            `${mapX(t).toFixed(1)},${zeroY.toFixed(1)}`
+          ].join(` `);
+          shadeHtml = `<polygon points="${polyPts}" style="fill:color-mix(in srgb, ${colorVar} 20%, transparent);" />`;
+        }
+
+        let tangentHtml = ``;
+        if (tangentSlope !== null) {
+          const dtTan = 1.0;
+          const tA = Math.max(0, t - dtTan);
+          const tB = Math.min(6, t + dtTan);
+          const yA = curVal + tangentSlope * (tA - t);
+          const yB = curVal + tangentSlope * (tB - t);
+          tangentHtml = `<line x1="${mapX(tA).toFixed(1)}" y1="${mapY(yA).toFixed(1)}" x2="${mapX(tB).toFixed(1)}" y2="${mapY(yB).toFixed(1)}" style="stroke:var(--data-4);stroke-width:2;stroke-dasharray:4 2;" />`;
+        }
+
+        const cx = mapX(t).toFixed(1);
+        const cy = mapY(curVal).toFixed(1);
+
+        svg.innerHTML = `
+          <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" class="chart-gridline" />
+          <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" class="chart-gridline" />
+          <line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${W - padR}" y2="${zeroY.toFixed(1)}" class="chart-axis" />
+          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" class="chart-axis" />
+          ${shadeHtml}
+          <polyline points="${pts}" style="fill:none;stroke:${colorVar};stroke-width:2.5;stroke-linejoin:round;" />
+          ${tangentHtml}
+          <line x1="${cx}" y1="${padT}" x2="${cx}" y2="${padT + plotH}" style="stroke:var(--outline-variant);stroke-width:1;" />
+          <circle cx="${cx}" cy="${cy}" r="4.5" style="fill:${colorVar};stroke:var(--on-primary);stroke-width:1.5;" />
+          <text x="${padL - 4}" y="${zeroY + 3}" text-anchor="end" class="chart-label">0</text>
+          <text x="${padL - 4}" y="${padT + 6}" text-anchor="end" class="chart-label">${y1.toFixed(0)}</text>
+          <text x="${padL - 4}" y="${padT + plotH}" text-anchor="end" class="chart-label">${y0.toFixed(0)}</text>
+          <text x="${padL}" y="${H - 6}" text-anchor="middle" class="chart-label">0s</text>
+          <text x="${padL + plotW / 2}" y="${H - 6}" text-anchor="middle" class="chart-label">3s</text>
+          <text x="${W - padR}" y="${H - 6}" text-anchor="end" class="chart-label">6s</text>
+        `;
+      };
+
+      drawPlot(`chart-xt`, `x`, x, -20, 40, `var(--data-1)`, false, v);
+      drawPlot(`chart-vt`, `v`, v, -15, 25, `var(--data-2)`, true, null);
+      drawPlot(`chart-at`, `a`, a, -10, 10, `var(--data-3)`, true, null);
+    }
+
+    // ==========================================
+    // 9. FRICTION SIMULATOR (DEDICATED HANDLERS)
+    // ==========================================
+    function syncFricFromSlider(val) {
+      const num = document.getElementById(`input-fric-f`);
+      if (num) num.value = val;
+      fricForce = parseFloat(val) || 0;
+      renderFrictionChart();
+    }
+    function syncFricFromNumber(val) {
+      const sld = document.getElementById(`slider-fric-f`);
+      let v = parseFloat(val);
+      if (isNaN(v)) v = 0;
+      v = Math.max(0, Math.min(25, v));
+      if (sld) sld.value = v;
+      fricForce = v;
+      renderFrictionChart();
+    }
+
+    function renderFrictionChart() {
+      const svg = document.getElementById(`chart-friction`);
+      const stEl = document.getElementById(`fric-state`);
+      const fEl = document.getElementById(`fric-f`);
+      const aEl = document.getElementById(`fric-a`);
+      if (!svg) return;
+
+      const F = fricForce;
+      const fsMax = 10, fk = 7, m = 2;
+      let f = 0, a = 0, stateText = `靜止平衡`;
+      if (F <= fsMax) {
+        f = F;
+        a = 0;
+        stateText = F === fsMax ? `臨界最大靜摩擦` : `靜止平衡`;
+      } else {
+        f = fk;
+        a = (F - fk) / m;
+        stateText = `滑動加速中`;
+      }
+
+      if (stEl) stEl.textContent = stateText;
+      if (fEl) fEl.textContent = f.toFixed(1) + ` N`;
+      if (aEl) aEl.textContent = a.toFixed(2) + ` m/s²`;
+
+      const mapX = (val) => 44 + (val / 25) * 290;
+      const mapY = (val) => 155 - (val / 12) * 125;
+
+      const px = mapX(F).toFixed(1);
+      const py = mapY(f).toFixed(1);
+      const pMaxX = mapX(10).toFixed(1);
+      const pMaxY = mapY(10).toFixed(1);
+      const pkY = mapY(7).toFixed(1);
+
+      svg.innerHTML = `
+        <line x1="44" y1="155" x2="340" y2="155" class="chart-axis" />
+        <line x1="44" y1="20" x2="44" y2="155" class="chart-axis" />
+        <line x1="${pMaxX}" y1="25" x2="${pMaxX}" y2="155" class="chart-gridline" />
+        <polyline points="44,155 ${pMaxX},${pMaxY} ${pMaxX},${pkY} 334,${pkY}" style="fill:none;stroke:var(--data-1);stroke-width:2.5;stroke-linejoin:round;" />
+        <circle cx="${pMaxX}" cy="${pMaxY}" r="3.5" style="fill:var(--data-2);" />
+        <circle cx="${px}" cy="${py}" r="5.5" style="fill:var(--data-4);stroke:var(--on-primary);stroke-width:1.5;" />
+        <text x="${pMaxX}" y="22" text-anchor="middle" class="chart-label" style="fill:var(--tertiary);font-weight:700;">fs,max = 10N</text>
+        <text x="240" y="${parseFloat(pkY) - 8}" text-anchor="middle" class="chart-label" style="fill:var(--secondary);font-weight:700;">fk = 7N (定值)</text>
+        <text x="38" y="158" text-anchor="end" class="chart-label">0</text>
+        <text x="38" y="${pkY}" text-anchor="end" class="chart-label">7N</text>
+        <text x="38" y="${pMaxY}" text-anchor="end" class="chart-label">10N</text>
+        <text x="${pMaxX}" y="170" text-anchor="middle" class="chart-label">10N</text>
+        <text x="334" y="170" text-anchor="end" class="chart-label">F = 25N</text>
+      `;
+    }
+
+    // ==========================================
+    // 10. QUIZ RENDERING & GRADING (HOISTED)
+    // ==========================================
+    function setQuizFilter(filter, btn) {
+      appState.currentFilter = filter;
+      document.querySelectorAll(`.filter-chip`).forEach((el) => el.classList.remove(`active`));
+      if (btn) btn.classList.add(`active`);
+      renderQuizList();
+      saveState();
+    }
+
+    function toggleOption(qId, optLetter, qType) {
+      if (appState.quizGraded[qId]) return; // already graded
+      const current = appState.quizAnswers[qId] ? [...appState.quizAnswers[qId]] : [];
+      if (qType === `single`) {
+        appState.quizAnswers[qId] = [optLetter];
+      } else {
+        const idx = current.indexOf(optLetter);
+        if (idx >= 0) current.splice(idx, 1);
+        else current.push(optLetter);
+        current.sort();
+        appState.quizAnswers[qId] = current;
+      }
+      renderSingleQuizCard(qId);
+      updateKPIs();
+      saveState();
+    }
+
+    function gradeQuestion(qId) {
+      const sel = appState.quizAnswers[qId] || [];
+      if (sel.length === 0) {
+        const msgEl = document.getElementById(`q-msg-` + qId);
+        if (msgEl) msgEl.textContent = `請先選擇選項再批改。`;
+        return;
+      }
+      appState.quizGraded[qId] = true;
+      renderSingleQuizCard(qId);
+      updateKPIs();
+      saveState();
+    }
+
+    function retryQuestion(qId) {
+      delete appState.quizGraded[qId];
+      delete appState.quizAnswers[qId];
+      renderSingleQuizCard(qId);
+      updateKPIs();
+      saveState();
+    }
+
+    function gradeAllAnswered() {
+      let newlyGraded = 0;
+      quizQuestions.forEach((q) => {
+        const sel = appState.quizAnswers[q.id] || [];
+        if (sel.length > 0 && !appState.quizGraded[q.id]) {
+          appState.quizGraded[q.id] = true;
+          newlyGraded++;
+        }
+      });
+      renderQuizList();
+      updateKPIs();
+      saveState();
+      const msg = document.getElementById(`quiz-summary-msg`);
+      if (msg) {
+        msg.textContent = newlyGraded > 0
+          ? `已完成批改新增的 ${newlyGraded} 題作答！`
+          : `所有已選作答皆已批改，請點選題目選項作答。`;
+      }
+    }
+
+    function evaluateQuestion(q) {
+      const sel = appState.quizAnswers[q.id] || [];
+      const ans = q.answer;
+      if (!appState.quizGraded[q.id]) return { status: `ungraded`, score: 0 };
+
+      if (q.type === `single`) {
+        const isCorrect = sel.length === 1 && sel[0] === ans[0];
+        return { status: isCorrect ? `correct` : `wrong`, score: isCorrect ? 1 : 0 };
+      } else {
+        // Multi-choice scoring: 4 options total; if 0 wrong mismatches => 1.0, 1 mismatch => 0.6, >=2 => 0
+        const allOpts = [`A`, `B`, `C`, `D`];
+        let mismatch = 0;
+        allOpts.forEach((opt) => {
+          const inSel = sel.includes(opt);
+          const inAns = ans.includes(opt);
+          if (inSel !== inAns) mismatch++;
+        });
+        if (mismatch === 0) return { status: `correct`, score: 1 };
+        if (mismatch === 1) return { status: `partial`, score: 0.6 };
+        return { status: `wrong`, score: 0 };
+      }
+    }
+
+    function buildQuizCardHtml(q) {
+      const letters = [`A`, `B`, `C`, `D`];
+      const sel = appState.quizAnswers[q.id] || [];
+      const isGraded = !!appState.quizGraded[q.id];
+      const evalRes = evaluateQuestion(q);
+
+      let cardStatusClass = ``;
+      if (isGraded) {
+        if (evalRes.status === `correct`) cardStatusClass = `status-correct`;
+        else if (evalRes.status === `partial`) cardStatusClass = `status-partial`;
+        else cardStatusClass = `status-wrong`;
+      }
+
+      const typeLabel = q.type === `single`
+        ? `單選題`
+        : `多選題（應選 ${q.answer.length} 項）`;
+
+      const optionsHtml = q.options.map((optText, i) => {
+        const ltr = letters[i];
+        const isSel = sel.includes(ltr);
+        const isAns = q.answer.includes(ltr);
+        let optClass = ``;
+        if (isGraded) {
+          if (isSel && isAns) optClass = `opt-correct`;
+          else if (isSel && !isAns) optClass = `opt-wrong`;
+          else if (!isSel && isAns) optClass = `opt-missed`;
+        } else if (isSel) {
+          optClass = `selected`;
+        }
+        return `
+          <button type="button" class="option-btn ${optClass}" ${isGraded ? `disabled` : ``} onclick="toggleOption(${q.id}, '${ltr}', '${q.type}')">
+            <span class="opt-letter">${ltr}.</span>
+            <span>${optText}</span>
+          </button>
+        `;
+      }).join(``);
+
+      let feedbackHtml = ``;
+      if (isGraded) {
+        let fbClass = `feedback-wrong`;
+        let fbText = `答錯了 — 正確答案為 ${q.answer.join(`、`)}`;
+        if (evalRes.status === `correct`) {
+          fbClass = `feedback-correct`;
+          fbText = `完全正確（答案：${q.answer.join(`、`)}）`;
+        } else if (evalRes.status === `partial`) {
+          fbClass = `feedback-partial`;
+          fbText = `部分正確（差一個選項，得 60% 分數）— 正確答案為 ${q.answer.join(`、`)}`;
+        }
+        const stepsHtml = q.explanation.split(`\n`).map((line) => `<p>${line}</p>`).join(``);
+        feedbackHtml = `
+          <div class="feedback-banner ${fbClass}">${fbText}</div>
+          <div class="solution-box">
+            <strong>完整解題步驟解析：</strong>
+            ${stepsHtml}
+          </div>
+        `;
+      }
+
+      const qNum = String(q.id).padStart(2, `0`);
+      return `
+        <div class="quiz-meta">
+          <div class="quiz-tags">
+            <span class="index-num">Q${qNum}</span>
+            <span class="tag-type">${q.chapter}</span>
+            <span class="tag-type ${q.type === `multi` ? `tag-multi` : ``}">${typeLabel}</span>
+          </div>
+          <span class="inline-msg" id="q-msg-${q.id}"></span>
+        </div>
+        <div class="quiz-stem">${q.stem}</div>
+        ${q.figureSvg ? `<div class="quiz-figure">${q.figureSvg}</div>` : ``}
+        <div class="options-grid">${optionsHtml}</div>
+        <div class="quiz-actions">
+          <span class="mono" style="font-size: var(--label-size); color: var(--on-surface-variant);">
+            ${sel.length > 0 ? `已選擇：${sel.join(`, `)}` : `尚未選擇選項`}
+          </span>
+          <div class="btn-group">
+            ${!isGraded
+              ? `<button type="button" class="btn btn-primary btn-sm" onclick="gradeQuestion(${q.id})">批改此題</button>`
+              : `<button type="button" class="btn btn-sm" onclick="retryQuestion(${q.id})">重新作答此題</button>`
+            }
+          </div>
+        </div>
+        ${feedbackHtml}
+      `;
+    }
+
+    function renderSingleQuizCard(qId) {
+      const q = quizQuestions.find((item) => item.id === qId);
+      const card = document.getElementById(`quiz-card-` + qId);
+      if (!q || !card) return;
+      const isGraded = !!appState.quizGraded[q.id];
+      const evalRes = evaluateQuestion(q);
+      card.className = `quiz-card` + (isGraded
+        ? (evalRes.status === `correct` ? ` status-correct` : evalRes.status === `partial` ? ` status-partial` : ` status-wrong`)
+        : ``);
+      card.innerHTML = buildQuizCardHtml(q);
+      renderMath(card);
+    }
+
+    function renderQuizList() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      const f = appState.currentFilter;
+      const filtered = quizQuestions.filter((q) => {
+        if (f === `all`) return true;
+        if (f === `3-1` || f === `3-2` || f === `3-3`) return q.chapter === f;
+        if (f === `single` || f === `multi`) return q.type === f;
+        if (f === `unanswered`) return !(appState.quizAnswers[q.id] && appState.quizAnswers[q.id].length > 0);
+        if (f === `wrong`) {
+          if (!appState.quizGraded[q.id]) return false;
+          return evaluateQuestion(q).status !== `correct`;
+        }
+        return true;
+      });
+
+      const msgEl = document.getElementById(`quiz-summary-msg`);
+      if (msgEl) {
+        msgEl.textContent = `目前篩選顯示 ${filtered.length} / ${quizQuestions.length} 題。`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="figure-card">
+            <h3 class="subhead">目前篩選條件下沒有題目</h3>
+            <p>您可能已經完成此分類中的所有題目，或尚未產生錯題紀錄。</p>
+            <div style="margin-top: var(--space-md);">
+              <button type="button" class="btn btn-primary" onclick="resetFilterToAll()">顯示全部 40 題</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((q) => {
+        const isGraded = !!appState.quizGraded[q.id];
+        const evalRes = evaluateQuestion(q);
+        const cls = isGraded
+          ? (evalRes.status === `correct` ? ` status-correct` : evalRes.status === `partial` ? ` status-partial` : ` status-wrong`)
+          : ``;
+        return `<article class="quiz-card${cls}" id="quiz-card-${q.id}">${buildQuizCardHtml(q)}</article>`;
+      }).join(``);
+
+      renderMath(container);
+    }
+
+    function resetFilterToAll() {
+      appState.currentFilter = `all`;
+      document.querySelectorAll(`.filter-chip`).forEach((el, idx) => {
+        el.classList.toggle(`active`, idx === 0);
+      });
+      renderQuizList();
+      saveState();
+    }
+
+    // ==========================================
+    // 11. KPI, RESET & EXPORT (HOISTED)
+    // ==========================================
+    function updateKPIs() {
+      const mmEl = document.getElementById(`kpi-mindmap`);
+      const ansEl = document.getElementById(`kpi-answered`);
+      const gradSub = document.getElementById(`kpi-graded-sub`);
+      const accEl = document.getElementById(`kpi-accuracy`);
+      const scoreSub = document.getElementById(`kpi-score-sub`);
+
+      if (mmEl) mmEl.textContent = `${appState.exploredNodes.length} / 13`;
+
+      const answeredCount = quizQuestions.filter((q) => appState.quizAnswers[q.id] && appState.quizAnswers[q.id].length > 0).length;
+      const gradedQs = quizQuestions.filter((q) => appState.quizGraded[q.id]);
+
+      if (ansEl) ansEl.textContent = `${answeredCount} / 40`;
+      if (gradSub) gradSub.textContent = `已即時批改 ${gradedQs.length} 題`;
+
+      if (gradedQs.length === 0) {
+        if (accEl) accEl.textContent = `—`;
+        if (scoreSub) scoreSub.textContent = `完成批改後計算答對率`;
+      } else {
+        let totalScore = 0;
+        let fullCorrect = 0;
+        gradedQs.forEach((q) => {
+          const ev = evaluateQuestion(q);
+          totalScore += ev.score;
+          if (ev.status === `correct`) fullCorrect++;
+        });
+        const pct = Math.round((totalScore / gradedQs.length) * 100);
+        if (accEl) accEl.textContent = `${pct}%`;
+        if (scoreSub) scoreSub.textContent = `全對 ${fullCorrect} 題｜加權得分 ${(totalScore * 2.5).toFixed(1)} / 100`;
+      }
+    }
+
+    function handleResetQuiz(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認清除作答`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `重設評量作答`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設評量作答`;
+      appState.quizAnswers = {};
+      appState.quizGraded = {};
+      renderQuizList();
+      updateKPIs();
+      saveState();
+    }
+
+    function handleResetProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `確認重設全部？`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `重設進度`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設進度`;
+      appState = {
+        exploredNodes: [`root`],
+        quizAnswers: {},
+        quizGraded: {},
+        currentFilter: `all`
+      };
+      selectMindNode(`root`);
+      resetFilterToAll();
+      updateKPIs();
+      saveState();
+    }
+
+    function exportProgress() {
+      const lines = [`題號,章節,題型,您的作答,正確答案,批改狀態`];
+      quizQuestions.forEach((q) => {
+        const sel = (appState.quizAnswers[q.id] || []).join(` `);
+        const ans = q.answer.join(` `);
+        const st = appState.quizGraded[q.id] ? evaluateQuestion(q).status : `ungraded`;
+        lines.push(`${q.id},${q.chapter},${q.type},${sel || `未答`},${ans},${st}`);
+      });
+      const csv = `\uFEFF` + lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `chapter3_motion_progress.csv`
+        });
+      }
+    }
+
+    // ==========================================
+    // 12. INITIALIZATION
+    // ==========================================
+    async function initApp() {
+      await loadState();
+      document.querySelectorAll(`.mm-node`).forEach((nodeEl) => {
+        nodeEl.addEventListener(`keydown`, (e) => {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            const id = nodeEl.id.replace(`node-`, ``);
+            selectMindNode(id);
+          }
+        });
+      });
+      renderMotionSimulator();
+      renderFrictionChart();
+      renderQuizList();
+      updateKPIs();
+      renderMath(document.body);
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

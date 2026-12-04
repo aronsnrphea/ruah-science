@@ -1,0 +1,3439 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>第 2 章 物質的組成與交互作用｜高中物理互動學習觀測站</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js" defer></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic & Focus */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      /* Fonts (Chinese first for non-Latin coverage) */
+      --font-headline: 'Noto Serif TC', 'EB Garamond', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 14%, transparent);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.125rem, 1.04rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: var(--tertiary);
+      text-decoration: none;
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .coord-zh {
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 0;
+    }
+    .title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--primary);
+      margin-top: var(--space-sm);
+      text-transform: uppercase;
+    }
+    .hero-lede {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+
+    /* Quick Section Index Nav */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .nav-num {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Section Headings */
+    .chapter-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-head {
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0;
+    }
+    .section-sub {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-sm) 0 0;
+    }
+
+    /* Nocturne Panels & Observation Wells */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.3;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .badge-mint {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border-color: color-mix(in srgb, var(--data-4) 35%, transparent);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-active {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Adaptive Layouts */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stat-tile {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .stat-val {
+      font-family: var(--font-label);
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+    .stat-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Mind Map */
+    .mindmap-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .mindmap-svg {
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+      display: block;
+    }
+    .mm-link {
+      fill: none;
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out);
+    }
+    .mm-link.is-active {
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+    .mm-node {
+      cursor: pointer;
+    }
+    .mm-node rect {
+      fill: var(--surface-container);
+      stroke: var(--outline);
+      stroke-width: 1.25;
+      rx: 6;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+    .mm-node:hover rect {
+      fill: var(--surface-container-high);
+      stroke: var(--tertiary);
+    }
+    .mm-node.is-selected rect {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+    .mm-node.is-root rect {
+      fill: var(--surface-container-high);
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+    .mm-node text {
+      fill: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      pointer-events: none;
+    }
+    .mm-node .mm-sub {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 10.5px;
+    }
+    .mm-node.is-selected text {
+      fill: var(--on-primary-container);
+    }
+
+    /* Tables */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.obs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    .obs-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .obs-table td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    .obs-table tr:last-child td { border-bottom: none; }
+    .obs-table .num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Formulas & Derivations */
+    .formula-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .derivation-step {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-sm) 0;
+      border-bottom: var(--hairline);
+    }
+    .derivation-step:last-child { border-bottom: none; }
+    .step-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      background: var(--brass-tint);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      white-space: nowrap;
+    }
+
+    /* Interactive Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+    input[type="number"], select {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      color: var(--on-surface);
+    }
+    select { padding-right: var(--space-xl); }
+
+    /* Interactive Labs SVG */
+    .sim-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .particle-dot {
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    /* Callouts */
+    .callout-note {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .callout-sky {
+      border-left-color: var(--tertiary);
+    }
+    .callout-mint {
+      border-left-color: var(--positive);
+    }
+
+    /* Worked Examples */
+    .example-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .guide-step {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: none;
+    }
+    .guide-step.is-visible {
+      display: block;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+
+    /* Quiz / Assessment */
+    .quiz-dashboard {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .q-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: var(--space-xs);
+    }
+    .q-cell {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .q-cell:hover { border-color: var(--tertiary); color: var(--on-surface); }
+    .q-cell.is-answered { border-color: var(--primary); color: var(--primary); }
+    .q-cell.is-correct { background: var(--positive-tint); border-color: var(--positive); color: var(--positive); }
+    .q-cell.is-wrong { background: var(--error-tint); border-color: var(--error); color: var(--error); }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .q-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .q-card.state-correct { border-color: var(--positive); }
+    .q-card.state-wrong { border-color: var(--error); }
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-stem {
+      font-size: 1.035rem;
+      line-height: 1.7;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--tertiary);
+    }
+    .option-btn.is-selected {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+    }
+    .option-btn.is-right-choice {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+    }
+    .option-btn.is-wrong-choice {
+      background: var(--error-tint);
+      border-color: var(--error);
+    }
+    .opt-key {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--primary);
+      min-width: 1.75rem;
+      flex-shrink: 0;
+    }
+    .q-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+    .q-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .q-feedback.ok { background: var(--positive-tint); color: var(--positive); }
+    .q-feedback.bad { background: var(--error-tint); color: var(--error); }
+    .q-feedback.warn { background: var(--brass-tint); color: var(--warning); }
+
+    .solution-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: none;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .solution-box.is-open {
+      display: flex;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .sol-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1200px;
+      margin: var(--space-xl) auto 0;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .split-asymmetric, .split-equal {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .hero-header {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .panel, .panel-low, .formula-card, .example-card, .quiz-dashboard, .q-card {
+        padding: var(--space-md);
+      }
+      .derivation-step {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div class="coord-label">
+        <span>CH.02 // OBSERVATORY ATLAS</span>
+        <span class="badge badge-brass coord-zh">高中物理（全）</span>
+      </div>
+      <h1 class="title">第 2 章 物質的組成與<em>交互作用</em></h1>
+      <div class="deck-brass">FROM BROWNIAN MOTION TO QUARKS &amp; THE FOUR FUNDAMENTAL FORCES</div>
+      <p class="hero-lede">
+        從微觀花粉的不規則碰撞出發，一路深入原子的空曠空間、質子與中子內部的夸克結構，最後以牛頓萬有引力、庫侖靜電力與四種基本交互作用統一自然界從極光到星系運行的物理規律。
+      </p>
+
+      <nav class="chapter-nav" aria-label="章節快速導覽">
+        <a class="nav-pill" href="#sec-mindmap"><span class="nav-num">01</span> 互動心智圖</a>
+        <a class="nav-pill" href="#sec-2-1"><span class="nav-num">02</span> 2-1 物質組成與三態</a>
+        <a class="nav-pill" href="#sec-2-2"><span class="nav-num">03</span> 2-2 原子尺度與夸克</a>
+        <a class="nav-pill" href="#sec-2-3-deriv"><span class="nav-num">04</span> 2-3 萬有引力與庫侖定律推導</a>
+        <a class="nav-pill" href="#sec-forces"><span class="nav-num">05</span> 四種基本作用力圖表解析</a>
+        <a class="nav-pill" href="#sec-examples"><span class="nav-num">06</span> 經典範例與引導解題</a>
+        <a class="nav-pill" href="#sec-quiz"><span class="nav-num">07</span> 互動式評量 40 題</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- 01. 互動心智圖 -->
+    <section id="sec-mindmap" class="chapter-section" aria-labelledby="h-mindmap">
+      <div class="section-head">
+        <div class="coord-label">01 // CONCEPT MAP</div>
+        <h2 id="h-mindmap" class="section-title">全章觀念心智圖：一張圖掌握「物質如何構成、力從何而來」</h2>
+        <p class="section-sub">點擊心智圖中任意節點，右側觀測面板將即時顯示核心概念、代表科學家與關鍵考試陷阱。</p>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="panel">
+          <div class="control-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+            <span class="badge">互動架構圖｜點選節點展開細節</span>
+            <div class="control-row">
+              <button type="button" class="btn btn-active" id="mm-btn-all" onclick="filterMindMap('all')">顯示全章</button>
+              <button type="button" class="btn" id="mm-btn-21" onclick="filterMindMap('2-1')">聚焦 2-1</button>
+              <button type="button" class="btn" id="mm-btn-22" onclick="filterMindMap('2-2')">聚焦 2-2</button>
+              <button type="button" class="btn" id="mm-btn-23" onclick="filterMindMap('2-3')">聚焦 2-3</button>
+            </div>
+          </div>
+
+          <div class="observation-well mindmap-wrap">
+            <svg class="mindmap-svg" viewBox="0 0 820 500" role="img" aria-label="第 2 章 物質的組成與交互作用 互動心智圖">
+              <!-- Connections -->
+              <path id="link-21" class="mm-link" d="M 165 250 C 215 250, 220 95, 275 95" />
+              <path id="link-22" class="mm-link" d="M 165 250 L 275 250" />
+              <path id="link-23" class="mm-link" d="M 165 250 C 215 250, 220 405, 275 405" />
+
+              <!-- 2-1 sublinks -->
+              <path class="mm-link sub-21" d="M 455 95 C 495 95, 505 42, 545 42" />
+              <path class="mm-link sub-21" d="M 455 95 L 545 95" />
+              <path class="mm-link sub-21" d="M 455 95 C 495 95, 505 148, 545 148" />
+
+              <!-- 2-2 sublinks -->
+              <path class="mm-link sub-22" d="M 455 250 C 495 250, 505 204, 545 204" />
+              <path class="mm-link sub-22" d="M 455 250 L 545 250" />
+              <path class="mm-link sub-22" d="M 455 250 C 495 250, 505 296, 545 296" />
+
+              <!-- 2-3 sublinks -->
+              <path class="mm-link sub-23" d="M 455 405 C 495 405, 505 352, 545 352" />
+              <path class="mm-link sub-23" d="M 455 405 C 495 405, 505 400, 545 400" />
+              <path class="mm-link sub-23" d="M 455 405 C 495 405, 505 448, 545 448" />
+
+              <!-- Root Node -->
+              <g class="mm-node is-root is-selected" data-node="root" onclick="selectMindNode('root')">
+                <rect x="16" y="214" width="149" height="72" />
+                <text x="90" y="244" text-anchor="middle">第 2 章 核心主軸</text>
+                <text x="90" y="266" text-anchor="middle" class="mm-sub">組成 × 結構 × 作用力</text>
+              </g>
+
+              <!-- Branch 2-1 -->
+              <g class="mm-node branch-21" data-node="sec21" onclick="selectMindNode('sec21')">
+                <rect x="275" y="65" width="180" height="60" />
+                <text x="365" y="91" text-anchor="middle">2-1 物質的組成</text>
+                <text x="365" y="111" text-anchor="middle" class="mm-sub">原子證據、三態與現象</text>
+              </g>
+              <g class="mm-node branch-21" data-node="brownian" onclick="selectMindNode('brownian')">
+                <rect x="545" y="21" width="252" height="42" />
+                <text x="671" y="47" text-anchor="middle">原子說・布朗運動・STM</text>
+              </g>
+              <g class="mm-node branch-21" data-node="states" onclick="selectMindNode('states')">
+                <rect x="545" y="74" width="252" height="42" />
+                <text x="671" y="100" text-anchor="middle">物質三態粒子間距與作用力</text>
+              </g>
+              <g class="mm-node branch-21" data-node="phenomena" onclick="selectMindNode('phenomena')">
+                <rect x="545" y="127" width="252" height="42" />
+                <text x="671" y="153" text-anchor="middle">聲波、極光、熱傳導與靜電</text>
+              </g>
+
+              <!-- Branch 2-2 -->
+              <g class="mm-node branch-22" data-node="sec22" onclick="selectMindNode('sec22')">
+                <rect x="275" y="220" width="180" height="60" />
+                <text x="365" y="246" text-anchor="middle">2-2 原子的尺度與結構</text>
+                <text x="365" y="266" text-anchor="middle" class="mm-sub">核外電子、原子核與夸克</text>
+              </g>
+              <g class="mm-node branch-22" data-node="models" onclick="selectMindNode('models')">
+                <rect x="545" y="183" width="252" height="42" />
+                <text x="671" y="209" text-anchor="middle">湯姆森 → 拉塞福 → 查兌克</text>
+              </g>
+              <g class="mm-node branch-22" data-node="quarks" onclick="selectMindNode('quarks')">
+                <rect x="545" y="230" width="252" height="42" />
+                <text x="671" y="256" text-anchor="middle">夸克模型（uud 與 udd）</text>
+              </g>
+              <g class="mm-node branch-22" data-node="scale" onclick="selectMindNode('scale')">
+                <rect x="545" y="275" width="252" height="42" />
+                <text x="671" y="301" text-anchor="middle">尺度級距：1 Å = 10⁵ fm</text>
+              </g>
+
+              <!-- Branch 2-3 -->
+              <g class="mm-node branch-23" data-node="sec23" onclick="selectMindNode('sec23')">
+                <rect x="275" y="375" width="180" height="60" />
+                <text x="365" y="401" text-anchor="middle">2-3 基本交互作用</text>
+                <text x="365" y="421" text-anchor="middle" class="mm-sub">自然界四種基本作用力</text>
+              </g>
+              <g class="mm-node branch-23" data-node="gravity" onclick="selectMindNode('gravity')">
+                <rect x="545" y="331" width="252" height="42" />
+                <text x="671" y="357" text-anchor="middle">重力（萬有引力定律）</text>
+              </g>
+              <g class="mm-node branch-23" data-node="em" onclick="selectMindNode('em')">
+                <rect x="545" y="379" width="252" height="42" />
+                <text x="671" y="405" text-anchor="middle">電磁力（靜電、接觸力本質）</text>
+              </g>
+              <g class="mm-node branch-23" data-node="nuclear" onclick="selectMindNode('nuclear')">
+                <rect x="545" y="427" width="252" height="42" />
+                <text x="671" y="453" text-anchor="middle">強核力（10⁻ ¹⁵ m）與弱核力（10⁻ ¹⁸ m）</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <aside class="panel" id="mindmap-detail" aria-live="polite">
+          <div class="coord-label" id="mm-detail-tag">NODE // CHAPTER OVERVIEW</div>
+          <h3 id="mm-detail-title" style="font-family: var(--font-headline); font-size: var(--subhead-size); margin: var(--space-xs) 0 var(--space-sm);">第 2 章 物質的組成與交互作用</h3>
+          <p id="mm-detail-body" style="color: var(--on-surface-variant); margin-top: 0;">
+            所有常見物質皆由原子組成，而原子內部又分電子與原子核（質子、中子與夸克）。自然界中的各種力——無論是天體運行、日常接觸力或太陽核融合——皆可歸類為四種基本交互作用的表現。
+          </p>
+          <div class="callout-note" id="mm-detail-tip" style="margin: var(--space-md) 0;">
+            <strong style="color: var(--primary);">觀念核心：</strong>
+            <span id="mm-detail-tip-text">請點選左側任一分支節點，檢視對應的定律公式、科學家貢獻與學測高頻陷阱。</span>
+          </div>
+          <div class="control-row" style="justify-content: space-between; margin-top: var(--space-md);">
+            <span class="badge badge-mint" id="mm-detail-badge">重點單元：2-1 / 2-2 / 2-3</span>
+            <a href="#sec-2-1" id="mm-detail-link" class="btn">前往章節整理</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 02. 2-1 物質的組成與三態 -->
+    <section id="sec-2-1" class="chapter-section" aria-labelledby="h-2-1">
+      <div class="section-head">
+        <div class="coord-label">02 // SECTION 2-1</div>
+        <h2 id="h-2-1" class="section-title">2-1 原子存在的實證、物質三態與自然現象微觀詮釋</h2>
+        <p class="section-sub">從古希臘邏輯思辨走向實驗證據：為什麼我們用光學顯微鏡看不到原子，卻能從花粉的運動確認原子真實存在？</p>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="panel">
+          <h3 style="font-family: var(--font-headline); margin: 0 0 var(--space-md);">科學家證實原子存在的五個關鍵里程碑</h3>
+          <div class="table-scroll">
+            <table class="obs-table">
+              <thead>
+                <tr>
+                  <th>年代</th>
+                  <th>科學家</th>
+                  <th>關鍵貢獻與物理意義</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num">1803</td>
+                  <td><strong>道耳頓</strong><br><span style="color: var(--on-surface-variant); font-size: var(--label-size);">John Dalton</span></td>
+                  <td>提出現代科學意義的<strong>原子說</strong>，將元素、原子與重量概念結合；每一種元素由各自特定質量的原子組成（當時認為原子不可再分割）。</td>
+                </tr>
+                <tr>
+                  <td class="num">1827</td>
+                  <td><strong>布朗</strong><br><span style="color: var(--on-surface-variant); font-size: var(--label-size);">Robert Brown</span></td>
+                  <td>觀察懸浮於水中的植物花粉作不規則折線運動，稱為<strong>布朗運動</strong>。水溫愈高、水分子熱運動愈劇烈，布朗運動現象愈明顯。</td>
+                </tr>
+                <tr>
+                  <td class="num">1905</td>
+                  <td><strong>愛因斯坦</strong><br><span style="color: var(--on-surface-variant); font-size: var(--label-size);">Albert Einstein</span></td>
+                  <td>以數學統計處理水分子對花粉的不均勻撞擊效應，成功解釋布朗運動並推算出<strong>亞佛加厥數</strong>；成為支持原子存在的第一個有力證據。</td>
+                </tr>
+                <tr>
+                  <td class="num">1908</td>
+                  <td><strong>佩蘭</strong><br><span style="color: var(--on-surface-variant); font-size: var(--label-size);">Jean Perrin</span></td>
+                  <td>透過精密實驗測量微粒分布，證實愛因斯坦的計算與觀測結果吻合，使科學界普遍接受原子真實存在。</td>
+                </tr>
+                <tr>
+                  <td class="num">1981</td>
+                  <td><strong>掃描穿隧顯微鏡 (STM)</strong></td>
+                  <td>因原子大小約 $1\text{ \AA} = 10^{-10}\text{ m}$，遠小於可見光波長（$4000\sim 7000\text{ \AA}$），人眼與光學顯微鏡皆無法直接看到原子；利用 STM 可在奈米尺度觀測並操縱物質表面原子排列。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Interactive 3-State Particle Simulator -->
+        <div class="panel">
+          <div class="control-row" style="justify-content: space-between; margin-bottom: var(--space-sm);">
+            <span class="badge badge-brass">互動微觀實驗室</span>
+            <span class="coord-label" id="state-readout">SOLID // 固定位置振動</span>
+          </div>
+          <h3 style="font-family: var(--font-headline); margin: 0 0 var(--space-sm);">物質三態粒子間距與熱振動模擬</h3>
+
+          <div class="control-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-active" id="btn-solid" onclick="setMatterState('solid')">固態 Solid</button>
+            <button type="button" class="btn" id="btn-liquid" onclick="setMatterState('liquid')">液態 Liquid</button>
+            <button type="button" class="btn" id="btn-gas" onclick="setMatterState('gas')">氣態 Gas</button>
+          </div>
+
+          <div class="observation-well" style="margin-bottom: var(--space-md);">
+            <svg id="matter-svg" class="sim-svg" viewBox="0 0 380 200" role="img" aria-label="物質三態微觀粒子運動模擬圖">
+              <rect x="8" y="8" width="364" height="184" rx="4" style="fill: none; stroke: var(--outline-variant); stroke-width: 1;" />
+              <g id="matter-particles"></g>
+            </svg>
+          </div>
+
+          <div class="control-group" style="margin-bottom: var(--space-md);">
+            <label for="temp-slider" class="control-label">
+              <span>環境溫度（微觀動能）</span>
+              <span id="temp-val-label" style="color: var(--primary);">300 K（常溫）</span>
+            </label>
+            <input type="range" id="temp-slider" min="100" max="900" step="50" value="300" oninput="updateMatterTemp(this.value)">
+          </div>
+
+          <div id="matter-explain" class="callout-note callout-sky">
+            <strong style="color: var(--tertiary);">固態微觀性質：</strong>
+            粒子平均距離最短、束縛力最強，粒子在固定平衡位置作小幅度來回振盪，故具有固定形狀與固定體積。
+          </div>
+          <p style="font-size: var(--label-size); color: var(--on-surface-variant); margin: var(--space-sm) 0 0;">
+            一般分子間距：固態 &lt; 液態 &lt; 氣態；少數例外如<strong>水</strong>，同質量下固態冰的體積大於液態水。
+          </p>
+        </div>
+      </div>
+
+      <!-- Natural Phenomena Cards -->
+      <div class="card-grid">
+        <article class="panel-low">
+          <div class="coord-label">PHENOMENON 01</div>
+          <h4 style="font-family: var(--font-headline); font-size: var(--subhead-size); margin: var(--space-xs) 0;">聲音的傳遞</h4>
+          <p style="color: var(--on-surface-variant); margin: 0;">說話或樂器發聲時，空氣分子透過連續的<strong>碰撞與來回振動</strong>將疏密波能量傳遞出去，屬於原子間交互作用的宏觀表現。</p>
+        </article>
+        <article class="panel-low">
+          <div class="coord-label">PHENOMENON 02</div>
+          <h4 style="font-family: var(--font-headline); font-size: var(--subhead-size); margin: var(--space-xs) 0;">極光發光機制</h4>
+          <p style="color: var(--on-surface-variant); margin: 0;">來自太陽的高速帶電粒子受<strong>地球磁場</strong>引導進入南北極大氣層，與高空大氣原子高速碰撞激發而發出絢麗光芒。</p>
+        </article>
+        <article class="panel-low">
+          <div class="coord-label">PHENOMENON 03</div>
+          <h4 style="font-family: var(--font-headline); font-size: var(--subhead-size); margin: var(--space-xs) 0;">熱傳導與摩擦生熱</h4>
+          <p style="color: var(--on-surface-variant); margin: 0;">鐵湯匙放入熱水時，水分子撞擊金屬原子並藉由內部導電電子逐步傳熱；天冷搓手則是皮膚表面原子交互作用增加振動動能。</p>
+        </article>
+        <article class="panel-low">
+          <div class="coord-label">PHENOMENON 04</div>
+          <h4 style="font-family: var(--font-headline); font-size: var(--subhead-size); margin: var(--space-xs) 0;">摩擦起電現象</h4>
+          <p style="color: var(--on-surface-variant); margin: 0;">塑膠尺摩擦紙張時，紙面原子較易失去電子轉移至塑膠尺，使紙帶正電、尺帶負電而產生異性靜電相吸。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03. 2-2 原子的尺度與結構 -->
+    <section id="sec-2-2" class="chapter-section" aria-labelledby="h-2-2">
+      <div class="section-head">
+        <div class="coord-label">03 // SECTION 2-2</div>
+        <h2 id="h-2-2" class="section-title">2-2 原子的尺度、次原子結構與夸克拼圖</h2>
+        <p class="section-sub">原子並非實心球體，它的絕大部分空間空曠無比——幾乎所有質量都集中在半徑僅約 $10^{-15}\text{ m}$ 的原子核。</p>
+      </div>
+
+      <!-- Atomic Scale Explorer -->
+      <div class="panel">
+        <div class="control-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div>
+            <div class="coord-label">LOGARITHMIC SCALE EXPLORER</div>
+            <h3 style="font-family: var(--font-headline); margin: var(--space-xs) 0 0;">微觀尺度對數儀：從可見光到夸克（$10^{-6}\text{ m} \to 10^{-18}\text{ m}$）</h3>
+          </div>
+          <span class="badge badge-brass">$1\text{ \AA} = 10^{-10}\text{ m} = 10^5\text{ fm}$</span>
+        </div>
+
+        <div class="observation-well" style="margin-bottom: var(--space-md);">
+          <svg class="sim-svg" viewBox="0 0 820 155" role="img" aria-label="微觀尺度對數軸線">
+            <line x1="50" y1="78" x2="770" y2="78" style="stroke: var(--outline); stroke-width: 2;" />
+            <!-- Scale markers -->
+            <g class="mm-node is-selected" data-scale="s1" onclick="selectScale('s1')">
+              <circle cx="95" cy="78" r="9" style="fill: var(--data-2);" />
+              <text x="95" y="45" text-anchor="middle" style="fill: var(--tertiary); font-family: var(--font-label); font-size: 12px;">10⁻⁷ m</text>
+              <text x="95" y="114" text-anchor="middle" style="fill: var(--on-surface); font-size: 13px;">可見光波長</text>
+              <text x="95" y="132" text-anchor="middle" style="fill: var(--on-surface-variant); font-size: 11px;">4000–7000 Å</text>
+            </g>
+            <g class="mm-node" data-scale="s2" onclick="selectScale('s2')">
+              <circle cx="245" cy="78" r="9" style="fill: var(--data-1);" />
+              <text x="245" y="45" text-anchor="middle" style="fill: var(--primary); font-family: var(--font-label); font-size: 12px;">10⁻¹⁰ m (1 Å)</text>
+              <text x="245" y="114" text-anchor="middle" style="fill: var(--on-surface); font-size: 13px;">原子半徑</text>
+              <text x="245" y="132" text-anchor="middle" style="fill: var(--on-surface-variant); font-size: 11px;">電子活動範圍</text>
+            </g>
+            <g class="mm-node" data-scale="s3" onclick="selectScale('s3')">
+              <circle cx="410" cy="78" r="9" style="fill: var(--data-3);" />
+              <text x="410" y="45" text-anchor="middle" style="fill: var(--positive); font-family: var(--font-label); font-size: 12px;">10⁻¹⁴ m</text>
+              <text x="410" y="114" text-anchor="middle" style="fill: var(--on-surface); font-size: 13px;">原子核尺度</text>
+              <text x="410" y="132" text-anchor="middle" style="fill: var(--on-surface-variant); font-size: 11px;">僅佔原子 10⁻⁴ 倍徑</text>
+            </g>
+            <g class="mm-node" data-scale="s4" onclick="selectScale('s4')">
+              <circle cx="575" cy="78" r="9" style="fill: var(--data-1);" />
+              <text x="575" y="45" text-anchor="middle" style="fill: var(--primary); font-family: var(--font-label); font-size: 12px;">10⁻¹⁵ m (1 fm)</text>
+              <text x="575" y="114" text-anchor="middle" style="fill: var(--on-surface); font-size: 13px;">質子與中子</text>
+              <text x="575" y="132" text-anchor="middle" style="fill: var(--on-surface-variant); font-size: 11px;">強核力作用範圍</text>
+            </g>
+            <g class="mm-node" data-scale="s5" onclick="selectScale('s5')">
+              <circle cx="725" cy="78" r="9" style="fill: var(--data-4);" />
+              <text x="725" y="45" text-anchor="middle" style="fill: var(--data-4); font-family: var(--font-label); font-size: 12px;">&lt; 10⁻¹⁸ m</text>
+              <text x="725" y="114" text-anchor="middle" style="fill: var(--on-surface); font-size: 13px;">夸克與弱核力</text>
+              <text x="725" y="132" text-anchor="middle" style="fill: var(--on-surface-variant); font-size: 11px;">現今基本粒子尺度</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="scale-detail" class="callout-note callout-sky">
+          <strong style="color: var(--tertiary);">可見光波長（約 $4000\sim 7000\text{ \AA}$）：</strong>
+          因光波的繞射極限，光學顯微鏡無法解析遠小於其波長的物體；原子約 $1\text{ \AA}$，比可見光波長小了數千倍，因此必須使用掃描穿隧顯微鏡 (STM) 或電子顯微鏡才能間接成像。
+        </div>
+      </div>
+
+      <div class="split-equal">
+        <!-- Atomic Model Timeline -->
+        <div class="panel">
+          <div class="coord-label">DISCOVERY TIMELINE</div>
+          <h3 style="font-family: var(--font-headline); margin: var(--space-xs) 0 var(--space-md);">原子內部結構的探索歷程</h3>
+          <div class="derivation-step">
+            <span class="step-index">1897 湯姆森</span>
+            <div><strong>發現電子：</strong>由陰極射線在電場與磁場中的偏轉實驗確認電子帶負電，提出「西瓜模型」（正電均勻分布，電子嵌於其中）。</div>
+          </div>
+          <div class="derivation-step">
+            <span class="step-index">1911 拉塞福</span>
+            <div><strong>發現原子核：</strong>以 $\alpha$ 粒子撞擊金箔，發現絕大多數直線穿過、僅極少數大角度反彈，提出「有核模型」，隨後發現核內帶正電的質子。</div>
+          </div>
+          <div class="derivation-step">
+            <span class="step-index">1913 波耳</span>
+            <div><strong>特定軌道：</strong>提出原子中的電子只能在某些特定能階軌道運行，不會輻射電磁波而墜入原子核。</div>
+          </div>
+          <div class="derivation-step">
+            <span class="step-index">1932 查兌克</span>
+            <div><strong>發現中子：</strong>利用 $\alpha$ 粒子撞擊鈹原子核的實驗，證實原子核內還存在不帶電、質量與質子相近的「中子」。</div>
+          </div>
+          <div class="derivation-step">
+            <span class="step-index">1964 蓋爾曼</span>
+            <div><strong>提出夸克：</strong>質子內部質量分布不均勻且具點狀結構；質子與中子皆由更微小的「夸克」組成。目前公認的基本粒子為<strong>夸克、電子、微中子</strong>。</div>
+          </div>
+        </div>
+
+        <!-- Interactive Quark Builder -->
+        <div class="panel">
+          <div class="control-row" style="justify-content: space-between;">
+            <span class="badge badge-mint">互動夸克建構器</span>
+            <span class="coord-label">QUARK COMPOSITION</span>
+          </div>
+          <h3 style="font-family: var(--font-headline); margin: var(--space-xs) 0 var(--space-sm);">組裝質子 ($uud$) 與中子 ($udd$) 並計算總電量</h3>
+          <p style="color: var(--on-surface-variant); margin-top: 0;">點選三個夸克槽位或使用快速預設，驗證上夸克 $u = +\frac{2}{3}e$ 與下夸克 $d = -\frac{1}{3}e$ 的電量守恆。</p>
+
+          <div class="control-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-active" id="qbuild-p" onclick="setNucleonPreset('proton')">組裝質子 ($uud$)</button>
+            <button type="button" class="btn" id="qbuild-n" onclick="setNucleonPreset('neutron')">組裝中子 ($udd$)</button>
+          </div>
+
+          <div class="observation-well" style="margin-bottom: var(--space-md);">
+            <div style="display: flex; justify-content: space-around; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <button type="button" class="btn" id="qslot-0" onclick="toggleQuarkSlot(0)">槽位 1：u (+2/3 e)</button>
+              <button type="button" class="btn" id="qslot-1" onclick="toggleQuarkSlot(1)">槽位 2：u (+2/3 e)</button>
+              <button type="button" class="btn" id="qslot-2" onclick="toggleQuarkSlot(2)">槽位 3：d (-1/3 e)</button>
+            </div>
+            <div style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--hairline); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+              <div>
+                <div class="coord-label">TOTAL CHARGE</div>
+                <div id="quark-charge-sum" style="font-family: var(--font-label); font-size: 1.25rem; color: var(--primary);">+1 e（等於質子電量）</div>
+              </div>
+              <span class="badge" id="quark-identity">粒子身分：質子 $p^+$</span>
+            </div>
+          </div>
+
+          <div class="callout-note">
+            <strong style="color: var(--primary);">高頻考點提醒：</strong>
+            質子與中子內部皆由<strong>相同種類</strong>的基本粒子（$u$ 夸克與 $d$ 夸克）組成，因此<strong>質子與中子都不是基本粒子</strong>！
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. 2-3 萬有引力與庫侖定律推導 -->
+    <section id="sec-2-3-deriv" class="chapter-section" aria-labelledby="h-2-3-deriv">
+      <div class="section-head">
+        <div class="coord-label">04 // SECTION 2-3 FORMULAS &amp; DERIVATIONS</div>
+        <h2 id="h-2-3-deriv" class="section-title">2-3 公式推導與互動比較：萬有引力定律 vs 庫侖靜電力定律</h2>
+        <p class="section-sub">宇宙中相距最遙遠的星系與原子核外緊密繞行的電子，竟同時遵守「距離平方反比」的優美對稱數學結構。</p>
+      </div>
+
+      <div class="split-equal">
+        <!-- Gravitation Derivation -->
+        <article class="formula-card">
+          <div class="control-row" style="justify-content: space-between;">
+            <span class="badge badge-brass">萬有引力定律</span>
+            <span class="coord-label">G = 6.67 × 10⁻¹¹ N·m²/kg²</span>
+          </div>
+          <h3 style="font-family: var(--font-headline); margin: 0;">從克卜勒行星定律推導萬有引力公式</h3>
+          <div class="observation-well">
+            $$F = G\frac{m_1 m_2}{r^2}$$
+          </div>
+          <div class="derivation-step">
+            <span class="step-index">推導 1</span>
+            <div>假設行星質量 $m$ 繞太陽（質量 $M$）作半徑 $R$ 之近似等速圓周運動，所需向心力為 $F = m a_c = m \frac{4\pi^2 R}{T^2}$。</div>
+          </div>
+          <div class="derivation-step">
+            <span class="step-index">推導 2</span>
+            <div>代入克卜勒第三定律 $\frac{R^3}{T^2} = k_K$（定值），得 $T^2 = \frac{R^3}{k_K}$，故 $F = \frac{4\pi^2 k_K m}{R^2}$，顯示太陽對行星的引力與 $m$ 成正比、與 $R^2$ 成反比。</div>
+          </div>
+          <div class="derivation-step">
+            <span class="step-index">推導 3</span>
+            <div>由牛頓第三定律，行星對太陽的反作用力必等大反向且正比於太陽質量 $M$，故比例常數含 $M$，合併寫為 $F = G\frac{Mm}{r^2}$。</div>
+          </div>
+          <div class="derivation-step">
+            <span class="step-index">推導 4</span>
+            <div><strong>卡文迪西扭秤實驗（1798）：</strong>測得重力常數 $G = 6.67\times 10^{-11}\text{ N}\cdot\text{m}^2/\text{kg}^2$（注意：$G$ 並非牛頓測得）。由地表 $mg = \frac{GMm}{R^2}$ 可估算地球質量 $M = \frac{gR^2}{G}$。</div>
+          </div>
+        </article>
+
+        <!-- Coulomb Law Derivation -->
+        <article class="formula-card">
+          <div class="control-row" style="justify-content: space-between;">
+            <span class="badge">庫侖靜電力定律</span>
+            <span class="coord-label">k ≈ 8.99 × 10⁹ N·m²/C²</span>
+          </div>
+          <h3 style="font-family: var(--font-headline); margin: 0;">庫侖扭秤實驗與雙定律對照分析</h3>
+          <div class="observation-well">
+            $$F = k\frac{|q_1 q_2|}{r^2}$$
+          </div>
+          <div class="derivation-step">
+            <span class="step-index">實驗 1</span>
+            <div><strong>庫侖扭秤實驗（1785）：</strong>利用帶電小球轉動懸絲扭角測量微弱靜電力，驗證兩點電荷間靜電力與電量乘積成正比、與距離平方成反比。</div>
+          </div>
+          <div class="derivation-step">
+            <span class="step-index">性質 2</span>
+            <div><strong>方向與對稱性：</strong>沿兩點電荷連線方向；<strong>同性電相斥、異性電相吸</strong>。兩者受力永遠互為<strong>作用力與反作用力</strong>，量值必相等（$F_{12} = F_{21}$），與電量大小無關。</div>
+          </div>
+          <div class="derivation-step">
+            <span class="step-index">感應 3</span>
+            <div><strong>靜電感應：</strong>帶正電玻璃棒靠近中性金屬球時，金屬球內自由電子受吸引向近端移動，使近端帶負電、遠端帶正電（總電量仍為零）。</div>
+          </div>
+          <div class="derivation-step">
+            <span class="step-index">數量級 4</span>
+            <div><strong>微觀強度比較：</strong>對相距 $r$ 的兩質子而言，靜電斥力與萬有引力之比 $\frac{F_e}{F_g} = \frac{k e^2}{G m_p^2} \approx 1.2\times 10^{36}$，故原子與分子尺度主要由電磁力主導！</div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive Inverse-Square Law Simulator -->
+      <div class="panel">
+        <div class="control-row" style="justify-content: space-between; margin-bottom: var(--space-sm);">
+          <div>
+            <div class="coord-label">INTERACTIVE FORCE LAB</div>
+            <h3 style="font-family: var(--font-headline); margin: var(--space-xs) 0 0;">平方反比作用力與作用／反作用力即時實驗室</h3>
+          </div>
+          <div class="control-row">
+            <button type="button" class="btn btn-active" id="sim-mode-grav" onclick="setForceMode('gravity')">萬有引力（恆相吸）</button>
+            <button type="button" class="btn" id="sim-mode-coul" onclick="setForceMode('coulomb')">庫侖靜電力（可吸可斥）</button>
+          </div>
+        </div>
+
+        <div class="split-asymmetric">
+          <div>
+            <div class="observation-well" style="margin-bottom: var(--space-md);">
+              <svg id="force-sim-svg" class="sim-svg" viewBox="0 0 600 230" role="img" aria-label="雙體交互作用與平方反比曲線圖">
+                <!-- Top half: 2-body force arrows -->
+                <line x1="60" y1="62" x2="540" y2="62" style="stroke: var(--outline-variant); stroke-dasharray: 4 4; stroke-width: 1;" />
+                <g id="force-bodies"></g>
+                <!-- Bottom half: F vs r curve -->
+                <g id="force-curve-layer"></g>
+              </svg>
+            </div>
+            <div class="stat-row">
+              <div class="stat-tile">
+                <div class="coord-label">FORCE MAGNITUDE</div>
+                <div class="stat-val" id="sim-force-val">1.00 F₀</div>
+                <div class="stat-note" id="sim-force-dir">方向：相互吸引（作用力＝反作用力）</div>
+              </div>
+              <div class="stat-tile">
+                <div class="coord-label">RATIO F₁ / F₂</div>
+                <div class="stat-val" style="color: var(--positive);">1 : 1</div>
+                <div class="stat-note">無論質量或電量相差幾倍，彼此受力永遠等大反向</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-low" style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="control-group">
+              <label for="sim-p1" class="control-label">
+                <span id="lbl-p1">物體 A 質量 $m_1$（倍率）</span>
+                <span id="val-p1" style="color: var(--primary);">+1</span>
+              </label>
+              <input type="range" id="sim-p1" min="1" max="4" step="1" value="1" oninput="updateForceSim()">
+            </div>
+            <div class="control-group">
+              <label for="sim-p2" class="control-label">
+                <span id="lbl-p2">物體 B 質量 $m_2$（倍率）</span>
+                <span id="val-p2" style="color: var(--tertiary);">+1</span>
+              </label>
+              <input type="range" id="sim-p2" min="1" max="4" step="1" value="1" oninput="updateForceSim()">
+            </div>
+            <div class="control-group" id="sim-sign-group" style="display: none;">
+              <label for="sim-sign" class="control-label"><span>兩電荷電性關係</span></label>
+              <select id="sim-sign" onchange="updateForceSim()">
+                <option value="attract">異性電（+ 與 −）：互相吸引</option>
+                <option value="repel">同性電（+ 與 +）：互相排斥</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="sim-r" class="control-label">
+                <span>兩質點中心距離 $r$（倍率）</span>
+                <span id="val-r" style="color: var(--primary);">1.0 r₀</span>
+              </label>
+              <input type="range" id="sim-r" min="1" max="4" step="0.5" value="1" oninput="updateForceSim()">
+            </div>
+            <div class="callout-note">
+              <strong style="color: var(--primary);">動態公式驗證：</strong>
+              <div id="sim-formula-live" style="margin-top: var(--space-xs); font-family: var(--font-label); font-size: var(--label-size);">
+                F = (1 × 1) / 1.0² = 1.00 F₀
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. 圖表解釋說明：四種基本作用力比較 -->
+    <section id="sec-forces" class="chapter-section" aria-labelledby="h-forces">
+      <div class="section-head">
+        <div class="coord-label">05 // FOUR FUNDAMENTAL INTERACTIONS</div>
+        <h2 id="h-forces" class="section-title">圖表解析：自然界四種基本作用力的強度跨度與作用範圍</h2>
+        <p class="section-sub">以「電磁力 $= 1$」作為基準刻度，四種基本交互作用的相對強度跨越了驚人的 39 個數量級，決定了從原子核到宇宙結構的階層分工。</p>
+      </div>
+
+      <!-- Visual Chart: Log Strength & Range -->
+      <div class="panel">
+        <div class="control-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+          <div>
+            <div class="coord-label">LOGARITHMIC COMPARISON CHART // TEXTBOOK P.50</div>
+            <h3 style="font-family: var(--font-headline); margin: var(--space-xs) 0 0;">四種基本作用力：相對強度對數長條圖與作用範圍標記</h3>
+          </div>
+          <span class="badge badge-brass">基準：電磁力相對強度 = 10⁰</span>
+        </div>
+
+        <div class="observation-well">
+          <svg class="sim-svg" viewBox="0 0 820 270" role="img" aria-label="四種基本作用力對數強度與作用範圍比較圖">
+            <!-- Gridlines representing log10 steps -->
+            <line x1="210" y1="25" x2="210" y2="235" style="stroke: var(--outline-variant); stroke-dasharray: 3 3;" />
+            <line x1="360" y1="25" x2="360" y2="235" style="stroke: var(--outline-variant); stroke-dasharray: 3 3;" />
+            <line x1="510" y1="25" x2="510" y2="235" style="stroke: var(--outline-variant); stroke-dasharray: 3 3;" />
+            <line x1="650" y1="25" x2="650" y2="235" style="stroke: var(--outline); stroke-width: 1.5;" />
+            <line x1="720" y1="25" x2="720" y2="235" style="stroke: var(--outline-variant); stroke-dasharray: 3 3;" />
+
+            <!-- Axis ticks (from 10^-40 at x=160 to 10^+2 at x=700) -->
+            <text x="160" y="255" text-anchor="middle" style="fill: var(--on-surface-variant); font-family: var(--font-label); font-size: 11px;">10⁻⁴⁰</text>
+            <text x="310" y="255" text-anchor="middle" style="fill: var(--on-surface-variant); font-family: var(--font-label); font-size: 11px;">10⁻³⁰</text>
+            <text x="460" y="255" text-anchor="middle" style="fill: var(--on-surface-variant); font-family: var(--font-label); font-size: 11px;">10⁻²⁰</text>
+            <text x="610" y="255" text-anchor="middle" style="fill: var(--on-surface-variant); font-family: var(--font-label); font-size: 11px;">10⁻¹⁰</text>
+            <text x="650" y="18" text-anchor="middle" style="fill: var(--tertiary); font-family: var(--font-label); font-size: 11px;">基準 1 (10⁰)</text>
+            <text x="720" y="255" text-anchor="middle" style="fill: var(--primary); font-family: var(--font-label); font-size: 11px;">10²</text>
+
+            <!-- Bar 1: Strong Nuclear Force (10^+2) -->
+            <text x="20" y="58" style="fill: var(--on-surface); font-size: 14px; font-weight: 600;">1. 強核力</text>
+            <text x="20" y="76" style="fill: var(--on-surface-variant); font-family: var(--font-label); font-size: 11px;">範圍 &lt; 10⁻¹⁵ m</text>
+            <rect x="160" y="42" width="560" height="30" rx="3" style="fill: var(--data-1);" />
+            <text x="730" y="62" style="fill: var(--data-1); font-family: var(--font-label); font-size: 13px; font-weight: 600;">10²</text>
+
+            <!-- Bar 2: Electromagnetic Force (10^0 = 1) -->
+            <text x="20" y="112" style="fill: var(--on-surface); font-size: 14px; font-weight: 600;">2. 電磁力</text>
+            <text x="20" y="130" style="fill: var(--on-surface-variant); font-family: var(--font-label); font-size: 11px;">範圍 ∞（無窮遠）</text>
+            <rect x="160" y="96" width="490" height="30" rx="3" style="fill: var(--data-2);" />
+            <text x="660" y="116" style="fill: var(--data-2); font-family: var(--font-label); font-size: 13px; font-weight: 600;">1 (10⁰)</text>
+
+            <!-- Bar 3: Weak Nuclear Force (10^-4) -->
+            <text x="20" y="166" style="fill: var(--on-surface); font-size: 14px; font-weight: 600;">3. 弱核力</text>
+            <text x="20" y="184" style="fill: var(--data-4); font-family: var(--font-label); font-size: 11px;">範圍 &lt; 10⁻¹⁸ m（最小）</text>
+            <rect x="160" y="150" width="430" height="30" rx="3" style="fill: var(--data-4);" />
+            <text x="600" y="170" style="fill: var(--data-4); font-family: var(--font-label); font-size: 13px; font-weight: 600;">10⁻⁴</text>
+
+            <!-- Bar 4: Gravity (10^-37) -->
+            <text x="20" y="220" style="fill: var(--on-surface); font-size: 14px; font-weight: 600;">4. 重力</text>
+            <text x="20" y="238" style="fill: var(--on-surface-variant); font-family: var(--font-label); font-size: 11px;">範圍 ∞（無窮遠）</text>
+            <rect x="160" y="204" width="60" height="30" rx="3" style="fill: var(--data-3);" />
+            <text x="230" y="224" style="fill: var(--data-3); font-family: var(--font-label); font-size: 13px; font-weight: 600;">10⁻³⁷（微觀最弱，但天體尺度主導）</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Complete Comparison Table -->
+      <div class="panel">
+        <h3 style="font-family: var(--font-headline); margin: 0 0 var(--space-md);">四種基本作用力完整比較表（配合課本 P.50）</h3>
+        <div class="table-scroll">
+          <table class="obs-table">
+            <thead>
+              <tr>
+                <th>基本作用力</th>
+                <th>相對強度</th>
+                <th>作用範圍</th>
+                <th>力的屬性與來源</th>
+                <th>代表實例與關鍵現象</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color: var(--data-1);">強核力</strong><br><span class="coord-label">湯川秀樹</span></td>
+                <td class="num">$10^2$</td>
+                <td class="num">$&lt; 10^{-15}\text{ m}$</td>
+                <td>原子核內任兩核子間或夸克間的吸引力，<strong>與粒子帶電性無關</strong>（$p\text{-}p$、$n\text{-}n$、$p\text{-}n$ 皆存在）。</td>
+                <td>克服質子間的靜電排斥力，形成穩定的原子核；將夸克束縛建構成質子與中子。</td>
+              </tr>
+              <tr>
+                <td><strong style="color: var(--data-2);">電磁力</strong><br><span class="coord-label">庫侖 / 馬克士威</span></td>
+                <td class="num">$1$</td>
+                <td class="num">$\infty$</td>
+                <td>任何兩個帶電體間的庫侖力，以及電流與磁場間的磁力；遵守平方反比律。</td>
+                <td>維繫電子繞行原子核形成原子與分子；日常生活中<strong>摩擦力、正向力、彈力、張力</strong>等接觸力本質；極光與閃電。</td>
+              </tr>
+              <tr>
+                <td><strong style="color: var(--data-4);">弱核力</strong><br><span class="coord-label">費米</span></td>
+                <td class="num">$10^{-4}$</td>
+                <td class="num">$&lt; 10^{-18}\text{ m}$<br><span style="color: var(--data-4); font-size: var(--label-size);">四力中最小</span></td>
+                <td>極短距離交互作用，能改變粒子種類（使中子與質子相互轉換）並產生新粒子。</td>
+                <td>原子核的 $\beta$ 衰變；太陽內部核融合速率控制（$p^+ \to n + e^+ + \nu$），使太陽能穩定發光 100 億年。</td>
+              </tr>
+              <tr>
+                <td><strong style="color: var(--data-3);">重力</strong><br><span class="coord-label">牛頓 / 卡文迪西</span></td>
+                <td class="num">$10^{-37}$</td>
+                <td class="num">$\infty$</td>
+                <td>任兩個具有質量的物體間皆會互相吸引的力，恆為吸引力，遵守平方反比律。</td>
+                <td>決定星系與宇宙大尺度結構、行星與衛星運行、落體運動；與電磁力共同主導日常大氣天氣現象。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Common Misconceptions -->
+      <div class="card-grid">
+        <div class="callout-note">
+          <strong style="color: var(--primary);">迷思破解 1：為什麼重力最弱卻能支配宇宙？</strong>
+          <p style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant);">
+            因為強核力與弱核力屬於短距作用（無法超越原子核尺度），而大尺度天體多呈電中性、正負電磁力互相抵消；唯有重力恆為吸引且作用範圍達無窮遠，質量愈大累積效應愈強。
+          </p>
+        </div>
+        <div class="callout-note callout-sky">
+          <strong style="color: var(--tertiary);">迷思破解 2：圖表中的「是與非」檢核</strong>
+          <p style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant);">
+            ① 重力常數 $G$ 是<strong>卡文迪西</strong>測得，非牛頓。② 磁力線是封閉曲線，但<strong>電力線不是封閉曲線</strong>。③ 核內電子與質子之間有電磁力與重力，但<strong>沒有強核力</strong>。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. 範例問題與引導解題 -->
+    <section id="sec-examples" class="chapter-section" aria-labelledby="h-examples">
+      <div class="section-head">
+        <div class="coord-label">06 // WORKED EXAMPLES</div>
+        <h2 id="h-examples" class="section-title">經典範例與漸進式引導解題</h2>
+        <p class="section-sub">先閱讀題幹並嘗試列式，再依序點擊「顯示下一步提示」逐步揭開推理過程與最終答案。</p>
+      </div>
+
+      <div id="examples-container" style="display: flex; flex-direction: column; gap: var(--space-lg);"></div>
+    </section>
+
+    <!-- 07. 互動式評量 40 題 -->
+    <section id="sec-quiz" class="chapter-section" aria-labelledby="h-quiz">
+      <div class="section-head">
+        <div class="coord-label">07 // INTERACTIVE ASSESSMENT — 40 QUESTIONS</div>
+        <h2 id="h-quiz" class="section-title">第 2 章綜合互動評量（40 題：單選 28 題 ＋ 多選 12 題）</h2>
+        <p class="section-sub">支援即時批改、作答進度自動儲存、題型與章節篩選，每題均附完整解題步驟與選項辨析。</p>
+      </div>
+
+      <!-- Quiz Dashboard -->
+      <div class="quiz-dashboard">
+        <div class="stat-row">
+          <div class="stat-tile">
+            <div class="coord-label">PROGRESS</div>
+            <div class="stat-val" id="stat-answered">0 / 40</div>
+            <div class="stat-note">已批改題數</div>
+          </div>
+          <div class="stat-tile">
+            <div class="coord-label">ACCURACY</div>
+            <div class="stat-val" id="stat-correct" style="color: var(--positive);">0 題答對</div>
+            <div class="stat-note" id="stat-rate">正確率：尚未作答</div>
+          </div>
+          <div class="stat-tile">
+            <div class="coord-label">SINGLE / MULTI</div>
+            <div class="stat-val" id="stat-breakdown" style="color: var(--tertiary);">0/28 · 0/12</div>
+            <div class="stat-note">單選答對 · 多選答對</div>
+          </div>
+          <div class="stat-tile">
+            <div class="coord-label">PERSISTENCE</div>
+            <div class="stat-val" id="stat-save-status" style="font-size: 1.05rem; color: var(--primary);">就緒</div>
+            <div class="stat-note">自動同步學習紀錄</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="control-label" style="margin-bottom: var(--space-xs);">
+            <span>整體評量完成進度</span>
+            <span id="progress-pct" style="color: var(--primary);">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="quiz-progress-bar"></div>
+          </div>
+        </div>
+
+        <!-- Question Jump Matrix -->
+        <div>
+          <div class="control-label" style="margin-bottom: var(--space-xs);">
+            <span>題號快速導覽矩陣（點擊跳轉至該題）</span>
+            <span>綠：答對 · 紅：答錯 · 黃框：已選未批改</span>
+          </div>
+          <div class="q-matrix" id="q-matrix"></div>
+        </div>
+
+        <!-- Filters & Bulk Actions -->
+        <div class="control-row" style="justify-content: space-between; border-top: var(--hairline); padding-top: var(--space-md);">
+          <div class="control-row">
+            <div class="control-group">
+              <label for="filter-section" class="control-label"><span>依章節篩選</span></label>
+              <select id="filter-section" onchange="applyQuizFilters()">
+                <option value="all">全部章節（40 題）</option>
+                <option value="2-1">2-1 物質的組成（10 題）</option>
+                <option value="2-2">2-2 原子的尺度與結構（10 題）</option>
+                <option value="2-3-law">2-3 萬有引力與庫侖定律（10 題）</option>
+                <option value="2-3-force">2-3 四種基本力與素養（10 題）</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="filter-type" class="control-label"><span>依題型 / 狀態篩選</span></label>
+              <select id="filter-type" onchange="applyQuizFilters()">
+                <option value="all">全部題型與狀態</option>
+                <option value="single">僅單選題（28 題）</option>
+                <option value="multi">僅多選題（12 題）</option>
+                <option value="ungraded">尚未批改題目</option>
+                <option value="wrong">僅看答錯題目</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <button type="button" class="btn btn-primary" onclick="gradeAllSelected()">批改所有已選題目</button>
+            <button type="button" class="btn" id="btn-reset-quiz" onclick="handleQuizReset(this)">重設作答紀錄</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Questions Container -->
+      <div class="question-list" id="quiz-container"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>內容整理自高中物理（全）第 2 章「物質的組成與交互作用」課本與教學講義、歷屆學測試題精選。</div>
+    <div class="coord-label">CH.02 PHYSICS ATLAS // NOCTURNE EDITION</div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ============================================================
+       1. MIND MAP DATA & INTERACTION
+    ============================================================ */
+    const MIND_NODES = {
+      root: {
+        tag: `NODE // CHAPTER OVERVIEW`,
+        title: `第 2 章 物質的組成與交互作用`,
+        body: `所有常見物質皆由原子組成，而原子內部又分電子與原子核（質子、中子與夸克）。自然界中的各種力——無論是天體運行、日常接觸力或太陽核融合——皆可歸類為四種基本交互作用的表現。`,
+        tip: `請點選左側任一分支節點，檢視對應的定律公式、科學家貢獻與學測高頻陷阱。`,
+        badge: `重點單元：2-1 / 2-2 / 2-3`,
+        href: `#sec-2-1`
+      },
+      sec21: {
+        tag: `BRANCH 2-1 // COMPOSITION OF MATTER`,
+        title: `2-1 物質的組成與微觀交互作用`,
+        body: `探討人類如何從哲學思辨走向實證原子存在，並以微觀粒子排列與碰撞詮釋固液氣三態與聲、光、熱、電現象。`,
+        tip: `常考重點：布朗運動是支持原子存在的第一個有力證據；水溫愈高，布朗運動愈明顯。`,
+        badge: `2-1 核心架構`,
+        href: `#sec-2-1`
+      },
+      brownian: {
+        tag: `2-1 // EVIDENCE OF ATOMS`,
+        title: `原子說、布朗運動與 STM`,
+        body: `1803 道耳頓提出原子說；1827 布朗發現花粉不規則移動；1905 愛因斯坦以水分子不均勻撞擊成功解釋並算出亞佛加厥數；1908 佩蘭實驗證實。1981 年發明掃描穿隧顯微鏡 (STM) 可在奈米尺度觀察表面原子。`,
+        tip: `常見陷阱：光學顯微鏡看不到原子，因為原子大小（約 1 Å）遠小於可見光波長（4000–7000 Å）。`,
+        badge: `實驗實證`,
+        href: `#sec-2-1`
+      },
+      states: {
+        tag: `2-1 // THREE STATES OF MATTER`,
+        title: `物質三態粒子間距與作用力`,
+        body: `固態粒子間距最小、束縛最強，只在固定平衡位置振動；液態具流動性與固定體積；氣態間距最大、引力極小，形狀體積皆隨容器改變。`,
+        tip: `例外考點：一般粒子間距「固 < 液 < 氣」，但水為少數例外（同質量下，固態冰體積大於液態水）。`,
+        badge: `微觀粒子距離`,
+        href: `#sec-2-1`
+      },
+      phenomena: {
+        tag: `2-1 // NATURAL PHENOMENA`,
+        title: `自然現象的原子交互作用詮釋`,
+        body: `聲音仰賴空氣分子碰撞振動傳遞；極光是太陽高速帶電粒子受地球磁場引導進入兩極與大氣原子碰撞發光；熱傳導來自原子振動與導電電子傳遞；摩擦起電是表面電子轉移。`,
+        tip: `記得區分：同種物質在固液氣三態下「化學組成成分相同」，改變的是分子間距與作用力。`,
+        badge: `聲・光・熱・電`,
+        href: `#sec-2-1`
+      },
+      sec22: {
+        tag: `BRANCH 2-2 // ATOMIC STRUCTURE`,
+        title: `2-2 原子的尺度與結構`,
+        body: `原子中心為帶正電且幾乎集中全部質量的原子核，核外為帶負電的電子活動空間。原子核內由質子與中子組成，而核子內部還有更小的夸克。`,
+        tip: `重要結論：目前實驗未發現更小內部結構的基本粒子為「夸克、電子、微中子」。`,
+        badge: `2-2 核心架構`,
+        href: `#sec-2-2`
+      },
+      models: {
+        tag: `2-2 // ATOMIC MODELS`,
+        title: `原子模型探究順序`,
+        body: `湯姆森（陰極射線發現電子 → 西瓜模型）→ 拉塞福（α 粒子撞擊金箔發現原子核 → 有核模型、質子）→ 波耳（特定軌道）→ 查兌克（α 撞擊鈹發現中子）→ 蓋爾曼（夸克）。`,
+        tip: `學測高頻排序題：α 散射發現原子核（1911）早於波耳軌道（1913），更早於夸克的發現（1964）。`,
+        badge: `科學史排序`,
+        href: `#sec-2-2`
+      },
+      quarks: {
+        tag: `2-2 // QUARK MODEL`,
+        title: `夸克模型（uud 與 udd）`,
+        body: `質子由 2 個上夸克 (u) 與 1 個下夸克 (d) 組成；中子由 1 個上夸克 (u) 與 2 個下夸克 (d) 組成。由電量聯立可得 u = +2/3 e，d = -1/3 e。`,
+        tip: `注意：質子與中子由相同種類的夸克組成，兩者均「不是」基本粒子！`,
+        badge: `基本粒子組成`,
+        href: `#sec-2-2`
+      },
+      scale: {
+        tag: `2-2 // ATOMIC SCALE`,
+        title: `尺度級距與單位換算`,
+        body: `原子尺度約 1 Å = 10⁻¹⁰ m = 0.1 nm；原子核尺度約 10⁻¹⁴ ~ 10⁻¹⁵ m；1 飛米 (fm) = 10⁻¹⁵ m，故 1 Å = 10⁵ fm。原子體積絕大部分為電子存在的空間。`,
+        tip: `同位素考題：相同原子序（質子與電子數同），質量數不同代表中子數不同（1 個中子內含 3 個夸克）。`,
+        badge: `1 Å = 10⁵ fm`,
+        href: `#sec-2-2`
+      },
+      sec23: {
+        tag: `BRANCH 2-3 // INTERACTIONS`,
+        title: `2-3 物質間的基本交互作用`,
+        body: `物理學家將自然界物質間的一切交互作用，歸納為四種基本作用力：強核力、電磁力、弱核力、重力。`,
+        tip: `強度排序：強核力 (10²) > 電磁力 (1) > 弱核力 (10⁻⁴) > 重力 (10⁻³⁷)。`,
+        badge: `2-3 核心架構`,
+        href: `#sec-2-3-deriv`
+      },
+      gravity: {
+        tag: `2-3 // UNIVERSAL GRAVITATION`,
+        title: `重力（萬有引力定律）`,
+        body: `任何兩質點間存在相互吸引的萬有引力 F = G m₁m₂ / r²，其中重力常數 G = 6.67 × 10⁻¹¹ N·m²/kg² 由卡文迪西測得。`,
+        tip: `高頻易錯：行星吸引衛星的力 F₁ 與衛星吸引行星的力 F₂ 是作用力與反作用力，量值必相等（F₁/F₂ = 1）！`,
+        badge: `作用範圍 ∞`,
+        href: `#sec-2-3-deriv`
+      },
+      em: {
+        tag: `2-3 // ELECTROMAGNETIC FORCE`,
+        title: `電磁力（靜電力與接觸力本質）`,
+        body: `庫侖定律 F = k |q₁q₂| / r²（k ≈ 8.99 × 10⁹ N·m²/C²），同性相斥、異性相吸。原子內電子與核的束縛，以及日常生活中摩擦力、正向力、彈力、張力，微觀本質皆為電磁力。`,
+        tip: `記得區分：日常天氣現象主要由「重力」與「電磁力」共同主導；電力線並非封閉曲線。`,
+        badge: `相對強度 1`,
+        href: `#sec-forces`
+      },
+      nuclear: {
+        tag: `2-3 // STRONG & WEAK NUCLEAR`,
+        title: `強核力與弱核力`,
+        body: `強核力（< 10⁻¹⁵ m）將核子束縛成穩定原子核，且與帶電性無關；弱核力（< 10⁻¹⁸ m，範圍最小）負責 β 衰變與控制太陽核融合反應速率。`,
+        tip: `太陽發光關鍵：太陽內部質子經弱核力轉變為中子、正電子與微中子，使核融合能穩定持續百億年。`,
+        badge: `短距核作用`,
+        href: `#sec-forces`
+      }
+    };
+
+    function selectMindNode(key) {
+      const data = MIND_NODES[key];
+      if (!data) return;
+      document.querySelectorAll('.mm-node[data-node]').forEach(function (el) {
+        el.classList.toggle('is-selected', el.getAttribute('data-node') === key);
+      });
+      const tagEl = document.getElementById('mm-detail-tag');
+      const titleEl = document.getElementById('mm-detail-title');
+      const bodyEl = document.getElementById('mm-detail-body');
+      const tipEl = document.getElementById('mm-detail-tip-text');
+      const badgeEl = document.getElementById('mm-detail-badge');
+      const linkEl = document.getElementById('mm-detail-link');
+
+      if (tagEl) tagEl.textContent = data.tag;
+      if (titleEl) titleEl.textContent = data.title;
+      if (bodyEl) bodyEl.textContent = data.body;
+      if (tipEl) tipEl.textContent = data.tip;
+      if (badgeEl) badgeEl.textContent = data.badge;
+      if (linkEl) linkEl.setAttribute('href', data.href);
+    }
+
+    function filterMindMap(branch) {
+      ['all', '2-1', '2-2', '2-3'].forEach(function (b) {
+        const id = b === 'all' ? 'mm-btn-all' : 'mm-btn-' + b.replace('-', '');
+        const btn = document.getElementById(id);
+        if (btn) btn.classList.toggle('btn-active', b === branch);
+      });
+      const groups = [
+        { cls: 'branch-21', link: 'link-21', sub: 'sub-21', code: '2-1', defaultNode: 'sec21' },
+        { cls: 'branch-22', link: 'link-22', sub: 'sub-22', code: '2-2', defaultNode: 'sec22' },
+        { cls: 'branch-23', link: 'link-23', sub: 'sub-23', code: '2-3', defaultNode: 'sec23' }
+      ];
+      groups.forEach(function (g) {
+        const active = branch === 'all' || branch === g.code;
+        document.querySelectorAll('.' + g.cls + ', .' + g.sub).forEach(function (el) {
+          el.style.opacity = active ? '1' : '0.22';
+        });
+        const lk = document.getElementById(g.link);
+        if (lk) lk.classList.toggle('is-active', branch === g.code);
+        if (branch === g.code) selectMindNode(g.defaultNode);
+      });
+      if (branch === 'all') selectMindNode('root');
+    }
+
+    /* ============================================================
+       2. SECTION 2-1: THREE-STATE PARTICLE SIMULATOR
+    ============================================================ */
+    let currentMatterState = 'solid';
+    let currentTempK = 300;
+    let matterDots = [];
+    let matterAnimId = null;
+
+    function initMatterParticles() {
+      const group = document.getElementById('matter-particles');
+      if (!group) return;
+      group.innerHTML = '';
+      matterDots = [];
+      const cols = 6;
+      const rows = 4;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const baseX = 105 + c * 34;
+          const baseY = 48 + r * 34;
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('r', '7');
+          circle.setAttribute('cx', String(baseX));
+          circle.setAttribute('cy', String(baseY));
+          circle.style.fill = (r + c) % 2 === 0 ? 'var(--data-2)' : 'var(--data-1)';
+          group.appendChild(circle);
+          matterDots.push({
+            el: circle,
+            baseX: baseX,
+            baseY: baseY,
+            x: 40 + Math.random() * 300,
+            y: 30 + Math.random() * 140,
+            vx: (Math.random() - 0.5) * 2.2,
+            vy: (Math.random() - 0.5) * 2.2,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+      if (matterAnimId) cancelAnimationFrame(matterAnimId);
+      tickMatterAnim();
+    }
+
+    function tickMatterAnim() {
+      const speedScale = currentTempK / 300;
+      const t = performance.now() * 0.004 * speedScale;
+
+      matterDots.forEach(function (d, idx) {
+        if (currentMatterState === 'solid') {
+          const amp = 1.6 * speedScale;
+          const px = d.baseX + Math.sin(t + d.phase) * amp;
+          const py = d.baseY + Math.cos(t * 1.15 + idx) * amp;
+          d.el.setAttribute('cx', px.toFixed(1));
+          d.el.setAttribute('cy', py.toFixed(1));
+        } else if (currentMatterState === 'liquid') {
+          d.x += d.vx * 0.55 * speedScale;
+          d.y += d.vy * 0.55 * speedScale;
+          if (d.x < 30 || d.x > 350) d.vx *= -1;
+          if (d.y < 85 || d.y > 180) d.vy *= -1;
+          d.x = Math.max(30, Math.min(350, d.x));
+          d.y = Math.max(85, Math.min(180, d.y));
+          d.el.setAttribute('cx', d.x.toFixed(1));
+          d.el.setAttribute('cy', d.y.toFixed(1));
+        } else {
+          d.x += d.vx * 1.45 * speedScale;
+          d.y += d.vy * 1.45 * speedScale;
+          if (d.x < 22 || d.x > 358) d.vx *= -1;
+          if (d.y < 22 || d.y > 178) d.vy *= -1;
+          d.x = Math.max(22, Math.min(358, d.x));
+          d.y = Math.max(22, Math.min(178, d.y));
+          d.el.setAttribute('cx', d.x.toFixed(1));
+          d.el.setAttribute('cy', d.y.toFixed(1));
+        }
+      });
+      matterAnimId = requestAnimationFrame(tickMatterAnim);
+    }
+
+    function setMatterState(state) {
+      currentMatterState = state;
+      ['solid', 'liquid', 'gas'].forEach(function (s) {
+        const btn = document.getElementById('btn-' + s);
+        if (btn) btn.classList.toggle('btn-active', s === state);
+      });
+      const readout = document.getElementById('state-readout');
+      const explain = document.getElementById('matter-explain');
+      if (state === 'solid') {
+        if (readout) readout.textContent = `SOLID // 固定位置振動`;
+        if (explain) explain.innerHTML = `<strong style="color: var(--tertiary);">固態微觀性質：</strong>粒子平均距離最短、束縛力最強，粒子在固定平衡位置作小幅度來回振盪，故具有固定形狀與固定體積。`;
+      } else if (state === 'liquid') {
+        if (readout) readout.textContent = `LIQUID // 滑動流動、體積固定`;
+        if (explain) explain.innerHTML = `<strong style="color: var(--tertiary);">液態微觀性質：</strong>粒子間仍有足夠引力維持間距，故具有固定體積；但粒子可相互滑動移動，形狀會隨容器而改變。`;
+      } else {
+        if (readout) readout.textContent = `GAS // 自由高速碰撞`;
+        if (explain) explain.innerHTML = `<strong style="color: var(--tertiary);">氣態微觀性質：</strong>分子間距離最大、引力極小，可自由高速移動並充滿整個空間，因此形狀與體積皆不固定。`;
+      }
+    }
+
+    function updateMatterTemp(val) {
+      currentTempK = Number(val);
+      const lbl = document.getElementById('temp-val-label');
+      if (lbl) {
+        const note = currentTempK < 250 ? '低溫振動減弱' : currentTempK > 450 ? '高溫劇烈運動' : '常溫';
+        lbl.textContent = currentTempK + ' K（' + note + '）';
+      }
+    }
+
+    /* ============================================================
+       3. SECTION 2-2: SCALE EXPLORER & QUARK BUILDER
+    ============================================================ */
+    const SCALE_NOTES = {
+      s1: `<strong style="color: var(--tertiary);">可見光波長（約 $4000\\sim 7000\\text{ \\AA}$）：</strong>因光波的繞射極限，光學顯微鏡無法解析遠小於其波長的物體；原子約 $1\\text{ \\AA}$，比可見光波長小了數千倍，因此必須使用掃描穿隧顯微鏡 (STM) 或電子顯微鏡才能間接成像。`,
+      s2: `<strong style="color: var(--primary);">原子半徑（約 $10^{-10}\\text{ m} = 1\\text{ \\AA} = 0.1\\text{ nm}$）：</strong>原子的絕大部分體積為核外電子活動的空間，兩端橫跨約 $10^5$ 飛米（$\\text{fm}$）。`,
+      s3: `<strong style="color: var(--positive);">原子核尺度（約 $10^{-14}\\text{ m}$）：</strong>拉塞福 $\\alpha$ 散射實驗證實原子幾乎全部質量與正電荷皆集中於中心原子核，其半徑僅約原子半徑的萬分之一。`,
+      s4: `<strong style="color: var(--primary);">質子與中子（約 $10^{-15}\\text{ m} = 1\\text{ fm}$）：</strong>核子大小與強核力有效作用範圍（$&lt; 10^{-15}\\text{ m}$）相當，強核力在此尺度可克服質子間的靜電斥力。`,
+      s5: `<strong style="color: var(--data-4);">夸克與弱核力（$&lt; 10^{-18}\\text{ m}$）：</strong>弱核力的作用範圍在四種基本力中最小；夸克、電子與微中子目前未測得更微小的內部構造，屬於基本粒子。`
+    };
+
+    function selectScale(id) {
+      document.querySelectorAll('[data-scale]').forEach(function (el) {
+        el.classList.toggle('is-selected', el.getAttribute('data-scale') === id);
+      });
+      const detail = document.getElementById('scale-detail');
+      if (detail && SCALE_NOTES[id]) {
+        detail.innerHTML = SCALE_NOTES[id];
+        renderMathIn(detail);
+      }
+    }
+
+    let quarkSlots = ['u', 'u', 'd'];
+
+    function setNucleonPreset(type) {
+      quarkSlots = type === 'proton' ? ['u', 'u', 'd'] : ['u', 'd', 'd'];
+      const bp = document.getElementById('qbuild-p');
+      const bn = document.getElementById('qbuild-n');
+      if (bp) bp.classList.toggle('btn-active', type === 'proton');
+      if (bn) bn.classList.toggle('btn-active', type === 'neutron');
+      renderQuarkBuilder();
+    }
+
+    function toggleQuarkSlot(idx) {
+      quarkSlots[idx] = quarkSlots[idx] === 'u' ? 'd' : 'u';
+      renderQuarkBuilder();
+    }
+
+    function renderQuarkBuilder() {
+      let thirdSum = 0;
+      let uCount = 0;
+      let dCount = 0;
+      for (let i = 0; i < 3; i++) {
+        const q = quarkSlots[i];
+        if (q === 'u') { thirdSum += 2; uCount++; }
+        else { thirdSum -= 1; dCount++; }
+        const btn = document.getElementById('qslot-' + i);
+        if (btn) {
+          btn.textContent = '槽位 ' + (i + 1) + '：' + (q === 'u' ? 'u (+2/3 e)' : 'd (-1/3 e)');
+          btn.classList.toggle('btn-active', q === 'u');
+        }
+      }
+      const sumEl = document.getElementById('quark-charge-sum');
+      const idEl = document.getElementById('quark-identity');
+      let chargeStr = '';
+      if (thirdSum === 3) chargeStr = '+1 e（等於質子電量）';
+      else if (thirdSum === 0) chargeStr = '0（電中性，等於中子電量）';
+      else if (thirdSum === 6) chargeStr = '+2 e（Δ++ 重子）';
+      else if (thirdSum === -3) chargeStr = '-1 e（Δ- 重子）';
+      else chargeStr = (thirdSum / 3).toFixed(2) + ' e';
+
+      if (sumEl) sumEl.textContent = chargeStr;
+      if (idEl) {
+        if (uCount === 2 && dCount === 1) idEl.textContent = '粒子身分：質子 p⁺ (uud)';
+        else if (uCount === 1 && dCount === 2) idEl.textContent = '粒子身分：中子 n (udd)';
+        else if (uCount === 3) idEl.textContent = '粒子身分：uuu 激發態重子';
+        else idEl.textContent = '粒子身分：ddd 激發態重子';
+      }
+    }
+
+    /* ============================================================
+       4. SECTION 2-3: INVERSE-SQUARE FORCE SIMULATOR
+    ============================================================ */
+    let forceMode = 'gravity';
+
+    function setForceMode(mode) {
+      forceMode = mode;
+      const bg = document.getElementById('sim-mode-grav');
+      const bc = document.getElementById('sim-mode-coul');
+      const signGroup = document.getElementById('sim-sign-group');
+      const l1 = document.getElementById('lbl-p1');
+      const l2 = document.getElementById('lbl-p2');
+      if (bg) bg.classList.toggle('btn-active', mode === 'gravity');
+      if (bc) bc.classList.toggle('btn-active', mode === 'coulomb');
+      if (signGroup) signGroup.style.display = mode === 'coulomb' ? 'flex' : 'none';
+      if (l1) l1.textContent = mode === 'gravity' ? '物體 A 質量 m₁（倍率）' : '電荷 A 電量 |q₁|（倍率）';
+      if (l2) l2.textContent = mode === 'gravity' ? '物體 B 質量 m₂（倍率）' : '電荷 B 電量 |q₂|（倍率）';
+      updateForceSim();
+    }
+
+    function updateForceSim() {
+      const p1El = document.getElementById('sim-p1');
+      const p2El = document.getElementById('sim-p2');
+      const rEl = document.getElementById('sim-r');
+      const signEl = document.getElementById('sim-sign');
+      if (!p1El || !p2El || !rEl) return;
+
+      const p1 = Number(p1El.value);
+      const p2 = Number(p2El.value);
+      const r = Number(rEl.value);
+      const isRepel = forceMode === 'coulomb' && signEl && signEl.value === 'repel';
+
+      const vp1 = document.getElementById('val-p1');
+      const vp2 = document.getElementById('val-p2');
+      const vr = document.getElementById('val-r');
+      if (vp1) vp1.textContent = String(p1) + (forceMode === 'gravity' ? ' m₀' : ' q₀');
+      if (vp2) vp2.textContent = String(p2) + (forceMode === 'gravity' ? ' m₀' : ' q₀');
+      if (vr) vr.textContent = r.toFixed(1) + ' r₀';
+
+      const F = (p1 * p2) / (r * r);
+      const fValEl = document.getElementById('sim-force-val');
+      const fDirEl = document.getElementById('sim-force-dir');
+      const fLiveEl = document.getElementById('sim-formula-live');
+      if (fValEl) fValEl.textContent = F.toFixed(2) + ' F₀';
+      if (fDirEl) {
+        fDirEl.textContent = isRepel
+          ? '方向：互相排斥（作用力與反作用力等長反向）'
+          : '方向：互相吸引（作用力與反作用力等長反向）';
+      }
+      if (fLiveEl) {
+        fLiveEl.textContent = 'F = (' + p1 + ' × ' + p2 + ') / ' + r.toFixed(1) + '² = ' + F.toFixed(2) + ' F₀';
+      }
+
+      // Render SVG bodies & curve
+      const bodiesG = document.getElementById('force-bodies');
+      const curveG = document.getElementById('force-curve-layer');
+      if (!bodiesG || !curveG) return;
+
+      const center = 300;
+      const halfSep = 45 + (r - 1) * 52;
+      const x1 = center - halfSep;
+      const x2 = center + halfSep;
+      const rad1 = 12 + p1 * 3;
+      const rad2 = 12 + p2 * 3;
+      const arrowLen = Math.min(95, Math.max(18, F * 28));
+
+      // Arrow direction
+      const a1Start = x1 + (isRepel ? -rad1 - 4 : rad1 + 4);
+      const a1End = x1 + (isRepel ? -rad1 - 4 - arrowLen : rad1 + 4 + arrowLen);
+      const a2Start = x2 + (isRepel ? rad2 + 4 : -rad2 - 4);
+      const a2End = x2 + (isRepel ? rad2 + 4 + arrowLen : -rad2 - 4 - arrowLen);
+
+      const color1 = 'var(--data-1)';
+      const color2 = isRepel ? 'var(--data-4)' : 'var(--data-2)';
+      const lbl1 = forceMode === 'gravity' ? 'm₁=' + p1 : '+q₁=' + p1;
+      const lbl2 = forceMode === 'gravity' ? 'm₂=' + p2 : (isRepel ? '+q₂=' : '-q₂=') + p2;
+
+      bodiesG.innerHTML =
+        `<circle cx="${x1}" cy="62" r="${rad1}" style="fill: ${color1}; opacity: 0.9;" />` +
+        `<text x="${x1}" y="28" text-anchor="middle" style="fill: var(--on-surface); font-family: var(--font-label); font-size: 11px;">${lbl1}</text>` +
+        `<circle cx="${x2}" cy="62" r="${rad2}" style="fill: ${color2}; opacity: 0.9;" />` +
+        `<text x="${x2}" y="28" text-anchor="middle" style="fill: var(--on-surface); font-family: var(--font-label); font-size: 11px;">${lbl2}</text>` +
+        `<line x1="${a1Start}" y1="62" x2="${a1End}" y2="62" style="stroke: var(--positive); stroke-width: 3;" />` +
+        `<polygon points="${a1End},62 ${a1End + (isRepel ? 7 : -7)},57 ${a1End + (isRepel ? 7 : -7)},67" style="fill: var(--positive);" />` +
+        `<line x1="${a2Start}" y1="62" x2="${a2End}" y2="62" style="stroke: var(--positive); stroke-width: 3;" />` +
+        `<polygon points="${a2End},62 ${a2End + (isRepel ? -7 : 7)},57 ${a2End + (isRepel ? -7 : 7)},67" style="fill: var(--positive);" />` +
+        `<text x="300" y="96" text-anchor="middle" style="fill: var(--on-surface-variant); font-family: var(--font-label); font-size: 11px;">距離 r = ${r.toFixed(1)} r₀ ｜ 受力 F₁ = F₂ = ${F.toFixed(2)} F₀</text>`;
+
+      // Curve plot (x from 80 to 540 represents r from 1 to 4; y from 208 down to 118)
+      const plotX0 = 80;
+      const plotX1 = 540;
+      const plotY0 = 205;
+      const plotY1 = 118;
+      const maxPlotF = 16; // scale nicely
+      let pts = '';
+      for (let rr = 1.0; rr <= 4.01; rr += 0.1) {
+        const px = plotX0 + ((rr - 1) / 3) * (plotX1 - plotX0);
+        const fVal = (p1 * p2) / (rr * rr);
+        const clamped = Math.min(maxPlotF, fVal);
+        const py = plotY0 - (clamped / maxPlotF) * (plotY0 - plotY1);
+        pts += (pts ? ' ' : '') + px.toFixed(1) + ',' + py.toFixed(1);
+      }
+      const curX = plotX0 + ((r - 1) / 3) * (plotX1 - plotX0);
+      const curClamped = Math.min(maxPlotF, F);
+      const curY = plotY0 - (curClamped / maxPlotF) * (plotY0 - plotY1);
+
+      curveG.innerHTML =
+        `<line x1="${plotX0}" y1="${plotY0}" x2="${plotX1}" y2="${plotY0}" style="stroke: var(--outline); stroke-width: 1;" />` +
+        `<line x1="${plotX0}" y1="${plotY1}" x2="${plotX0}" y2="${plotY0}" style="stroke: var(--outline); stroke-width: 1;" />` +
+        `<polyline points="${pts}" style="fill: none; stroke: var(--data-1); stroke-width: 2.2;" />` +
+        `<line x1="${curX.toFixed(1)}" y1="${curY.toFixed(1)}" x2="${curX.toFixed(1)}" y2="${plotY0}" style="stroke: var(--tertiary); stroke-dasharray: 3 3;" />` +
+        `<circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="5" style="fill: var(--tertiary);" />` +
+        `<text x="${plotX1}" y="222" text-anchor="end" style="fill: var(--on-surface-variant); font-family: var(--font-label); font-size: 10.5px;">距離 r (1.0 r₀ → 4.0 r₀)</text>` +
+        `<text x="${plotX0 + 6}" y="${plotY1 + 10}" style="fill: var(--data-1); font-family: var(--font-label); font-size: 10.5px;">F ∝ 1/r² 曲線</text>`;
+    }
+
+    /* ============================================================
+       5. SECTION 06: 5 GUIDED WORKED EXAMPLES
+    ============================================================ */
+    const WORKED_EXAMPLES = [
+      {
+        id: `ex1`,
+        tag: `範例 01 // 萬有引力比例與作用力・反作用力`,
+        title: `兩顆小鋼珠與行星 B612 的引力比較`,
+        stem: `(1) 兩質點質量均為 $m$、相距 $1\\text{ m}$ 時萬有引力為 $F$；若另有兩球質量分別為 $4m$、$2m$ 且相距 $2\\text{ m}$，彼此萬有引力量值為何？ (2) 若某行星 B612 質量為其衛星的 $16$ 倍，行星吸引衛星的力 $F_1$ 與衛星吸引行星的力 $F_2$ 之比值 $\\frac{F_1}{F_2}$ 為何？`,
+        steps: [
+          `<strong>步驟 1（列寫萬有引力公式）：</strong>依據牛頓萬有引力定律 $F = G\\frac{m_1 m_2}{r^2}$。第一組情況下，$F = G\\frac{m\\cdot m}{1^2} = Gm^2$。`,
+          `<strong>步驟 2（代入新質量與新距離）：</strong>第二組質量為 $4m$ 與 $2m$、距離 $r' = 2\\text{ m}$，代入得 $F' = G\\frac{(4m)(2m)}{2^2} = \\frac{8Gm^2}{4} = 2Gm^2 = 2F$。`,
+          `<strong>步驟 3（檢驗作用力與反作用力）：</strong>行星與衛星之間的萬有引力互為作用力與反作用力，由牛頓第三定律可知兩者量值永遠相等、方向相反，故 $\\frac{F_1}{F_2} = 1$（與 $16$ 倍質量無關）。`
+        ]
+      },
+      {
+        id: `ex2`,
+        tag: `範例 02 // 地表高度與行星表面重力場比`,
+        title: `重量減半的高度 $h$ 與地球、火星表面重力比`,
+        stem: `(1) 設地球半徑為 $R$，某物體在地表所受重力為 $W$，欲使其所受重力減半成為 $\\frac{W}{2}$，則物體距地表的高度 $h$ 應為多少 $R$？ (2) 已知地球 (E) 與火星 (M) 半徑比 $\\frac{r_E}{r_M} \\approx 1.86$、質量比 $\\frac{m_E}{m_M} \\approx 9.3$，同一物體在火星表面所受重力約為地表的幾倍？（111 學測）`,
+        steps: [
+          `<strong>步驟 1（距離應從地心算起）：</strong>物體在地表距地心為 $R$，故 $W = \\frac{GMm}{R^2}$；距地表高度 $h$ 處距地心為 $(R+h)$，此時重量 $\\frac{W}{2} = \\frac{GMm}{(R+h)^2}$。`,
+          `<strong>步驟 2（兩式相除解出 $h$）：</strong>$\\frac{1}{2} = \\left(\\frac{R}{R+h}\\right)^2 \\Rightarrow \\frac{R+h}{R} = \\sqrt{2} \\Rightarrow h = (\\sqrt{2}-1)R \\approx 0.414R$。`,
+          `<strong>步驟 3（比較地球與火星重力比）：</strong>由 $W \\propto \\frac{M}{r^2}$，得 $\\frac{W_M}{W_E} = \\frac{m_M}{m_E}\\left(\\frac{r_E}{r_M}\\right)^2 = \\frac{1}{9.3} \\times (1.86)^2 = \\frac{3.4596}{9.3} \\approx 0.37$ 倍。`
+        ]
+      },
+      {
+        id: `ex3`,
+        tag: `範例 03 // 庫侖靜電力與靜電平衡點`,
+        title: `直線上兩點電荷的靜電力平衡位置`,
+        stem: `在一直線上有兩個固定點電荷：電量 $+4Q$ 固定於 $x = 5a$，電量 $-Q$ 固定於 $x = 9a$。若將一正點電荷 $+Q$ 置於直線上何處，此 $+Q$ 所受的靜電合力為零？`,
+        steps: [
+          `<strong>步驟 1（判斷合力為零的區域）：</strong>$+4Q$ 與 $-Q$ 為異性電。若將 $+Q$ 置於兩者之間（$5a &lt; x &lt; 9a$），受 $+4Q$ 向右推、受 $-Q$ 向右吸，兩力同向無法抵消；若置於 $x &lt; 5a$ 處，較靠近電量較大的 $+4Q$，排斥力恆大於吸引力。故平衡點必在電量較小的 $-Q$ 外側（$x &gt; 9a$）。`,
+          `<strong>步驟 2（設未知數並列式）：</strong>設平衡點距 $-Q$ 為 $d$（即位置 $x = 9a + d$），則距 $+4Q$ 為 $(4a + d)$。兩力等大反向：$\\frac{k(4Q)(Q)}{(4a+d)^2} = \\frac{k(Q)(Q)}{d^2}$。`,
+          `<strong>步驟 3（開方求解）：</strong>化簡得 $\\frac{4}{(4a+d)^2} = \\frac{1}{d^2}$，取正根 $\\frac{2}{4a+d} = \\frac{1}{d} \\Rightarrow 2d = 4a + d \\Rightarrow d = 4a$，故位置為 $x = 9a + 4a = 13a$。`
+        ]
+      },
+      {
+        id: `ex4`,
+        tag: `範例 04 // 跨尺度天文萬有引力數量級估算`,
+        title: `銀河系中心超大質量黑洞對地球的萬有引力`,
+        stem: `銀河系中心超大質量黑洞的質量約為太陽的 $4\\times 10^6$ 倍，太陽離此黑洞的距離約為 $28000$ 光年（接近 $1.8\\times 10^9$ 天文單位 $\\text{AU}$）。若太陽、黑洞與地球排成一直線，則此黑洞對地球的萬有引力約為太陽對地球萬有引力的多少倍？（課本習題）`,
+        steps: [
+          `<strong>步驟 1（找出地球到黑洞的近似距離）：</strong>日地距離為 $1\\text{ AU}$，而黑洞距太陽達 $1.8\\times 10^9\\text{ AU}$，相比之下 $1\\text{ AU}$ 可忽略不計，故地球距黑洞亦可取 $r_{\\text{黑洞}} \\approx 1.8\\times 10^9\\text{ AU}$。`,
+          `<strong>步驟 2（列寫比值式）：</strong>由 $F = G\\frac{Mm}{r^2}$，比值為 $\\frac{F_{\\text{黑洞}}}{F_{\\text{太陽}}} = \\frac{M_{\\text{黑洞}}}{M_{\\text{太陽}}} \\times \\left(\\frac{r_{\\text{日地}}}{r_{\\text{黑洞}}}\\right)^2$。`,
+          `<strong>步驟 3（代入數量級估算）：</strong>$\\frac{4\\times 10^6}{(1.8\\times 10^9)^2} = \\frac{4\\times 10^6}{3.24\\times 10^{18}} \\approx 1.23\\times 10^{-12}$ 倍（微乎其微）。`
+        ]
+      },
+      {
+        id: `ex5`,
+        tag: `範例 05 // 基本交互作用與太陽核融合`,
+        title: `太陽內部核融合速率與原子核穩定關鍵`,
+        stem: `太陽內部核融合的反應速率相當穩定，足以持續提供地球 $100$ 億年能源。研究指出，影響反應速率的關鍵步驟 $p^+ \\to n + e^+ + \\nu$ 與單獨中子衰變為質子、電子與反微中子屬於同一種基本交互作用。試判斷此為何種作用力？並說明原子核內的質子為何不會因靜電排斥而分散？`,
+        steps: [
+          `<strong>步驟 1（辨識粒子種類轉換）：</strong>不論是中子 $\\beta$ 衰變（$n \\to p^+ + e^- + \\bar{\\nu}$）或太陽核心質子轉換為中子與微中子，皆涉及基本粒子種類改變並產生微中子，屬於<strong>弱核力（弱交互作用）</strong>。`,
+          `<strong>步驟 2（說明核子穩定聚集的原因）：</strong>原子核內質子間雖存在靜電排斥力，但核子在極短距離（$&lt; 10^{-15}\\text{ m}$）內會受到<strong>強核力</strong>的強烈吸引，其相對強度約為電磁力的 $10^2$ 倍，足以克服靜電斥力而使原子核穩定存在。`,
+          `<strong>步驟 3（檢驗常見錯誤敘述）：</strong>強核力與帶電性無關，不須仰賴弱核力去「幫忙」束縛質子；弱核力的作用範圍（$&lt; 10^{-18}\\text{ m}$）比強核力更小。`
+        ]
+      }
+    ];
+
+    let exampleStepState = {}; // { ex1: 0..3 }
+
+    function renderWorkedExamples() {
+      const container = document.getElementById('examples-container');
+      if (!container) return;
+      container.innerHTML = WORKED_EXAMPLES.map(function (ex) {
+        const unlocked = exampleStepState[ex.id] || 0;
+        const stepsHtml = ex.steps.map(function (st, idx) {
+          const vis = idx < unlocked ? 'is-visible' : '';
+          return `<div class="guide-step ${vis}" id="${ex.id}-step-${idx}">${st}</div>`;
+        }).join('');
+
+        return (
+          `<article class="example-card">` +
+            `<div class="control-row" style="justify-content: space-between;">` +
+              `<span class="badge badge-brass">${ex.tag}</span>` +
+              `<span class="coord-label" id="${ex.id}-counter">已揭露 ${unlocked} / ${ex.steps.length} 步</span>` +
+            `</div>` +
+            `<h3 style="font-family: var(--font-headline); margin: 0;">${ex.title}</h3>` +
+            `<p style="margin: 0; line-height: 1.7;">${ex.stem}</p>` +
+            `<div style="display: flex; flex-direction: column; gap: var(--space-sm);">${stepsHtml}</div>` +
+            `<div class="control-row" style="justify-content: flex-start;">` +
+              `<button type="button" class="btn btn-primary" onclick="revealExampleStep('${ex.id}')">${unlocked >= ex.steps.length ? '已顯示全部步驟' : '顯示下一步提示'}</button>` +
+              `<button type="button" class="btn" onclick="revealAllExampleSteps('${ex.id}')">展開完整解析</button>` +
+              `<button type="button" class="btn" onclick="resetExampleSteps('${ex.id}')">收合重練</button>` +
+            `</div>` +
+          `</article>`
+        );
+      }).join('');
+      renderMathIn(container);
+    }
+
+    function revealExampleStep(exId) {
+      const ex = WORKED_EXAMPLES.find(function (item) { return item.id === exId; });
+      if (!ex) return;
+      const cur = exampleStepState[exId] || 0;
+      if (cur < ex.steps.length) {
+        exampleStepState[exId] = cur + 1;
+        renderWorkedExamples();
+        saveAppState();
+      }
+    }
+
+    function revealAllExampleSteps(exId) {
+      const ex = WORKED_EXAMPLES.find(function (item) { return item.id === exId; });
+      if (!ex) return;
+      exampleStepState[exId] = ex.steps.length;
+      renderWorkedExamples();
+      saveAppState();
+    }
+
+    function resetExampleSteps(exId) {
+      exampleStepState[exId] = 0;
+      renderWorkedExamples();
+      saveAppState();
+    }
+
+    /* ============================================================
+       6. SECTION 07: 40-QUESTION INTERACTIVE QUIZ BANK
+    ============================================================ */
+    const QUIZ_DATA = [
+      // --- 2-1 物質的組成 (Q01 - Q10: 7 single, 3 multi) ---
+      {
+        id: 1,
+        section: `2-1`,
+        sectionLabel: `2-1 物質組成`,
+        type: `single`,
+        stem: `下列有關道耳頓「原子說」內容的敘述，何者最符合其原始主張與正確部分？`,
+        options: [
+          `元素皆由原子組成，且原子可再分割成質子與電子`,
+          `每一種元素的原子皆具有各自特定的質量與性質`,
+          `原子是由帶正電的原子核與核外電子所組成`,
+          `原子是由多種基本元素以不同比例混合而成`,
+          `質子與中子結合即可構成一顆完整的元素原子`
+        ],
+        answer: [1],
+        concept: `道耳頓原子說（1803）將元素、原子與重量三種概念結合。`,
+        steps: [
+          `道耳頓主張：一切物質皆由極微小的原子組成，同種元素的原子具有相同的質量與性質，不同元素原子質量不同。`,
+          `檢驗其他選項：(A) 道耳頓當時認為原子「不可再分割」；(C) 核外電子與原子核為湯姆森與拉塞福之後才提出；(D) 顛倒了因果，應是元素由原子組成；(E) 質子與中子組成的是「原子核」，而非完整原子。`
+        ]
+      },
+      {
+        id: 2,
+        section: `2-1`,
+        sectionLabel: `2-1 物質組成`,
+        type: `single`,
+        stem: `在物理史上，「布朗運動」被視為支持原子真實存在的第一個有力證據。下列關於布朗運動的敘述何者正確？`,
+        options: [
+          `由英國科學家道耳頓於 1827 年在顯微鏡下發現`,
+          `是花粉本身的生命活動使其在水中主動游動`,
+          `當水溫愈高時，水分子熱運動愈劇烈，布朗運動現象愈不明顯`,
+          `愛因斯坦於 1905 年利用數學方法解釋水分子撞擊花粉效應並算出亞佛加厥數`,
+          `透過光學顯微鏡即可直接看見單顆水分子的輪廓與撞擊過程`
+        ],
+        answer: [3],
+        concept: `布朗運動的發現（1827 布朗）、理論解釋（1905 愛因斯坦）與實驗驗證（1908 佩蘭）。`,
+        steps: [
+          `布朗運動是懸浮微粒（如花粉）受到四周水分子四面八方「不均勻撞擊」而產生的不規則折線運動。`,
+          `水溫愈高，水分子平均動能愈大，撞擊愈劇烈，布朗運動愈「明顯」。`,
+          `愛因斯坦於 1905 年成功以統計力學數學方法解釋布朗運動並算出亞佛加厥數，隨後由佩蘭（1908）以實驗證實。`
+        ]
+      },
+      {
+        id: 3,
+        section: `2-1`,
+        sectionLabel: `2-1 物質組成`,
+        type: `single`,
+        stem: `科學家至今無法使用傳統光學顯微鏡直接看清單一原子的真實面貌，必須改用掃描穿隧顯微鏡 (STM) 等儀器輔助，其最主要的物理原因為何？`,
+        options: [
+          `原子內部為真空且完全透明，光線會直接穿過而不反射`,
+          `原子的尺度（約 $1\\text{ \\AA}$）遠小於可見光的波長（約 $4000\\sim 7000\\text{ \\AA}$）`,
+          `可見光的能量過高，照射原子時會立即將原子核擊碎`,
+          `原子在常溫下運動速度接近光速，光學顯微鏡無法對焦`,
+          `原子表面沒有電子分布，無法與可見光發生任何電磁交互作用`
+        ],
+        answer: [1],
+        concept: `光學解析度受限於波動繞射極限，物體尺度不能遠小於觀測波的波長。`,
+        steps: [
+          `可見光波長範圍約為 $4000\\sim 7000\\text{ \\AA}$（即 $400\\sim 700\\text{ nm}$），而單一原子的直徑數量級僅約 $1\\text{ \\AA}$（$10^{-10}\\text{ m}$）。`,
+          `由於原子比可見光波長小了數千倍，可見光會直接繞射過去而無法形成清晰影像，故需改用利用量子穿隧效應的掃描穿隧顯微鏡 (STM)。`
+        ]
+      },
+      {
+        id: 4,
+        section: `2-1`,
+        sectionLabel: `2-1 物質組成`,
+        type: `multi`,
+        selectHint: `應選 2 項`,
+        stem: `下列有關原子與物質三態的敘述，哪些正確？（應選 2 項）`,
+        options: [
+          `改變環境的溫度或壓力，可以使物質的固、液、氣狀態發生變化`,
+          `固態物體內部的分子完全靜止不動，幾乎不受到相鄰分子的作用力`,
+          `原子是自然界不可再分割的最小基本粒子`,
+          `由原子結合而能獨立穩定存在的最小粒子稱為分子`,
+          `利用高倍率奈米光學顯微鏡已可直接觀測單顆原子表面細節`
+        ],
+        answer: [0, 3],
+        concept: `物質三態的微觀粒子行為、分子定義與基本粒子概念。`,
+        steps: [
+          `(A) 正確：升降溫度或改變壓力會影響粒子動能與間距，造成三態相變。`,
+          `(B) 錯誤：在微觀角度下，固態物體內部的粒子仍在平衡位置附近作熱振盪，且粒子間束縛作用力極強。`,
+          `(C) 錯誤：原子還可分為電子與原子核（質子、中子、夸克），並非不可分割。`,
+          `(D) 正確：少數可單獨存在的原子（如鈍氣）或由原子組成的最小穩定粒子稱為分子。`,
+          `(E) 錯誤：光學顯微鏡仍受限於可見光波長，無法直接觀察原子，需用 STM。`
+        ]
+      },
+      {
+        id: 5,
+        section: `2-1`,
+        sectionLabel: `2-1 物質組成`,
+        type: `single`,
+        stem: `下列有關一般物質「液態」與「氣態」微觀性質的敘述，何者正確？`,
+        options: [
+          `液態物質的分子排列規則且位置完全固定，故具有固定形狀`,
+          `液態物質的分子可以自由移動，故同時沒有固定體積也沒有固定形狀`,
+          `氣態物質的分子間距離最大、引力極小，其形狀及體積皆隨容器而改變`,
+          `同種物質在固態、液態與氣態下，所組成的化學原子成分不同`,
+          `同種物質在固態、液態與氣態時，分子與分子之間的作用力大小完全相同`
+        ],
+        answer: [2],
+        concept: `固態、液態、氣態粒子間距、作用力與形狀／體積比較。`,
+        steps: [
+          `固態有固定形狀與體積；液態粒子可滑動，故無固定形狀（隨容器改變）但「有固定體積」；氣態粒子間距極大、引力極微弱，形狀與體積皆不固定。`,
+          `同種物質三態變化屬於物理變化，組成的原子種類與分子成分不變，改變的是分子間距與作用力強弱。故 (C) 正確。`
+        ]
+      },
+      {
+        id: 6,
+        section: `2-1`,
+        sectionLabel: `2-1 物質組成`,
+        type: `multi`,
+        selectHint: `應選 2 項`,
+        stem: `關於物質三態的體積與粒子間距關係，下列敘述哪些正確？（應選 2 項）`,
+        options: [
+          `一般物質內部分子平均距離的大小順序為：固態 &lt; 液態 &lt; 氣態`,
+          `水是少數的例外，相同質量下，固態冰的體積大於液態水的體積`,
+          `水由 $4^\\circ\\text{C}$ 冷卻結成 $0^\\circ\\text{C}$ 冰時，分子間距縮小且密度變大`,
+          `當持續加熱固體使之熔化為液體時，粒子立即失去所有彼此間的吸引力`,
+          `氣體分子間因引力極大，所以體積最容易被壓縮`
+        ],
+        answer: [0, 1],
+        concept: `一般物質與水的三態粒子間距例外。`,
+        steps: [
+          `(A) 正確：通常加熱膨脹使分子間距增加，固態 &lt; 液態 &lt; 氣態。`,
+          `(B) 正確：水結冰時因氫鍵形成較疏鬆的晶格結構，同質量下冰的體積大於水（冰密度約 $0.92\\text{ g/cm}^3 &lt; 1\\text{ g/cm}^3$）。`,
+          `(C) 錯誤：體積變大應是平均間距變大、密度變小。`,
+          `(D) 錯誤：液體粒子間引力仍足以維持固定體積，只是不再固定於單一平衡點。`,
+          `(E) 錯誤：氣體容易壓縮是因為分子間距大、引力「極小」。`
+        ]
+      },
+      {
+        id: 7,
+        section: `2-1`,
+        sectionLabel: `2-1 物質組成`,
+        type: `single`,
+        stem: `我們平時說話或聽音樂時，聲音能夠在空氣中傳播到聽者的耳朵，若從微觀原子的觀點詮釋，其主要機制為何？`,
+        options: [
+          `發聲體發射出的電子直接高速飛入聽者耳膜`,
+          `空氣中的粒子透過連續的碰撞與來回振動，將聲波能量傳送出去`,
+          `空氣分子的萬有引力在瞬間將聲波拉向耳膜`,
+          `聲音本身是一種質量極小的物質粒子，在真空中亦能傳遞`,
+          `空氣分子因受到磁場偏轉而發光並產生震動`
+        ],
+        answer: [1],
+        concept: `自然現象（聲）的微觀原子碰撞詮釋（課本 2-1 重點）。`,
+        steps: [
+          `聲波屬於力學波，須以介質（如空氣）傳遞。發聲體振動時擠壓鄰近空氣粒子，使粒子產生連續的碰撞與來回振盪，進而將疏密波形與能量向外傳播。`
+        ]
+      },
+      {
+        id: 8,
+        section: `2-1`,
+        sectionLabel: `2-1 物質組成`,
+        type: `single`,
+        stem: `在南北極高緯度夜空中所見的絢麗「極光」，從原子與交互作用的微觀觀點來看，其成因最主要為何？`,
+        options: [
+          `大氣層水氣凝結成冰晶後折射月光所致`,
+          `來自太陽的高速帶電粒子受地球磁場引導進入極區大氣層，與大氣粒子碰撞後發光`,
+          `地表岩石中的放射性元素發生強核力反應釋放可見光`,
+          `極區低溫使氮氣分子停止運動而放出電磁波`,
+          `地球重力場在南北極特別強大，壓縮空氣分子產生核融合`
+        ],
+        answer: [1],
+        concept: `極光成因（課本圖 2-7）：帶電粒子＋地球磁場＋大氣原子碰撞激發。`,
+        steps: [
+          `太陽風中含有大量高速運動的帶電粒子（如電子、質子），受地球磁場的磁力作用偏向南北極上空，進入大氣層與氧、氮等氣體粒子高速碰撞，使大氣粒子激發並釋放光子形成極光。`
+        ]
+      },
+      {
+        id: 9,
+        section: `2-1`,
+        sectionLabel: `2-1 物質組成`,
+        type: `single`,
+        stem: `將一根鐵湯匙的匙面放入熱水中，不久後連露出水面的握柄都會變燙。下列對此熱傳導現象的微觀詮釋，何者最正確？`,
+        options: [
+          `熱水分子會直接滲透進入鐵湯匙內部並沿著握柄往上爬`,
+          `鐵湯匙與水接觸端受熱水分子撞擊後，藉著湯匙內的原子振動與導電電子逐步傳遞能量`,
+          `鐵湯匙內部原子獲得能量後發生裂變，釋出熱量`,
+          `熱是一種無質量的流體，僅依賴空氣對流傳向握柄`,
+          `鐵原子本身會從湯匙底部移動到握柄頂端`
+        ],
+        answer: [1],
+        concept: `熱傳導的微觀圖像（課本圖 2-8）。`,
+        steps: [
+          `熱水分子高速撞擊湯匙浸入端，使該處鐵原子振動加劇，並透過金屬內自由移動的導電電子與晶格原子間的連續碰撞，將熱能沿著湯匙傳遞至握柄，鐵原子本身並不會長距離遷移。`
+        ]
+      },
+      {
+        id: 10,
+        section: `2-1`,
+        sectionLabel: `2-1 物質組成`,
+        type: `multi`,
+        selectHint: `應選 3 項`,
+        stem: `用乾燥塑膠尺快速摩擦紙片後，發現紙片會被塑膠尺吸引翹起；另外天氣寒冷時雙手摩擦會感覺暖和。從微觀粒子交互作用來看，下列敘述哪些正確？（應選 3 項）`,
+        options: [
+          `摩擦起電的過程中，紙張較容易失去電子並轉移到塑膠尺上`,
+          `摩擦起電後，塑膠尺帶負電、紙片帶正電，兩者因異性靜電而相吸`,
+          `摩擦起電的總電荷並沒有憑空產生，只是正負電荷發生轉移分離`,
+          `雙手搓熱是因為兩手接觸面原子發生強烈核反應產生能量`,
+          `若塑膠尺與紙片帶相同電性，靠近時會產生相互吸引的現象`
+        ],
+        answer: [0, 1, 2],
+        concept: `課本圖 2-9 塑膠尺摩擦紙片與微觀電荷轉移、能量守恆。`,
+        steps: [
+          `(A)(B) 正確：紙張與塑膠尺摩擦時，電子由紙張轉移至塑膠尺，紙張因缺少電子帶正電，尺因得到電子帶負電，進而異性相吸。`,
+          `(C) 正確：電荷守恆定律，電子轉移前後系統總電量不變。`,
+          `(D) 錯誤：摩擦生熱是原子間電磁接觸力作功轉為原子微觀熱振動動能，並非核反應。`,
+          `(E) 錯誤：同性電相斥，異性電才相吸。`
+        ]
+      },
+
+      // --- 2-2 原子的尺度與結構 (Q11 - Q20: 7 single, 3 multi) ---
+      {
+        id: 11,
+        section: `2-2`,
+        sectionLabel: `2-2 原子與夸克`,
+        type: `single`,
+        stem: `下列甲、乙、丙、丁四項關於原子內部結構的探索事件，依歷史發生時間「由先到後」排列，何者正確？<br>甲：蓋爾曼提出夸克模型。乙：波耳提出電子只在特定軌道運行。丙：拉塞福利用 $\\alpha$ 粒子撞擊金箔，發現原子核的存在。丁：查兌克發現電中性的中子。（改編自 110 學測）`,
+        options: [
+          `甲 → 乙 → 丙 → 丁`,
+          `丙 → 乙 → 丁 → 甲`,
+          `乙 → 丙 → 甲 → 丁`,
+          `丙 → 丁 → 乙 → 甲`,
+          `乙 → 丁 → 丙 → 甲`
+        ],
+        answer: [1],
+        concept: `原子結構探索史年表：1911 拉塞福 → 1913 波耳 → 1932 查兌克 → 1964 蓋爾曼。`,
+        steps: [
+          `丙（1911 拉塞福發現原子核）最先發生。`,
+          `乙（1913 波耳量子化軌道模型）修正拉塞福模型。`,
+          `丁（1932 查兌克以 $\\alpha$ 粒子撞擊鈹發現中子）。`,
+          `甲（1964 蓋爾曼提出夸克結構）最晚。故正確順序為 丙 → 乙 → 丁 → 甲。`
+        ]
+      },
+      {
+        id: 12,
+        section: `2-2`,
+        sectionLabel: `2-2 原子與夸克`,
+        type: `single`,
+        stem: `拉塞福進行「$\\alpha$ 粒子散射實驗」時，觀察到絕大多數的 $\\alpha$ 粒子直接穿透金箔，只有極少數發生大角度偏折甚至反彈。這項結果直接推翻湯姆森西瓜模型並確立了哪一項事實？`,
+        options: [
+          `電子在原子內是完全靜止不動的`,
+          `原子的全部正電荷與絕大多數質量皆集中在體積極小的原子核上`,
+          `原子核是由質子與中子共同構成`,
+          `質子內部是由三個點狀的夸克所組成`,
+          `金箔中的原子彼此緊密堆疊，毫無任何空隙`
+        ],
+        answer: [1],
+        concept: `α 散射實驗結果的物理意義。`,
+        steps: [
+          `絕大多數 $\\alpha$ 粒子直線穿透，代表原子內部絕大部分是空曠空間（電子質量極輕不足以撞偏 $\\alpha$ 粒子）。`,
+          `極少數發生大角度反彈，代表中心有一個質量極大且帶高密度正電的極小核心，即「原子核」。當時尚未發現中子與夸克。`
+        ]
+      },
+      {
+        id: 13,
+        section: `2-2`,
+        sectionLabel: `2-2 原子與夸克`,
+        type: `single`,
+        stem: `鋨（osmium）於 1803 年被發現，比較 $ {}^{188}_{76}\\text{Os}$ 與 $ {}^{192}_{76}\\text{Os}$ 這兩個原子核（或中性原子）的差異，下列敘述何者正確？（課本習題）`,
+        options: [
+          `後者比前者多 $4$ 個電子`,
+          `後者比前者多 $4$ 個質子`,
+          `後者比前者多 $4$ 個夸克`,
+          `後者比前者多 $4$ 個中子`,
+          `後者比前者的原子半徑大 $400\\text{ nm}$`
+        ],
+        answer: [3],
+        concept: `同位素的原子序 $Z$ 與質量數 $A = Z + N$ 關係。`,
+        steps: [
+          `兩者原子序皆為 $76$，代表質子數皆為 $76$ 個（中性原子電子數亦皆為 $76$ 個）。`,
+          `質量數分別為 $188$ 與 $192$，故中子數分別為 $188-76=112$ 與 $192-76=116$，後者比前者多 $4$ 個中子。`,
+          `注意 (C) 的陷阱：每個中子含 $3$ 個夸克，因此多 $4$ 個中子實際上多出 $4 \\times 3 = 12$ 個夸克，而非 $4$ 個。`
+        ]
+      },
+      {
+        id: 14,
+        section: `2-2`,
+        sectionLabel: `2-2 原子與夸克`,
+        type: `single`,
+        stem: `在目前現代物理學的標準模型實驗驗證下，下列哪一組粒子均被認定為不可再分割的「基本粒子」？`,
+        options: [
+          `夸克與電子`,
+          `電子與質子`,
+          `質子與中子`,
+          `夸克與中子`,
+          `中子與微中子`
+        ],
+        answer: [0],
+        concept: `課本重點：目前實驗還未發現「夸克、電子、微中子」含有更微小的部分。`,
+        steps: [
+          `質子與中子內部皆由更微小的「夸克」組成，因此質子與中子不是基本粒子。`,
+          `目前公認的基本粒子包含：夸克（如上夸克、下夸克）、電子與微中子。故選 (A)。`
+        ]
+      },
+      {
+        id: 15,
+        section: `2-2`,
+        sectionLabel: `2-2 原子與夸克`,
+        type: `single`,
+        stem: `已知質子由 $2$ 個上夸克 ($u$) 與 $1$ 個下夸克 ($d$) 組成，電量為 $+e$；中子由 $1$ 個上夸克 ($u$) 與 $2$ 個下夸克 ($d$) 組成，電量為 $0$。若設 $u$ 電量為 $q$、$d$ 電量為 $q'$，則 $q$ 與 $q'$ 分別為何？`,
+        options: [
+          `$q = +\\frac{1}{3}e,\\ q' = -\\frac{2}{3}e$`,
+          `$q = +\\frac{2}{3}e,\\ q' = -\\frac{1}{3}e$`,
+          `$q = +\\frac{1}{2}e,\\ q' = -\\frac{1}{2}e$`,
+          `$q = +e,\\ q' = 0$`,
+          `$q = +\\frac{2}{3}e,\\ q' = -\\frac{2}{3}e$`
+        ],
+        answer: [1],
+        concept: `由核子電量聯立方程式求解上、下夸克電量。`,
+        steps: [
+          `依質子電量：$2q + q' = +e$。`,
+          `依中子電量：$q + 2q' = 0 \\Rightarrow q = -2q'$。`,
+          `代入第一式：$2(-2q') + q' = +e \\Rightarrow -3q' = +e \\Rightarrow q' = -\\frac{1}{3}e$，代回得 $q = +\\frac{2}{3}e$。`
+        ]
+      },
+      {
+        id: 16,
+        section: `2-2`,
+        sectionLabel: `2-2 原子與夸克`,
+        type: `single`,
+        stem: `有關原子尺度與單位換算的敘述，若一般原子的半徑約為 $1\\text{ \\AA}$，原子核半徑約為 $1\\text{ fm}$（飛米），則原子半徑大約是原子核半徑的多少倍？`,
+        options: [
+          `$10^2$ 倍`,
+          `$10^3$ 倍`,
+          `$10^5$ 倍`,
+          `$10^{10}$ 倍`,
+          `$10^{15}$ 倍`
+        ],
+        answer: [2],
+        concept: `長度單位換算：$1\\text{ \\AA} = 10^{-10}\\text{ m}$，$1\\text{ fm} = 10^{-15}\\text{ m}$。`,
+        steps: [
+          `將兩者換算為公尺：原子半徑 $r_{\\text{原子}} \\approx 1\\text{ \\AA} = 10^{-10}\\text{ m}$；原子核半徑 $r_{\\text{核}} \\approx 1\\text{ fm} = 10^{-15}\\text{ m}$。`,
+          `半徑比值為 $\\frac{10^{-10}}{10^{-15}} = 10^5$ 倍（若比「體積」，則為半徑比的三次方 $(10^5)^3 = 10^{15}$ 倍！）。`
+        ]
+      },
+      {
+        id: 17,
+        section: `2-2`,
+        sectionLabel: `2-2 原子與夸克`,
+        type: `single`,
+        stem: `下列實驗與其對應物理發現的配對，何者「錯誤」？`,
+        options: [
+          `湯姆森的陰極射線在電場、磁場偏轉實驗 → 確認電子帶有負電`,
+          `拉塞福的 $\\alpha$ 粒子與金箔散射實驗 → 確認原子核的存在`,
+          `查兌克的 $\\alpha$ 粒子與鈹原子核撞擊實驗 → 確認中子的存在`,
+          `高能電子撞擊質子的深度非彈性散射實驗 → 確認質子內部有夸克`,
+          `布朗觀察花粉在水中運動實驗 → 確認原子核內質子間存在強核力`
+        ],
+        answer: [4],
+        concept: `對應五大經典原子實驗與物理發現。`,
+        steps: [
+          `前四項配對皆完全正確。`,
+          `(E) 布朗運動證實的是分子（原子）的不斷熱運動與真實存在，與原子核內的「強核力」無關。`
+        ]
+      },
+      {
+        id: 18,
+        section: `2-2`,
+        sectionLabel: `2-2 原子與夸克`,
+        type: `multi`,
+        selectHint: `應選 2 項`,
+        stem: `關於原子內部空間、質量分布與電性的敘述，下列哪些正確？（應選 2 項）`,
+        options: [
+          `一個原子的體積中，絕大部分是核外電子存在的空間`,
+          `原子的所有質量幾乎全部集中在中心極微小的原子核上`,
+          `電子與質子的質量幾乎相等，共同平均分攤原子質量`,
+          `中性原子失去電子後會變成帶負電的陰離子`,
+          `任何原子的原子核內部必然同時含有質子與中子`
+        ],
+        answer: [0, 1],
+        concept: `原子的體積空間與質量分布特性。`,
+        steps: [
+          `(A)(B) 正確：原子核半徑僅約原子的萬分之一到十萬分之一，但質子與中子質量皆約為電子的 $1836$ 倍，故原子幾乎所有質量集中在中心原子核。`,
+          `(C) 錯誤：質子質量約為電子的 $1836$ 倍。`,
+          `(D) 錯誤：失去帶負電的電子會帶正電（陽離子）。`,
+          `(E) 錯誤：常見的氫原子 $ {}^1_1\\text{H}$ 原子核內只有 $1$ 個質子，沒有中子。`
+        ]
+      },
+      {
+        id: 19,
+        section: `2-2`,
+        sectionLabel: `2-2 原子與夸克`,
+        type: `multi`,
+        selectHint: `應選 3 項`,
+        stem: `下列關於質子、中子與夸克的敘述，哪些正確？（應選 3 項）`,
+        options: [
+          `質子與中子是由相同種類的基本粒子（上夸克與下夸克）所組成`,
+          `質子內部質量分布並不均勻，具有點狀結構的微小粒子`,
+          `質子與中子均可再分割出夸克，故兩者不可稱為基本粒子`,
+          `質子由兩個下夸克與一個上夸克組成`,
+          `單獨一個上夸克帶電量為 $+1e$`
+        ],
+        answer: [0, 1, 2],
+        concept: `夸克的性質與質子／中子的內部結構。`,
+        steps: [
+          `(A)(B)(C) 均正確：質子 ($uud$) 與中子 ($udd$) 同樣由 $u$ 與 $d$ 兩種夸克構成，內部具點狀結構且不均勻，因此非基本粒子。`,
+          `(D) 錯誤：質子是「兩個上夸克＋一個下夸克 ($uud$)」。`,
+          `(E) 錯誤：上夸克帶電量為 $+\\frac{2}{3}e$。`
+        ]
+      },
+      {
+        id: 20,
+        section: `2-2`,
+        sectionLabel: `2-2 原子與夸克`,
+        type: `single`,
+        stem: `若將某金屬的單一原子視為直徑約 $2\\text{ \\AA}$ 的球體，試估算將此種原子緊密排成一條長 $1\\text{ mm}$ 的直線，大約需要多少個原子？（取最接近的數量級）`,
+        options: [
+          `$10^4$ 個`,
+          `$10^7$ 個`,
+          `$10^9$ 個`,
+          `$10^{12}$ 個`,
+          `$10^{15}$ 個`
+        ],
+        answer: [1],
+        concept: `原子尺度估算與數量級計算（呼應講義鉛筆筆芯探究題型）。`,
+        steps: [
+          `總長度 $L = 1\\text{ mm} = 10^{-3}\\text{ m}$。`,
+          `單顆原子直徑 $d = 2\\text{ \\AA} = 2 \\times 10^{-10}\\text{ m}$。`,
+          `所需原子個數 $N = \\frac{10^{-3}}{2 \\times 10^{-10}} = 5 \\times 10^6$。因 $5 &gt; \\sqrt{10} \\approx 3.16$，進位取數量級為 $10^7$ 個。`
+        ]
+      },
+
+      // --- 2-3 萬有引力與庫侖定律 (Q21 - Q30: 7 single, 3 multi) ---
+      {
+        id: 21,
+        section: `2-3-law`,
+        sectionLabel: `2-3 萬有引力與庫侖定律`,
+        type: `single`,
+        stem: `假設某行星 B612 之質量為其衛星的 $16$ 倍，此行星吸引衛星的萬有引力為 $F_1$，衛星吸引此行星的萬有引力為 $F_2$，則這兩個引力量值之比值 $\\frac{F_1}{F_2}$ 為何？`,
+        options: [
+          `$16$`,
+          `$4$`,
+          `$1$`,
+          `$\\frac{1}{4}$`,
+          `$\\frac{1}{16}$`
+        ],
+        answer: [2],
+        concept: `萬有引力的作用力與反作用力對稱性。`,
+        steps: [
+          `兩物體之間的萬有引力 $F = G\\frac{m_1 m_2}{r^2}$ 互為作用力與反作用力。`,
+          `依據牛頓第三運動定律，作用力與反作用力量值必相等、方向相反，故 $F_1 = F_2$，比值為 $1$。`
+        ]
+      },
+      {
+        id: 22,
+        section: `2-3-law`,
+        sectionLabel: `2-3 萬有引力與庫侖定律`,
+        type: `single`,
+        stem: `兩顆均勻球體的質量皆為 $m$，球心相距 $1\\text{ m}$ 時萬有引力量值為 $F$；今有另外兩個球體質量分別為 $4m$ 與 $2m$，當球心相距 $2\\text{ m}$ 時，兩球彼此間的萬有引力量值為多少？`,
+        options: [
+          `$8F$`,
+          `$2F$`,
+          `$F$`,
+          `$\\frac{1}{2}F$`,
+          `$\\frac{1}{4}F$`
+        ],
+        answer: [1],
+        concept: `萬有引力 $F \\propto \\frac{m_1 m_2}{r^2}$ 比例變因計算。`,
+        steps: [
+          `原引力：$F = G\\frac{m \\cdot m}{1^2} = Gm^2$。`,
+          `新引力：$F' = G\\frac{(4m)(2m)}{2^2} = G\\frac{8m^2}{4} = 2Gm^2 = 2F$。`
+        ]
+      },
+      {
+        id: 23,
+        section: `2-3-law`,
+        sectionLabel: `2-3 萬有引力與庫侖定律`,
+        type: `single`,
+        stem: `設地球質量為 $M$、半徑為 $R$，一物體在地球表面所受重力為 $W$。若將此物體移至距地表高度為 $h$ 的高空，其所受地球引力恰好減為 $\\frac{W}{2}$，則 $h$ 應為下列何者？`,
+        options: [
+          `$R$`,
+          `$(\\sqrt{2}-1)R$`,
+          `$2R$`,
+          `$\\frac{1}{2}R$`,
+          `$(2-\\sqrt{2})R$`
+        ],
+        answer: [1],
+        concept: `萬有引力距離 $r$ 須從「地心」量起（$r = R + h$）。`,
+        steps: [
+          `地表處：$W = \\frac{GMm}{R^2}$；高空 $h$ 處：$\\frac{W}{2} = \\frac{GMm}{(R+h)^2}$。`,
+          `兩式相除：$\\frac{1}{2} = \\left(\\frac{R}{R+h}\\right)^2 \\Rightarrow \\frac{R}{R+h} = \\frac{1}{\\sqrt{2}} \\Rightarrow R+h = \\sqrt{2}R$。`,
+          `解得 $h = (\\sqrt{2}-1)R$。`
+        ]
+      },
+      {
+        id: 24,
+        section: `2-3-law`,
+        sectionLabel: `2-3 萬有引力與庫侖定律`,
+        type: `single`,
+        stem: `已知地球 (E) 與火星 (M) 的平均半徑比值 $\\frac{r_E}{r_M}$ 約為 $1.86$，質量比值 $\\frac{m_E}{m_M}$ 約為 $9.3$，試問同一物體在火星表面所受重力約為在地球表面所受重力的多少倍？（111 學測）`,
+        options: [
+          `$0.10$`,
+          `$0.37$`,
+          `$0.72$`,
+          `$0.93$`,
+          `$1.86$`
+        ],
+        answer: [1],
+        concept: `星球表面重力 $W = G\\frac{Mm}{r^2} \\propto \\frac{M}{r^2}$。`,
+        steps: [
+          `同一物體質量 $m$ 相同，所受重力比為：$\\frac{W_M}{W_E} = \\frac{m_M}{m_E} \\times \\left(\\frac{r_E}{r_M}\\right)^2$。`,
+          `代入題給比值：$\\frac{1}{9.3} \\times (1.86)^2 = \\frac{1.86 \\times 1.86}{9.3} = \\frac{1.86}{5} = 0.372 \\approx 0.37$ 倍（注意巧算：$9.3 = 5 \\times 1.86$！）。`
+        ]
+      },
+      {
+        id: 25,
+        section: `2-3-law`,
+        sectionLabel: `2-3 萬有引力與庫侖定律`,
+        type: `single`,
+        stem: `小君想從重力常數 $G$、地球表面的重力加速度 $g$ 和地球半徑 $R$ 去估算地球的質量 $M$，她寫出的正確計算式應為下列何者？（100 學測）`,
+        options: [
+          `$M = \\frac{gR^2}{G}$`,
+          `$M = \\frac{GR^2}{g}$`,
+          `$M = \\frac{Gg}{R^2}$`,
+          `$M = \\frac{R^2}{gG}$`,
+          `$M = gGR^2$`
+        ],
+        answer: [0],
+        concept: `地表重力 $mg$ 即為地球對物體的萬有引力 $\\frac{GMm}{R^2}$。`,
+        steps: [
+          `令地表物體所受萬有引力等於重量：$G\\frac{Mm}{R^2} = mg$。`,
+          `兩邊消去物體質量 $m$：$\\frac{GM}{R^2} = g \\Rightarrow M = \\frac{gR^2}{G}$。`
+        ]
+      },
+      {
+        id: 26,
+        section: `2-3-law`,
+        sectionLabel: `2-3 萬有引力與庫侖定律`,
+        type: `single`,
+        stem: `有甲、乙兩帶電體相距 $R$ 時，彼此所受靜電力為 $F$，則當兩帶電體電量皆增為原來的 $2$ 倍，且距離也增為 $2R$ 時，彼此間的靜電力變為下列何者？（課本習題）`,
+        options: [
+          `$\\frac{F}{4}$`,
+          `$\\frac{F}{2}$`,
+          `$F$`,
+          `$2F$`,
+          `$4F$`
+        ],
+        answer: [2],
+        concept: `庫侖靜電力公式 $F = k\\frac{|q_1 q_2|}{r^2}$ 的倍數變化。`,
+        steps: [
+          `原靜電力：$F = k\\frac{|q_1 q_2|}{R^2}$。`,
+          `新靜電力：$F' = k\\frac{|(2q_1)(2q_2)|}{(2R)^2} = \\frac{4}{4} \\cdot k\\frac{|q_1 q_2|}{R^2} = F$。`
+        ]
+      },
+      {
+        id: 27,
+        section: `2-3-law`,
+        sectionLabel: `2-3 萬有引力與庫侖定律`,
+        type: `single`,
+        stem: `在一直線上有兩個點電荷：電量為 $+4Q$ 的點電荷固定於 $x = 5a$，電量為 $-Q$ 的點電荷固定於 $x = 9a$。將一點電荷 $+Q$ 置於直線上何處時，此 $+Q$ 電荷所受的靜電力為零？（課本習題）`,
+        options: [
+          `$x = 2a$`,
+          `$x = 5a$`,
+          `$x = 9a$`,
+          `$x = 11a$`,
+          `$x = 13a$`
+        ],
+        answer: [4],
+        concept: `異性點電荷組的第三電荷靜電平衡位置判斷。`,
+        steps: [
+          `兩點電荷異性，合力為零處必在兩者連線外側，且較靠近電量絕對值較小的 $-Q$ 一側（即 $x &gt; 9a$）。`,
+          `設平衡位置為 $x = 9a + d$（$d &gt; 0$），則距 $+4Q$ 為 $(4a + d)$。`,
+          `兩力等大反向：$\\frac{k(4Q)Q}{(4a+d)^2} = \\frac{k Q^2}{d^2} \\Rightarrow 2d = 4a + d \\Rightarrow d = 4a$，故位置為 $x = 9a + 4a = 13a$。`
+        ]
+      },
+      {
+        id: 28,
+        section: `2-3-law`,
+        sectionLabel: `2-3 萬有引力與庫侖定律`,
+        type: `multi`,
+        selectHint: `應選 2 項`,
+        stem: `下列對靜止狀態下電荷與磁鐵間交互作用力示意圖的文字描述（兩箭號分別代表彼此受力的方向與量值），哪些描述完全正確？（應選 2 項，改編自 104 / 105 學測）`,
+        options: [
+          `正電荷與負電荷之間，兩箭號互相指向對方（相吸），且兩箭號長度相等`,
+          `正電荷與正電荷之間，兩箭號互相指向對方（相吸），且兩箭號長度相等`,
+          `正電荷與負電荷之間，正電荷受力箭號較長、負電荷受力箭號較短`,
+          `兩磁鐵 N 極與 S 極相對時，兩箭號應互相指向對方（相吸），且長度相等`,
+          `兩個帶相同正電量的小球，其中一球質量較大，所以質量大的小球受靜電力較小`
+        ],
+        answer: [0, 3],
+        concept: `電磁力的吸斥規律與牛頓第三定律（箭號必等長反向）。`,
+        steps: [
+          `(A) 正確：異性電荷相吸，且互為作用力與反作用力，箭號等長。`,
+          `(B) 錯誤：正、正電荷同性應互相排斥（箭號背離對方）。`,
+          `(C) 錯誤：靜電力為作用力與反作用力，量值必相等，箭號應等長。`,
+          `(D) 正確：N 極與 S 極異名極相吸，且作用力與反作用力等長。`,
+          `(E) 錯誤：靜電力量值只與電量乘積和距離平方有關，與物體質量大小無關。`
+        ]
+      },
+      {
+        id: 29,
+        section: `2-3-law`,
+        sectionLabel: `2-3 萬有引力與庫侖定律`,
+        type: `multi`,
+        selectHint: `應選 2 項`,
+        stem: `將一根帶正電的玻璃棒逐漸靠近一個置於絕緣架上的電中性金屬球（兩者不接觸），發生「靜電感應」現象。下列敘述哪些正確？（應選 2 項）`,
+        options: [
+          `金屬球靠近玻璃棒的一端會感應出負電荷，遠離的一端會感應出正電荷`,
+          `此時金屬球與帶正電的玻璃棒之間整體呈現互相吸引的淨靜電力`,
+          `金屬球感應後，其內部的正電荷會大量移動到遠離玻璃棒的一端`,
+          `此時金屬球上的總電量已變成負電`,
+          `若玻璃棒與金屬球短暫接觸後移開，金屬球最後會帶負電`
+        ],
+        answer: [0, 1],
+        concept: `靜電感應的微觀自由電子移動與合力方向分析。`,
+        steps: [
+          `(A) 正確：金屬內可自由移動的是「負電子」，受正電玻璃棒吸引聚集在近端，遠端因缺少電子呈正電。`,
+          `(B) 正確：近端負電離玻璃棒較近、吸引力大於遠端正電所受的排斥力，故整體呈淨吸引力。`,
+          `(C) 錯誤：金屬晶格中的正離子（原子核）固定不動，移動的是自由電子。`,
+          `(D) 錯誤：未接地前，電子沒有進出金屬球，金屬球總電量仍為零。`,
+          `(E) 錯誤：接觸起電後，部分電子從金屬球轉移至帶正電玻璃棒中和，故金屬球最後會帶正電。`
+        ]
+      },
+      {
+        id: 30,
+        section: `2-3-law`,
+        sectionLabel: `2-3 萬有引力與庫侖定律`,
+        type: `multi`,
+        selectHint: `應選 2 項`,
+        stem: `比較「萬有引力定律」與「庫侖靜電力定律」，下列敘述哪些正確？（應選 2 項）`,
+        options: [
+          `重力常數 $G$ 與庫侖常數 $k$ 分別由牛頓與庫侖親自透過實驗測量所得`,
+          `兩定律所描述的作用力皆沿著兩質點連線方向，且量值與距離平方成反比`,
+          `萬有引力恆為吸引力，而靜電力則可為吸引力或排斥力`,
+          `電力線與磁力線一樣，兩者皆是頭尾相接的封閉曲線`,
+          `在原子內部電子與原子核之間，萬有引力遠大於靜電力`
+        ],
+        answer: [1, 2],
+        concept: `雙平方反比定律的異同與常數實驗來源（講義是非題核心）。`,
+        steps: [
+          `(A) 錯誤：重力常數 $G$ 是由英國物理學家「卡文迪西」透過扭秤實驗測得，並非牛頓。`,
+          `(B) 正確：兩者皆屬於平方反比連心超距力。`,
+          `(C) 正確：質量只有正值故重力恆相吸；電荷分正負故靜電力可吸可斥。`,
+          `(D) 錯誤：磁力線是封閉曲線，但靜電力線由正電荷出發、終止於負電荷（或無窮遠），「不是」封閉曲線。`,
+          `(E) 錯誤：原子內電子與核之間靜電力比萬有引力大了約 $10^{39}$ 倍。`
+        ]
+      },
+
+      // --- 2-3 四種基本力與綜合素養 (Q31 - Q40: 7 single, 3 multi) ---
+      {
+        id: 31,
+        section: `2-3-force`,
+        sectionLabel: `2-3 四種基本力`,
+        type: `single`,
+        stem: `有關物質間基本交互作用的敘述，下列何者正確？（114 學測）`,
+        options: [
+          `強核力的作用範圍涵蓋於整個原子的電子雲空間`,
+          `人站在地板上時，地板支撐體重的接觸力，其微觀來源主要是電磁力的作用`,
+          `兩物體接觸時分子距離極近，故萬有引力為摩擦力的主要來源`,
+          `原子中電子繞行原子核類似於行星繞行太陽，是靠萬有引力的束縛`,
+          `強核力仍不足以克服質子間的相斥靜電力，須加上弱核力才能使質子束縛於原子核中`
+        ],
+        answer: [1],
+        concept: `114 學測最新真題：接觸力與日常宏觀力的微觀本質。`,
+        steps: [
+          `(A) 錯誤：強核力範圍僅 $&lt; 10^{-15}\\text{ m}$，僅在原子核內，遠小於整個原子尺度（$10^{-10}\\text{ m}$）。`,
+          `(B) 正確：地板支撐力（正向力）、摩擦力、彈力、張力等接觸力，若不計量子效應，微觀上皆來自物體表面原子外圍電子雲之間的電磁排斥／交互作用。`,
+          `(C) 錯誤：摩擦力主要來源是電磁力。`,
+          `(D) 錯誤：電子繞核主要靠靜電力（電磁力）束縛。`,
+          `(E) 錯誤：強核力強度約為電磁力的 $10^2$ 倍，足以單獨克服質子間的靜電斥力；弱核力與原子核束縛無關。`
+        ]
+      },
+      {
+        id: 32,
+        section: `2-3-force`,
+        sectionLabel: `2-3 四種基本力`,
+        type: `single`,
+        stem: `太陽內部核融合的反應速率相當穩定，足以持續提供地球 $100$ 億年的能源需求。影響太陽核融合反應速率的關鍵步驟（質子轉變為中子、正電子與微中子），與單獨中子衰變成質子、電子與反微中子的過程同屬於哪一種基本交互作用？（講義經典學測題）`,
+        options: [
+          `強核力（強交互作用）`,
+          `靜電力`,
+          `弱核力（弱交互作用）`,
+          `重力（萬有引力）`,
+          `磁力`
+        ],
+        answer: [2],
+        concept: `弱核力控制 $\\beta$ 衰變與太陽核心質子轉換速率（課本圖 2-28）。`,
+        steps: [
+          `太陽內部質子透過 $p^+ \\to n + e^+ + \\nu$ 變成中子，才能進一步結合成氘核進行核融合；此過程與中子的 $\\beta$ 衰變相同，皆由「弱核力」主導。`,
+          `正因弱核力強度較電磁力與強核力微弱許多，反應機率較低，才使太陽不至於瞬間爆炸而能穩定燃燒 100 億年。`
+        ]
+      },
+      {
+        id: 33,
+        section: `2-3-force`,
+        sectionLabel: `2-3 四種基本力`,
+        type: `multi`,
+        selectHint: `應選 2 項`,
+        stem: `自然界的四種基本交互作用中，哪兩種對地球日常的天氣現象（如大氣對流、氣壓變化、雨水降落、雷電交加等）的影響最為明顯常見？（應選 2 項，111 學測）`,
+        options: [
+          `弱作用（弱核力）`,
+          `強作用（強核力）`,
+          `夸克作用`,
+          `電磁力作用`,
+          `重力作用`
+        ],
+        answer: [3, 4],
+        concept: `111 學測真題：宏觀大氣運動與氣象現象的基本力歸類。`,
+        steps: [
+          `雨水落下、空氣因密度差異產生的浮力對流與大氣壓力，皆源自地球「重力」作用。`,
+          `陽光輻射加熱大氣（電磁波）、水分子凝結與閃電現象，以及氣體分子碰撞產生氣壓，微觀皆屬於「電磁力」作用。`,
+          `強核力與弱核力僅在 $10^{-15}\\text{ m}$ 以下的原子核內部起作用，不影響日常天氣。`
+        ]
+      },
+      {
+        id: 34,
+        section: `2-3-force`,
+        sectionLabel: `2-3 四種基本力`,
+        type: `multi`,
+        selectHint: `應選 2 項`,
+        stem: `下列關於自然界四種基本交互作用的敘述，哪些正確？（應選 2 項）`,
+        options: [
+          `基本交互作用中，僅有重力的作用範圍可達無窮遠`,
+          `電子之所以能穩定繞著原子核運動，主要是因為重力吸引`,
+          `單獨存在的中子可藉由弱核力衰變為質子、電子與反微中子`,
+          `弱核力與強核力的作用範圍皆比原子的尺度（$10^{-10}\\text{ m}$）還小`,
+          `四種基本交互作用皆遵守與距離平方成反比的規律`
+        ],
+        answer: [2, 3],
+        concept: `四種基本作用力的作用範圍、衰變機制與公式形式比較。`,
+        steps: [
+          `(A) 錯誤：電磁力與重力的作用範圍皆可達無窮遠（$\\infty$）。`,
+          `(B) 錯誤：電子繞核運動主要是靠庫侖靜電力（電磁力）。`,
+          `(C) 正確：此即中子的 $\\beta$ 衰變，由弱核力引起。`,
+          `(D) 正確：強核力範圍 $&lt; 10^{-15}\\text{ m}$、弱核力範圍 $&lt; 10^{-18}\\text{ m}$，兩者皆遠小於原子尺度 $10^{-10}\\text{ m}$。`,
+          `(E) 錯誤：僅有重力與靜電力與距離平方成反比，強核力與弱核力隨距離衰減極快（短程力），不遵守平方反比律。`
+        ]
+      },
+      {
+        id: 35,
+        section: `2-3-force`,
+        sectionLabel: `2-3 四種基本力`,
+        type: `single`,
+        stem: `若將自然界四種基本作用力依照「相對強度由強到弱」排列，下列順序何者完全正確？`,
+        options: [
+          `強核力 &gt; 弱核力 &gt; 電磁力 &gt; 重力`,
+          `電磁力 &gt; 強核力 &gt; 重力 &gt; 弱核力`,
+          `強核力 &gt; 電磁力 &gt; 弱核力 &gt; 重力`,
+          `強核力 &gt; 電磁力 &gt; 重力 &gt; 弱核力`,
+          `重力 &gt; 電磁力 &gt; 強核力 &gt; 弱核力`
+        ],
+        answer: [2],
+        concept: `課本 P.50 四種基本作用力相對強度表。`,
+        steps: [
+          `以電磁力 $= 1$ 為基準，四者相對強度依序為：強核力（$10^2$）&gt; 電磁力（$1$）&gt; 弱核力（$10^{-4}$）&gt; 重力（$10^{-37}$）。`,
+          `特別留意常見混淆：電磁力其實比「弱核力」強 $10^4$ 倍！`
+        ]
+      },
+      {
+        id: 36,
+        section: `2-3-force`,
+        sectionLabel: `2-3 四種基本力`,
+        type: `single`,
+        stem: `關於原子核內的「強核力」，下列哪一項敘述完全正確？`,
+        options: [
+          `在原子核中，只有帶正電的質子與質子之間才存在強核力`,
+          `強核力的作用範圍約小於 $10^{-18}\\text{ m}$，是四種基本力中作用範圍最小的`,
+          `強核力是由義大利物理學家費米首先提出用來解釋 $\\beta$ 衰變`,
+          `強核力與粒子的帶電性無關，原子核內任意兩個核子（質子或中子）間皆存在強核力`,
+          `強核力可以使中子衰變成質子、電子與反微中子`
+        ],
+        answer: [3],
+        concept: `強核力的電荷無關性與適用對象（講義是非題核心）。`,
+        steps: [
+          `(A) 錯誤：質子與質子、中子與中子、質子與中子間皆存在強核力，與是否帶電無關。`,
+          `(B) 錯誤：作用範圍最小（$&lt; 10^{-18}\\text{ m}$）的是弱核力；強核力約 $&lt; 10^{-15}\\text{ m}$。`,
+          `(C) 錯誤：強核力理論由日本物理學家湯川秀樹提出；費米提出弱核力理論。`,
+          `(D) 正確。`,
+          `(E) 錯誤：引起 $\\beta$ 衰變的是弱核力。`
+        ]
+      },
+      {
+        id: 37,
+        section: `2-3-force`,
+        sectionLabel: `2-3 四種基本力`,
+        type: `single`,
+        stem: `銀河系中心有一個超大質量的黑洞，此黑洞的質量大約是太陽的 $400$ 萬倍，太陽離此黑洞的距離約為 $1.8\\times 10^9$ 天文單位（$\\text{AU}$）。若太陽、該黑洞與地球排成一直線，則這個超大質量黑洞和地球之間的萬有引力，大約是地球和太陽之間萬有引力的多少倍？（課本習題）`,
+        options: [
+          `$2.2 \\times 10^4$`,
+          `$2.5 \\times 10^{-7}$`,
+          `$1.2 \\times 10^{-12}$`,
+          `$3.2 \\times 10^{-16}$`,
+          `$8.1 \\times 10^{-22}$`
+        ],
+        answer: [2],
+        concept: `遠距離天體的距離近似與萬有引力比例計算。`,
+        steps: [
+          `日地距離 $r_1 = 1\\text{ AU}$；地球距黑洞約 $r_2 \\approx 1.8\\times 10^9\\text{ AU}$（加減 $1\\text{ AU}$ 影響可忽略）。`,
+          `由 $F \\propto \\frac{M}{r^2}$，比值 $\\frac{F_{\\text{黑洞}}}{F_{\\text{太陽}}} = \\frac{4\\times 10^6}{(1.8\\times 10^9)^2} = \\frac{4\\times 10^6}{3.24\\times 10^{18}} \\approx 1.23 \\times 10^{-12}$。`
+        ]
+      },
+      {
+        id: 38,
+        section: `2-3-force`,
+        sectionLabel: `2-3 四種基本力`,
+        type: `single`,
+        stem: `兩個帶相等電量的點電荷之間的靜電斥力為 $F$，當兩者距離增加為原來的 $2$ 倍後，欲使其靜電斥力仍維持為 $F$，且兩點電荷仍帶相等電量的情形下，每個電荷的個別電量應變為原來的幾倍？（課本習題）`,
+        options: [
+          `$\\frac{1}{2}$ 倍`,
+          `$\\sqrt{2}$ 倍`,
+          `$2$ 倍`,
+          `$4$ 倍`,
+          `$8$ 倍`
+        ],
+        answer: [2],
+        concept: `庫侖定律參數同時調整之反推。`,
+        steps: [
+          `原斥力：$F = k\\frac{q^2}{r^2}$。`,
+          `設距離變為 $2r$、新電量為 $nq$，欲使 $F' = F$，則 $k\\frac{(nq)^2}{(2r)^2} = k\\frac{q^2}{r^2}$。`,
+          `兩邊對照得 $\\frac{n^2}{4} = 1 \\Rightarrow n^2 = 4 \\Rightarrow n = 2$ 倍。`
+        ]
+      },
+      {
+        id: 39,
+        section: `2-3-force`,
+        sectionLabel: `2-3 四種基本力`,
+        type: `multi`,
+        selectHint: `應選 2 項`,
+        stem: `關於一個穩定碳原子（$ {}^{12}_{6}\\text{C}$）內部各粒子間的交互作用，下列敘述哪些正確？（應選 2 項）`,
+        options: [
+          `原子核內的質子與質子之間同時存在強核力、電磁力與重力交互作用`,
+          `原子核內的質子與核外的電子之間存在電磁力與重力，但不存在強核力`,
+          `原子核內的中子與中子之間因為皆不帶電，所以完全沒有任何基本作用力`,
+          `核外電子與電子之間同時存在靜電排斥力與強核力`,
+          `弱核力會使碳-12 的所有質子瞬間全部轉變為中子`
+        ],
+        answer: [0, 1],
+        concept: `依據各粒子是否帶電、具質量及所在距離判斷存在哪些基本作用力。`,
+        steps: [
+          `(A) 正確：核內質子間距小於 $10^{-15}\\text{ m}$，且皆有質量與正電荷，故強核力、電磁力與重力同時存在。`,
+          `(B) 正確：核外電子距原子核約 $10^{-10}\\text{ m}$，已遠超強核力範圍（$&lt; 10^{-15}\\text{ m}$），且電子不受強核力作用，故兩者間僅有電磁力與重力（弱核力極微且距離過遠）。`,
+          `(C) 錯誤：中子間有強核力與重力。`,
+          `(D) 錯誤：電子屬於輕子，不參與強核力交互作用。`,
+          `(E) 錯誤：$ {}^{12}_{6}\\text{C}$ 為穩定核種，不會發生自發衰變。`
+        ]
+      },
+      {
+        id: 40,
+        section: `2-3-force`,
+        sectionLabel: `2-3 四種基本力`,
+        type: `single`,
+        stem: `【綜合觀念檢核】下列關於物質組成、基本粒子與四種基本作用力的敘述，何者「完全正確」？`,
+        options: [
+          `弱核力的作用範圍約小於 $10^{-18}\\text{ m}$，是自然界四個基本作用力中作用範圍最小的`,
+          `電力線與磁力線皆為封閉曲線，且力線愈密集處場強愈大`,
+          `若將物體彈性伸縮力與摩擦力從微觀分析，兩者來源並不相同，前者為強核力、後者為重力`,
+          `重力常數 $G$ 與庫侖常數 $k$ 兩者單位相同，數值皆約為 $9\\times 10^9$`,
+          `電磁交互作用可以在無須粒子參與下，單獨使中子衰變成質子、電子與反微中子`
+        ],
+        answer: [0],
+        concept: `第 2 章核心易錯觀念總整理。`,
+        steps: [
+          `(A) 正確：弱核力作用範圍 $&lt; 10^{-18}\\text{ m}$，確實是四力中最小（強核力約 $&lt; 10^{-15}\\text{ m}$；重力與電磁力為無窮遠）。`,
+          `(B) 錯誤：電力線「不是」封閉曲線。`,
+          `(C) 錯誤：彈性伸縮力與摩擦力微觀來源皆為電磁力。`,
+          `(D) 錯誤：$G = 6.67\\times 10^{-11}\\text{ N}\\cdot\\text{m}^2/\\text{kg}^2$，$k \\approx 8.99\\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$，兩者數值與單位皆不同。`,
+          `(E) 錯誤：中子 $\\beta$ 衰變是由弱核力（弱交互作用）引發並產生新粒子，電磁力不會引起 $\\beta$ 衰變。`
+        ]
+      }
+    ];
+
+    /* Quiz State */
+    let quizState = {
+      selected: {},   // { qId: [optIndices] }
+      graded: {},     // { qId: { status: 'correct'|'partial'|'wrong', showSol: boolean } }
+      filterSection: `all`,
+      filterType: `all`
+    };
+
+    function getFilteredQuestions() {
+      return QUIZ_DATA.filter(function (q) {
+        const secOk = quizState.filterSection === 'all' || q.section === quizState.filterSection;
+        if (!secOk) return false;
+        if (quizState.filterType === 'single') return q.type === 'single';
+        if (quizState.filterType === 'multi') return q.type === 'multi';
+        if (quizState.filterType === 'ungraded') return !quizState.graded[q.id];
+        if (quizState.filterType === 'wrong') {
+          const g = quizState.graded[q.id];
+          return g && g.status !== 'correct';
+        }
+        return true;
+      });
+    }
+
+    function applyQuizFilters() {
+      const fs = document.getElementById('filter-section');
+      const ft = document.getElementById('filter-type');
+      if (fs) quizState.filterSection = fs.value;
+      if (ft) quizState.filterType = ft.value;
+      renderQuizList();
+      saveAppState();
+    }
+
+    function toggleOption(qId, optIdx) {
+      const q = QUIZ_DATA.find(function (item) { return item.id === qId; });
+      if (!q) return;
+      // Allow re-trying or editing selection even after grading (clears previous grade for that question cleanly)
+      if (quizState.graded[qId]) {
+        delete quizState.graded[qId];
+      }
+      const cur = quizState.selected[qId] ? quizState.selected[qId].slice() : [];
+      if (q.type === 'single') {
+        quizState.selected[qId] = [optIdx];
+      } else {
+        const pos = cur.indexOf(optIdx);
+        if (pos >= 0) cur.splice(pos, 1);
+        else cur.push(optIdx);
+        cur.sort(function (a, b) { return a - b; });
+        quizState.selected[qId] = cur;
+      }
+      renderQuizDashboard();
+      renderQuizCard(qId);
+      saveAppState();
+    }
+
+    function gradeQuestion(qId) {
+      const q = QUIZ_DATA.find(function (item) { return item.id === qId; });
+      if (!q) return;
+      const sel = quizState.selected[qId] || [];
+      if (sel.length === 0) {
+        const fb = document.getElementById('q-fb-' + qId);
+        if (fb) {
+          fb.className = 'q-feedback warn';
+          fb.textContent = '請先選擇至少一個選項再批改。';
+        }
+        return;
+      }
+      const ans = q.answer;
+      const isExact = sel.length === ans.length && sel.every(function (v, idx) { return v === ans[idx]; });
+      let status = 'wrong';
+      if (isExact) {
+        status = 'correct';
+      } else if (q.type === 'multi') {
+        const noWrongPick = sel.every(function (v) { return ans.indexOf(v) >= 0; });
+        if (noWrongPick && sel.length > 0) status = 'partial';
+      }
+      quizState.graded[qId] = { status: status, showSol: true };
+      renderQuizDashboard();
+      renderQuizCard(qId);
+      saveAppState();
+    }
+
+    function toggleSolution(qId) {
+      if (!quizState.graded[qId]) {
+        const box = document.getElementById('q-sol-' + qId);
+        if (box) box.classList.toggle('is-open');
+        return;
+      }
+      quizState.graded[qId].showSol = !quizState.graded[qId].showSol;
+      renderQuizCard(qId);
+      saveAppState();
+    }
+
+    function gradeAllSelected() {
+      let count = 0;
+      QUIZ_DATA.forEach(function (q) {
+        const sel = quizState.selected[q.id] || [];
+        if (sel.length > 0 && !quizState.graded[q.id]) {
+          const ans = q.answer;
+          const isExact = sel.length === ans.length && sel.every(function (v, idx) { return v === ans[idx]; });
+          let status = 'wrong';
+          if (isExact) status = 'correct';
+          else if (q.type === 'multi' && sel.every(function (v) { return ans.indexOf(v) >= 0; })) status = 'partial';
+          quizState.graded[q.id] = { status: status, showSol: true };
+          count++;
+        }
+      });
+      renderQuizDashboard();
+      renderQuizList();
+      saveAppState();
+      const statusEl = document.getElementById('stat-save-status');
+      if (statusEl) statusEl.textContent = count > 0 ? '已批次批改 ' + count + ' 題' : '無待批改選題';
+    }
+
+    function handleQuizReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '再次點擊確認清除全部紀錄';
+        btn.classList.add('btn-active');
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = '重設作答紀錄';
+            btn.classList.remove('btn-active');
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = '重設作答紀錄';
+      btn.classList.remove('btn-active');
+      quizState.selected = {};
+      quizState.graded = {};
+      quizState.filterSection = 'all';
+      quizState.filterType = 'all';
+      const fs = document.getElementById('filter-section');
+      const ft = document.getElementById('filter-type');
+      if (fs) fs.value = 'all';
+      if (ft) ft.value = 'all';
+      renderQuizDashboard();
+      renderQuizList();
+      saveAppState();
+    }
+
+    function jumpToQuestion(qId) {
+      // Ensure question is visible by resetting filters if hidden
+      let el = document.getElementById('q-card-' + qId);
+      if (!el) {
+        quizState.filterSection = 'all';
+        quizState.filterType = 'all';
+        const fs = document.getElementById('filter-section');
+        const ft = document.getElementById('filter-type');
+        if (fs) fs.value = 'all';
+        if (ft) ft.value = 'all';
+        renderQuizList();
+        el = document.getElementById('q-card-' + qId);
+      }
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function renderQuizDashboard() {
+      let gradedCount = 0;
+      let correctCount = 0;
+      let singleCorrect = 0;
+      let multiCorrect = 0;
+
+      QUIZ_DATA.forEach(function (q) {
+        const g = quizState.graded[q.id];
+        if (g) {
+          gradedCount++;
+          if (g.status === 'correct') {
+            correctCount++;
+            if (q.type === 'single') singleCorrect++;
+            else multiCorrect++;
+          }
+        }
+      });
+
+      const ansEl = document.getElementById('stat-answered');
+      const corEl = document.getElementById('stat-correct');
+      const rateEl = document.getElementById('stat-rate');
+      const brkEl = document.getElementById('stat-breakdown');
+      const pctEl = document.getElementById('progress-pct');
+      const barEl = document.getElementById('quiz-progress-bar');
+
+      const pct = Math.round((gradedCount / QUIZ_DATA.length) * 100);
+      if (ansEl) ansEl.textContent = gradedCount + ' / ' + QUIZ_DATA.length;
+      if (corEl) corEl.textContent = correctCount + ' 題答對';
+      if (rateEl) {
+        rateEl.textContent = gradedCount > 0
+          ? '正確率：' + Math.round((correctCount / gradedCount) * 100) + '%'
+          : '正確率：尚未作答';
+      }
+      if (brkEl) brkEl.textContent = singleCorrect + '/28 · ' + multiCorrect + '/12';
+      if (pctEl) pctEl.textContent = pct + '%';
+      if (barEl) barEl.style.width = pct + '%';
+
+      const matrix = document.getElementById('q-matrix');
+      if (matrix) {
+        matrix.innerHTML = QUIZ_DATA.map(function (q) {
+          const g = quizState.graded[q.id];
+          const sel = quizState.selected[q.id] || [];
+          let cls = 'q-cell';
+          if (g) cls += g.status === 'correct' ? ' is-correct' : ' is-wrong';
+          else if (sel.length > 0) cls += ' is-answered';
+          const numStr = q.id < 10 ? '0' + q.id : String(q.id);
+          return `<button type="button" class="${cls}" onclick="jumpToQuestion(${q.id})" title="跳至第 ${q.id} 題">${numStr}</button>`;
+        }).join('');
+      }
+    }
+
+    function buildQuestionInnerHtml(q) {
+      const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+      const sel = quizState.selected[q.id] || [];
+      const g = quizState.graded[q.id];
+      const ansLetters = q.answer.map(function (i) { return LETTERS[i]; }).join('');
+
+      const optionsHtml = q.options.map(function (optText, idx) {
+        let cls = 'option-btn';
+        if (g) {
+          const isAns = q.answer.indexOf(idx) >= 0;
+          const isPicked = sel.indexOf(idx) >= 0;
+          if (isAns) cls += ' is-right-choice';
+          else if (isPicked && !isAns) cls += ' is-wrong-choice';
+        } else if (sel.indexOf(idx) >= 0) {
+          cls += ' is-selected';
+        }
+        return (
+          `<button type="button" class="${cls}" onclick="toggleOption(${q.id}, ${idx})">` +
+            `<span class="opt-key">(${LETTERS[idx]})</span>` +
+            `<span>${optText}</span>` +
+          `</button>`
+        );
+      }).join('');
+
+      let fbHtml = '';
+      if (g) {
+        if (g.status === 'correct') {
+          fbHtml = `<span class="q-feedback ok" id="q-fb-${q.id}">完全正確！標準答案：(${ansLetters})</span>`;
+        } else if (g.status === 'partial') {
+          fbHtml = `<span class="q-feedback warn" id="q-fb-${q.id}">部分選項正確（漏選），標準答案：(${ansLetters})</span>`;
+        } else {
+          fbHtml = `<span class="q-feedback bad" id="q-fb-${q.id}">答錯或錯選，標準答案：(${ansLetters})</span>`;
+        }
+      } else {
+        fbHtml = `<span class="q-feedback" id="q-fb-${q.id}" style="color: var(--on-surface-variant);">${sel.length > 0 ? '已選 ' + sel.map(function (i) { return LETTERS[i]; }).join(', ') + '（尚未批改）' : '請選擇答案後按「批改此題」'}</span>`;
+      }
+
+      const stepsHtml = q.steps.map(function (s, idx) {
+        return `<div><strong style="color: var(--primary);">步驟 ${idx + 1}：</strong>${s}</div>`;
+      }).join('');
+
+      const solOpenClass = g && g.showSol ? 'is-open' : '';
+      const typeBadge = q.type === 'single'
+        ? `<span class="badge">單選題</span>`
+        : `<span class="badge badge-coral">多選題（${q.selectHint}）</span>`;
+
+      const numLabel = q.id < 10 ? 'Q0' + q.id : 'Q' + q.id;
+
+      return (
+        `<div class="q-header">` +
+          `<div class="q-meta">` +
+            `<span class="coord-label" style="color: var(--primary); font-weight: 600;">${numLabel}</span>` +
+            `<span class="badge badge-brass">${q.sectionLabel}</span>` +
+            typeBadge +
+          `</div>` +
+          fbHtml +
+        `</div>` +
+        `<p class="q-stem">${q.stem}</p>` +
+        `<div class="options-grid">${optionsHtml}</div>` +
+        `<div class="q-actions">` +
+          `<div class="control-row">` +
+            `<button type="button" class="btn btn-primary" onclick="gradeQuestion(${q.id})">批改此題</button>` +
+            `<button type="button" class="btn" onclick="toggleSolution(${q.id})">${g && g.showSol ? '隱藏解析' : '顯示完整解題步驟'}</button>` +
+          `</div>` +
+          `<span class="coord-label">標準答案核對</span>` +
+        `</div>` +
+        `<div class="solution-box ${solOpenClass}" id="q-sol-${q.id}">` +
+          `<div class="sol-title">【標準答案】(${ansLetters}) ｜ 【觀念核心】${q.concept}</div>` +
+          stepsHtml +
+        `</div>`
+      );
+    }
+
+    function renderQuizCard(qId) {
+      const q = QUIZ_DATA.find(function (item) { return item.id === qId; });
+      const card = document.getElementById('q-card-' + qId);
+      if (!q || !card) return;
+      const g = quizState.graded[q.id];
+      card.className = 'q-card';
+      if (g) card.classList.add(g.status === 'correct' ? 'state-correct' : 'state-wrong');
+      card.innerHTML = buildQuestionInnerHtml(q);
+      renderMathIn(card);
+    }
+
+    function renderQuizList() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+      const list = getFilteredQuestions();
+      if (list.length === 0) {
+        container.innerHTML =
+          `<div class="panel" style="text-align: center; padding: var(--space-2xl);">` +
+            `<div class="coord-label">NO MATCHING QUESTIONS</div>` +
+            `<p style="color: var(--on-surface-variant);">目前篩選條件下沒有符合的題目（例如尚未有答錯紀錄）。</p>` +
+            `<button type="button" class="btn btn-primary" onclick="resetFiltersOnly()">顯示全部 40 題</button>` +
+          `</div>`;
+        return;
+      }
+      container.innerHTML = list.map(function (q) {
+        const g = quizState.graded[q.id];
+        let cls = 'q-card';
+        if (g) cls += g.status === 'correct' ? ' state-correct' : ' state-wrong';
+        return `<article class="${cls}" id="q-card-${q.id}">${buildQuestionInnerHtml(q)}</article>`;
+      }).join('');
+      renderMathIn(container);
+    }
+
+    function resetFiltersOnly() {
+      quizState.filterSection = 'all';
+      quizState.filterType = 'all';
+      const fs = document.getElementById('filter-section');
+      const ft = document.getElementById('filter-type');
+      if (fs) fs.value = 'all';
+      if (ft) ft.value = 'all';
+      renderQuizList();
+      saveAppState();
+    }
+
+    /* ============================================================
+       7. KATEX HELPER & STATE PERSISTENCE (notebookAppApi)
+    ============================================================ */
+    function renderMathIn(target) {
+      if (!target || typeof window.renderMathInElement !== 'function') return;
+      try {
+        window.renderMathInElement(target, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      } catch (err) {
+        // Ignore KaTeX parse fallback
+      }
+    }
+
+    async function saveAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      try {
+        await window.notebookAppApi.setAppState({
+          quizState: quizState,
+          exampleStepState: exampleStepState
+        });
+        const st = document.getElementById('stat-save-status');
+        if (st) st.textContent = '已自動儲存';
+      } catch (err) {
+        // Ignore persistence error in non-host preview
+      }
+    }
+
+    async function loadAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== 'function') return;
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        if (saved && typeof saved === 'object') {
+          if (saved.quizState) {
+            quizState.selected = saved.quizState.selected || {};
+            quizState.graded = saved.quizState.graded || {};
+            quizState.filterSection = saved.quizState.filterSection || 'all';
+            quizState.filterType = saved.quizState.filterType || 'all';
+          }
+          if (saved.exampleStepState) {
+            exampleStepState = saved.exampleStepState;
+          }
+        }
+      } catch (err) {
+        // Ignore load error
+      }
+    }
+
+    async function bootApp() {
+      await loadAppState();
+
+      const fs = document.getElementById('filter-section');
+      const ft = document.getElementById('filter-type');
+      if (fs) fs.value = quizState.filterSection;
+      if (ft) ft.value = quizState.filterType;
+
+      initMatterParticles();
+      renderQuarkBuilder();
+      updateForceSim();
+      renderWorkedExamples();
+      renderQuizDashboard();
+      renderQuizList();
+
+      // Ensure KaTeX renders static formulas once deferred scripts finish
+      renderMathIn(document.body);
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', function () {
+      // Wait briefly if KaTeX auto-render script is still defer-loading
+      if (typeof window.renderMathInElement === 'function') {
+        bootApp();
+      } else {
+        window.addEventListener('load', bootApp);
+      }
+    });
+  </script>
+</body>
+</html>
