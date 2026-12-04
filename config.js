@@ -4,5 +4,5 @@
  * 修改此檔案後，index.html、student.html、teacher.html 會自動同步套用！
  */
 window.RUAH_CONFIG = {
-  API_URL: 'https://script.google.com/macros/s/https://script.google.com/macros/s/AKfycbyX74NLXaRPXqfPoGQGulHaBNe4Qsx4EDBG0bh_gn72JhvqmgRHwKYG-YaAcmWtrhnJ/exec'
+  API_URL:'https://script.google.com/macros/s/https://script.google.com/macros/s/AKfycbyX74NLXaRPXqfPoGQGulHaBNe4Qsx4EDBG0bh_gn72JhvqmgRHwKYG-YaAcmWtrhnJ/exec'
 };
