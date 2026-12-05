@@ -1,0 +1,3487 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>天文與宇宙｜高中地科互動教學誌</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne style palette */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Extended spectral & star color tokens (strictly in :root) */
+      --spec-violet: #8b5cf6;
+      --spec-blue: #3b82f6;
+      --spec-cyan: #22d3ee;
+      --spec-green: #34d399;
+      --spec-yellow: #facc15;
+      --spec-orange: #fb923c;
+      --spec-red: #ef4444;
+
+      --star-blue: #9ecbff;
+      --star-white: #f2ece1;
+      --star-yellow: #f6d57a;
+      --star-orange: #ec9a5a;
+      --star-red: #e06a5a;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', 'Noto Serif TC', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.09), transparent 48%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --warning-tint: color-mix(in srgb, var(--warning) 14%, transparent);
+
+      /* 3. Shared tokens */
+      --positive: #52d19c;
+      --warning: #e6b85c;
+      --focus: var(--primary);
+
+      /* Narrative type scale */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout shell */
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.14;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title-hero {
+      font-size: var(--display-size);
+    }
+    .title-hero em {
+      font-style: italic;
+      color: var(--primary);
+      font-weight: 400;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      margin-bottom: var(--space-xs);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      line-height: 1.3;
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--primary);
+      margin: var(--space-xs) 0 0 0;
+      font-weight: 500;
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      display: inline-block;
+    }
+    .muted {
+      color: var(--on-surface-variant);
+    }
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .prose-block {
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    .prose-block p {
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Nocturne surfaces */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* Badges & pills */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .badge-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+    .badge-error {
+      background: var(--error-tint);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 35%, transparent);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn-secondary.is-active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+    }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .hero-lede {
+      max-width: 66ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .metric-val {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+      font-weight: 500;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .metric-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Chapter quick nav */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container-high);
+      color: var(--primary);
+      border-color: var(--outline);
+    }
+
+    /* Section framing */
+    .chapter-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Asymmetric split grids */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-balanced {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Mind Map styles */
+    .mindmap-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .mindmap-canvas-wrap {
+      position: relative;
+      min-height: 480px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .mindmap-svg {
+      width: 100%;
+      height: 100%;
+      min-height: 480px;
+      display: block;
+      user-select: none;
+    }
+    .mm-link {
+      fill: none;
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .mm-link.is-highlighted {
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+    .mm-link.is-dimmed {
+      opacity: 0.2;
+    }
+    .mm-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .mm-node.is-dimmed {
+      opacity: 0.25;
+    }
+    .mm-node rect, .mm-node circle {
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out), stroke-width var(--dur-micro) var(--ease-out);
+    }
+    .mm-node:hover rect, .mm-node:focus-visible rect {
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+    .mm-node.is-selected rect {
+      stroke: var(--primary);
+      stroke-width: 2.5;
+      fill: var(--primary-container);
+    }
+    .inspector-list {
+      margin: var(--space-sm) 0 0 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+    }
+    .callout-box {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .callout-sky {
+      border-left-color: var(--tertiary);
+    }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+    table.astro-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.astro-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      font-weight: 500;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container);
+      white-space: nowrap;
+    }
+    table.astro-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+    }
+    table.astro-table tr:last-child td {
+      border-bottom: none;
+    }
+    table.astro-table tr.is-interactive {
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    table.astro-table tr.is-interactive:hover {
+      background: var(--surface-container-high);
+    }
+    table.astro-table tr.is-selected {
+      background: var(--brass-tint);
+    }
+    .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Formula & worked example styling */
+    .formula-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .formula-expr {
+      font-family: var(--font-label);
+      font-size: 1.0625rem;
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    /* Inputs & sliders */
+    .control-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .control-row {
+      display: flex;
+      align-items: end;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 36px;
+    }
+    input[type="number"], select {
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+
+    /* Chart containers */
+    .chart-box {
+      position: relative;
+      min-height: 340px;
+      width: 100%;
+    }
+    .chart-box-tall {
+      position: relative;
+      min-height: 390px;
+      width: 100%;
+    }
+
+    /* Color swatches */
+    .star-swatch {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border-radius: var(--rounded-full);
+      vertical-align: middle;
+      border: 1px solid var(--outline);
+      margin-right: var(--space-xs);
+    }
+    .star-preview-orb {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      flex-shrink: 0;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    /* Electromagnetic spectrum bar */
+    .em-bar {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--space-xs);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--outline-variant);
+    }
+    .em-seg {
+      background: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-xs);
+      text-align: center;
+      display: grid;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+    }
+    .em-seg.is-visible {
+      background: linear-gradient(90deg, var(--spec-violet), var(--spec-blue), var(--spec-green), var(--spec-yellow), var(--spec-orange), var(--spec-red));
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+
+    /* Worked examples accordion/grid */
+    .example-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .example-solution {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .solution-toggle-content {
+      display: none;
+    }
+    .solution-toggle-content.is-open {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    /* Cosmic structure stepper */
+    .tier-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .tier-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tier-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .tier-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Redshift spectrum comparison */
+    .spectrum-strip {
+      height: 36px;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      position: relative;
+      background: linear-gradient(90deg, var(--spec-violet) 0%, var(--spec-blue) 22%, var(--spec-cyan) 36%, var(--spec-green) 52%, var(--spec-yellow) 68%, var(--spec-orange) 82%, var(--spec-red) 100%);
+      overflow: hidden;
+    }
+    .abs-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--background);
+      transition: left var(--dur-short) var(--ease-out);
+    }
+
+    /* Quiz styles */
+    .quiz-dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .quiz-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: var(--space-sm);
+    }
+    .q-pill {
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .q-pill:hover {
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+    .q-pill.is-correct {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .q-pill.is-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      scroll-margin-top: var(--space-lg);
+    }
+    .quiz-card.is-hidden {
+      display: none;
+    }
+    .quiz-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .quiz-stem {
+      font-size: 1.0625rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .quiz-opt-btn.opt-correct {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-opt-btn.opt-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-opt-key {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--primary);
+      flex-shrink: 0;
+      min-width: 1.5rem;
+    }
+    .quiz-opt-btn.opt-correct .quiz-opt-key { color: var(--positive); }
+    .quiz-opt-btn.opt-wrong .quiz-opt-key { color: var(--error); }
+
+    .quiz-feedback {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .opt-breakdown {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+    .opt-breakdown strong {
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .split-asymmetric, .split-balanced {
+        grid-template-columns: 1fr;
+      }
+      .em-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .hero-header {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .panel, .panel-low, .quiz-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div>
+        <span class="coord-label">OBSERVATORY LOG · 高中地球科學第三章</span>
+        <h1 class="title title-hero">星光與宇宙：<em>天文與宇宙</em>互動教學誌</h1>
+        <p class="deck-brass">STARLIGHT · BLACKBODY RADIATION · MULTI-BAND OBSERVATORIES · COSMIC STRUCTURE · BIG BANG</p>
+      </div>
+
+      <p class="hero-lede">
+        從地球夜空接收到的一道微弱星光出發，我們如何測量天體的真實發光能力與表面溫度？又如何透過全波段望遠鏡、星系紅位移與 3 K 宇宙微波背景輻射，拼湊出橫跨 138 億年的宇宙演化圖景？本教學誌整合互動心智圖、動態物理實驗與 20 題大考實戰即時評量。
+      </p>
+
+      <div class="hero-metrics">
+        <div class="metric-tile">
+          <span class="coord-label">POGSON RATIO</span>
+          <div class="metric-val">2.512 倍</div>
+          <div class="metric-note">每差 1 星等亮度比（差 5 等恰為 100 倍）</div>
+        </div>
+        <div class="metric-tile">
+          <span class="coord-label">ABSOLUTE MAGNITUDE</span>
+          <div class="metric-val">32.6 光年</div>
+          <div class="metric-note">比較恆星真實光度（M）的統一標準距離</div>
+        </div>
+        <div class="metric-tile">
+          <span class="coord-label">MILKY WAY DISK</span>
+          <div class="metric-val">100,000 光年</div>
+          <div class="metric-note">銀河系盤面直徑，太陽系距銀心約 3 萬光年</div>
+        </div>
+        <div class="metric-tile">
+          <span class="coord-label">COSMIC BACKGROUND</span>
+          <div class="metric-val">約 3 K</div>
+          <div class="metric-note">大霹靂降溫至今的宇宙微波背景輻射</div>
+        </div>
+      </div>
+
+      <nav class="chapter-nav" aria-label="章節快速導覽">
+        <a class="nav-pill" href="#mindmap">01 互動心智圖</a>
+        <a class="nav-pill" href="#starlight">02 星光與星等</a>
+        <a class="nav-pill" href="#spectrum">03 星色與溫度</a>
+        <a class="nav-pill" href="#multiband">04 多波段觀測</a>
+        <a class="nav-pill" href="#structure">05 宇宙結構</a>
+        <a class="nav-pill" href="#expansion">06 宇宙膨脹與大霹靂</a>
+        <a class="nav-pill" href="#quiz">07 20題實戰測驗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- SECTION 1: INTERACTIVE MIND MAP -->
+    <section id="mindmap" class="chapter-section">
+      <div class="section-header">
+        <span class="coord-label">SECTION 01 · KNOWLEDGE GRAPH</span>
+        <h2 class="title section-title">五大核心主幹互動心智圖：建立天文知識脈絡</h2>
+        <p class="muted">點擊圖譜中任一主幹或子節點，即可在右側觀測欄檢視核心定義、數學公式、易錯考點與對應章節捷徑。</p>
+      </div>
+
+      <div class="mindmap-controls">
+        <div class="filter-group" id="mm-branch-filters">
+          <button type="button" class="btn btn-secondary btn-sm is-active" onclick="filterMindMap('all')">全部主幹</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="filterMindMap('starlight')">1. 星光訊息</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="filterMindMap('color')">2. 星色與溫度</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="filterMindMap('multiband')">3. 多波段觀測</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="filterMindMap('structure')">4. 宇宙結構</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="filterMindMap('expansion')">5. 宇宙膨脹與大霹靂</button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="selectMindMapNode('root')">重設焦點</button>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="observation-well mindmap-canvas-wrap">
+          <svg id="mindmap-svg" class="mindmap-svg" viewBox="0 0 820 560" role="img" aria-label="天文與宇宙五大知識主幹互動心智圖">
+            <g id="mm-links-layer"></g>
+            <g id="mm-nodes-layer"></g>
+          </svg>
+        </div>
+
+        <aside class="panel" id="mm-inspector" aria-live="polite">
+          <div style="display: grid; gap: var(--space-md);">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap;">
+              <span class="badge badge-brass" id="mm-ins-branch">核心總覽</span>
+              <span class="coord-label" id="mm-ins-id">NODE // ROOT</span>
+            </div>
+            <h3 class="subhead" id="mm-ins-title">第 3 章：天文與宇宙全景</h3>
+            <p class="muted" id="mm-ins-summary" style="margin: 0;"></p>
+            <div>
+              <span class="coord-label">關鍵重點與公式</span>
+              <ul class="inspector-list" id="mm-ins-points"></ul>
+            </div>
+            <div class="callout-box callout-sky">
+              <span class="coord-label">大考易錯提醒</span>
+              <p id="mm-ins-tip" style="margin: 0; font-size: 0.9375rem;"></p>
+            </div>
+            <a id="mm-ins-jump" href="#starlight" class="btn btn-primary">前往對應單元詳解</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2: STARLIGHT, MAGNITUDE, LUMINOSITY & DISTANCE -->
+    <section id="starlight" class="chapter-section">
+      <div class="section-header">
+        <span class="coord-label">SECTION 02 · PHOTOMETRY &amp; DISTANCE</span>
+        <h2 class="title section-title">星光透露的訊息：視星等愈小愈亮，絕對星等才反映真實光度</h2>
+        <p class="muted">我們看見的星體明暗只是「視亮度」，必須先剝除距離造成的平方反比衰減，才能還原恆星本身的發光總能量（光度）。</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="panel">
+          <span class="badge">01 視星等與普格遜定律</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">每差 1 等，亮度差 2.512 倍</h3>
+          <p class="muted" style="margin: 0;">
+            古希臘天文學家依巴谷將肉眼可見恆星分為 1 至 6 等。<strong>數值愈小代表愈亮</strong>（甚至可為負數，如太陽視星等為 <span class="mono-num">-26.8</span>、天狼星為 <span class="mono-num">-1.5</span>）。1850 年普格遜確定 1 等星亮度為 6 等星的 <span class="mono-num">100</span> 倍，因此每差 1 個星等，亮度相差 <span class="mono-num">100<sup>1/5</sup> ≈ 2.512</span> 倍；差 <span class="mono-num">n</span> 個星等則相差 <span class="mono-num">2.512<sup>n</sup></span> 倍。
+          </p>
+        </article>
+
+        <article class="panel">
+          <span class="badge">02 亮度、光度與距離</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">平方反比定律 B = L / 4πd²</h3>
+          <p class="muted" style="margin: 0;">
+            <strong>光度（L）</strong>是星體每秒發出的總能量，屬恆星自身性質；<strong>亮度（B）</strong>則是地球觀測到的單位面積能量。距離固定時，亮度與光度成正比；光度固定時，星光向球面輻散，距離增為 2 倍或 3 倍，面積擴散為 4 倍或 9 倍，故<strong>亮度與距離平方成反比</strong>。
+          </p>
+        </article>
+
+        <article class="panel">
+          <span class="badge badge-brass">03 絕對星等（M）</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">統一放至 32.6 光年處比較</h3>
+          <p class="muted" style="margin: 0;">
+            為消除距離干擾，假設把所有天體都擺在距離地球 <strong>32.6 光年</strong>（10 秒差距）處所測得的視星等，稱為「絕對星等（M）」，它可直接代表天體的光度。比較視星等 <span class="mono-num">m</span> 與 <span class="mono-num">M</span>：若實際距離 <span class="mono-num">d = 32.6</span> 光年，則 <span class="mono-num">m = M</span>；若 <span class="mono-num">d &lt; 32.6</span>，則 <span class="mono-num">m &lt; M</span>；若 <span class="mono-num">d &gt; 32.6</span>，則 <span class="mono-num">m &gt; M</span>。因此 <strong>(m - M) 愈大，距離地球愈遠</strong>。
+          </p>
+        </article>
+      </div>
+
+      <!-- Interactive Distance Inverse Square + Magnitude Chart -->
+      <div class="split-balanced">
+        <div class="panel" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <div>
+              <span class="coord-label">INTERACTIVE SIMULATION</span>
+              <h3 class="subhead" style="margin-bottom: 0;">距離平方反比輻散模擬器</h3>
+            </div>
+            <span class="badge badge-brass mono-num" id="inv-badge">d = 2.0 倍距離</span>
+          </div>
+
+          <div class="control-field">
+            <label class="control-label" for="inv-dist-slider">
+              <span>調整觀測者與恆星之距離倍率 (d)</span>
+              <span class="mono-num" id="inv-dist-readout">2.0 × d₀</span>
+            </label>
+            <input type="range" id="inv-dist-slider" min="1" max="5" step="0.5" value="2" oninput="updateInverseSquare(this.value)">
+          </div>
+
+          <div class="observation-well" style="display: grid; gap: var(--space-md);">
+            <svg id="inv-svg" viewBox="0 0 420 175" style="width: 100%; height: auto;" role="img" aria-label="光線隨距離輻散面積變化示意圖">
+              <defs>
+                <radialGradient id="star-core-grad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" style="stop-color: var(--on-surface); stop-opacity: 1;" />
+                  <stop offset="65%" style="stop-color: var(--primary); stop-opacity: 0.9;" />
+                  <stop offset="100%" style="stop-color: var(--primary); stop-opacity: 0;" />
+                </radialGradient>
+              </defs>
+              <line x1="42" y1="88" x2="380" y2="20" stroke="var(--outline)" stroke-dasharray="4 4" stroke-width="1.2" />
+              <line x1="42" y1="88" x2="380" y2="156" stroke="var(--outline)" stroke-dasharray="4 4" stroke-width="1.2" />
+              <circle cx="42" cy="88" r="22" fill="url(#star-core-grad)" />
+              <text x="42" y="130" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="11">恆星 L</text>
+              <rect x="108" y="68" width="16" height="40" fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="1.5" rx="2" />
+              <text x="116" y="125" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">1d (面積 1)</text>
+              <g id="inv-target-group"></g>
+            </svg>
+            <div class="quiz-dashboard">
+              <div class="panel-low" style="padding: var(--space-sm) var(--space-md);">
+                <span class="coord-label">輻散面積倍率</span>
+                <div class="mono-num" style="font-size: 1.25rem; color: var(--tertiary);" id="inv-area-val">4.00 倍</div>
+              </div>
+              <div class="panel-low" style="padding: var(--space-sm) var(--space-md);">
+                <span class="coord-label">接收亮度比例</span>
+                <div class="mono-num" style="font-size: 1.25rem; color: var(--primary);" id="inv-bright-val">25.0% (1/4)</div>
+              </div>
+              <div class="panel-low" style="padding: var(--space-sm) var(--space-md);">
+                <span class="coord-label">視星等變化 Δm</span>
+                <div class="mono-num" style="font-size: 1.25rem; color: var(--on-surface);" id="inv-mag-val">+1.51 等 (變暗)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="display: grid; gap: var(--space-md);">
+          <div>
+            <span class="coord-label">TABLE 3-1 &amp; MAGNITUDE SCALE</span>
+            <h3 class="subhead" style="margin-bottom: 0;">常見恆星的視星等 (m) 與絕對星等 (M) 對照</h3>
+          </div>
+
+          <div class="chart-box" style="min-height: 220px;">
+            <canvas id="mag-chart"></canvas>
+          </div>
+
+          <div class="table-scroll">
+            <table class="astro-table">
+              <thead>
+                <tr>
+                  <th>星名</th>
+                  <th class="num-col">視星等 m</th>
+                  <th class="num-col">絕對星等 M</th>
+                  <th class="num-col">m - M</th>
+                  <th>與 32.6 光年比較</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>太陽</td>
+                  <td class="num-col">-26.8</td>
+                  <td class="num-col">4.8</td>
+                  <td class="num-col">-31.6</td>
+                  <td><span class="badge badge-positive">遠小於 32.6 光年</span></td>
+                </tr>
+                <tr>
+                  <td>天狼星（大犬座 α）</td>
+                  <td class="num-col">-1.5</td>
+                  <td class="num-col">1.4</td>
+                  <td class="num-col">-2.9</td>
+                  <td><span class="badge badge-positive">小於 32.6 光年 (約 8.6 ly)</span></td>
+                </tr>
+                <tr>
+                  <td>織女星</td>
+                  <td class="num-col">0.0</td>
+                  <td class="num-col">0.6</td>
+                  <td class="num-col">-0.6</td>
+                  <td><span class="badge">略小於 32.6 光年 (約 25 ly)</span></td>
+                </tr>
+                <tr>
+                  <td>牛郎星</td>
+                  <td class="num-col">0.8</td>
+                  <td class="num-col">2.2</td>
+                  <td class="num-col">-1.4</td>
+                  <td><span class="badge">小於 32.6 光年 (約 16.7 ly)</span></td>
+                </tr>
+                <tr>
+                  <td>北極星</td>
+                  <td class="num-col">2.0</td>
+                  <td class="num-col">-4.6</td>
+                  <td class="num-col">+6.6</td>
+                  <td><span class="badge badge-brass">遠大於 32.6 光年 (光度極強)</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Worked Examples & Interactive Calculator -->
+      <div class="split-asymmetric">
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="example-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+              <span class="badge badge-brass">經典計算範例 01｜星等亮度倍率</span>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleExample('ex-1', this)">收合詳解</button>
+            </div>
+            <p style="margin: 0;"><strong>題目：</strong>天狼星視星等為 -1.5，北極星為 2.0 等星；另知滿月約 -12 等，太陽約 -26 等。請問天狼星亮度約為北極星的幾倍？太陽又約為滿月的幾倍？</p>
+            <div id="ex-1" class="solution-toggle-content is-open">
+              <div class="example-solution">
+                <div class="mono-num" style="color: var(--primary);">步驟一：計算天狼星與北極星的星等差 Δm = 2.0 - (-1.5) = 3.5 等</div>
+                <div>因每差 1 等亮度差 2.512 倍，差 3 等為 2.512³ ≈ 15.8 倍，差 4 等為 2.512⁴ ≈ 40 倍。故差 3.5 等為 2.512³·⁵ ≈ <strong>25.1 倍</strong>（介於 15.8～40 倍之間）。</div>
+                <div class="mono-num" style="color: var(--tertiary); margin-top: var(--space-xs);">步驟二：太陽 (-26) 與滿月 (-12) 相差 Δm = 14 等 = 5 + 5 + 4 等</div>
+                <div>差 5 等為 100 倍，故 14 等相當於 100 × 100 × 2.512⁴ ≈ 10000 × 39.8 ≈ <strong>40 萬倍</strong>。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="example-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+              <span class="badge badge-brass">經典計算範例 02｜光度與距離平方反比</span>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleExample('ex-2', this)">展開詳解</button>
+            </div>
+            <p style="margin: 0;"><strong>題目：</strong>(1) 甲、乙兩恆星光度比為 5 : 2，與地球距離比為 3 : 2，從地球觀測的亮度比為何？ (2) 土星距太陽為地球的 10 倍，地球看太陽為 -26.7 等，在土星上看太陽是幾等？</p>
+            <div id="ex-2" class="solution-toggle-content">
+              <div class="example-solution">
+                <div class="mono-num" style="color: var(--primary);">解析 (1)：代入 B ∝ L / d²</div>
+                <div>B<sub>甲</sub> : B<sub>乙</sub> = (5 / 3²) : (2 / 2²) = (5 / 9) : (2 / 4) = (5 / 9) : (1 / 2) = <strong>10 : 9</strong>。</div>
+                <div class="mono-num" style="color: var(--tertiary); margin-top: var(--space-xs);">解析 (2)：距離 10 倍導致亮度降為 1/100</div>
+                <div>亮度差 100 倍恰好對應星等差 5 等。距離變遠、太陽看起來變暗，因此星等數值應<strong>加 5</strong>：-26.7 + 5 = <strong>-21.7 等</strong>。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="example-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+              <span class="badge badge-brass">經典計算範例 03｜溫度、體積與視星等綜合推算</span>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleExample('ex-3', this)">展開詳解</button>
+            </div>
+            <p style="margin: 0;"><strong>題目：</strong>甲星（8000 K、500 光年、M = -6）與乙星（10000 K、80 光年、M = -1），已知光度與表面積及溫度四次方成正比。何者較會發光？何者體積大？在地球看誰較亮且視星等差幾等？</p>
+            <div id="ex-3" class="solution-toggle-content">
+              <div class="example-solution">
+                <div><strong>1. 發光能力（光度）：</strong>比較絕對星等 M，甲 (-6) 比乙 (-1) 小 5 等，故<strong>甲比較會發光</strong>（光度為乙的 100 倍）。</div>
+                <div><strong>2. 體積比較：</strong>甲溫度（8000 K）低於乙（10000 K），單位面積輻射較弱，總光度卻高出 100 倍，表示甲的表面積與<strong>體積遠大於乙</strong>。</div>
+                <div><strong>3. 地球所見亮度與視星等差：</strong>代入 B<sub>甲</sub>/B<sub>乙</sub> = (L<sub>甲</sub>/L<sub>乙</sub>) × (d<sub>乙</sub>/d<sub>甲</sub>)² = 100 × (80 / 500)² = 100 × 0.0256 = <strong>2.56 倍</strong>。因 2.56 ≈ 2.512¹，故<strong>甲看起來較亮，兩者視星等約差 1 等</strong>。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Calculator -->
+        <div class="panel" style="display: grid; gap: var(--space-md);">
+          <div>
+            <span class="coord-label">PHOTOMETRY CALCULATOR</span>
+            <h3 class="subhead" style="margin-bottom: 0;">光度與距離互動推算器</h3>
+            <p class="muted" style="margin: var(--space-xs) 0 0 0; font-size: 0.9375rem;">輸入甲、乙兩星的光度比例與距離比例，即時運算視亮度比與星等差距。</p>
+          </div>
+
+          <div class="control-field">
+            <label class="control-label" for="calc-lum-num">
+              <span>光度比 L<sub>甲</sub> / L<sub>乙</sub></span>
+              <span class="mono-num" id="calc-lum-label">2.50</span>
+            </label>
+            <div class="control-row">
+              <input type="range" id="calc-lum-slider" min="0.1" max="100" step="0.1" value="2.5" style="flex: 1;" oninput="syncLumFromSlider(this.value)">
+              <input type="number" id="calc-lum-num" min="0.1" max="1000" step="0.1" value="2.5" style="width: 100px;" oninput="syncLumFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-field">
+            <label class="control-label" for="calc-dist-num">
+              <span>距離比 d<sub>甲</sub> / d<sub>乙</sub></span>
+              <span class="mono-num" id="calc-dist-label">1.50</span>
+            </label>
+            <div class="control-row">
+              <input type="range" id="calc-dist-slider" min="0.2" max="10" step="0.1" value="1.5" style="flex: 1;" oninput="syncDistFromSlider(this.value)">
+              <input type="number" id="calc-dist-num" min="0.1" max="100" step="0.1" value="1.5" style="width: 100px;" oninput="syncDistFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadCalcPreset(2.5, 1.5)">代入範例 02 (5:2, 3:2)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadCalcPreset(100, 6.25)">代入範例 03 (100, 500/80)</button>
+          </div>
+
+          <div class="observation-well" style="display: grid; gap: var(--space-sm);">
+            <div>
+              <span class="coord-label">計算結果 BRIGHTNESS RATIO</span>
+              <div class="metric-val" style="color: var(--primary); margin-top: var(--space-xs);" id="calc-res-ratio">1.11 : 1</div>
+            </div>
+            <div class="mono-num" style="font-size: 0.9375rem;" id="calc-res-mag">視星等差：甲比乙亮約 0.11 等</div>
+            <div class="muted" style="font-size: 0.875rem; border-top: var(--hairline); padding-top: var(--space-sm);" id="calc-res-steps">
+              推導：B<sub>甲</sub>/B<sub>乙</sub> = 2.50 / (1.50)² = 1.111
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: STAR COLOR, TEMPERATURE & WIEN'S LAW -->
+    <section id="spectrum" class="chapter-section">
+      <div class="section-header">
+        <span class="coord-label">SECTION 03 · BLACKBODY SPECTRUM &amp; WIEN'S LAW</span>
+        <h2 class="title section-title">星色與溫度：高溫偏藍白，低溫偏紅，峰值波長隨溫度左移</h2>
+        <p class="muted">恆星可視為近似黑體，表面溫度決定了輻射曲線的單峰位置與可見光內的色彩分布，與星體年紀或大氣吸收無關。</p>
+      </div>
+
+      <!-- EM Spectrum Strip -->
+      <div class="panel" style="display: grid; gap: var(--space-sm);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+          <span class="coord-label">ELECTROMAGNETIC SPECTRUM (波長由短到長 →)</span>
+          <span class="mono-num" style="font-size: var(--label-size); color: var(--primary);">人眼僅見 400 nm (紫) — 700 nm (紅)</span>
+        </div>
+        <div class="em-bar">
+          <div class="em-seg"><strong>γ 射線</strong><span class="mono-num muted">&lt; 10⁻² nm</span></div>
+          <div class="em-seg"><strong>X 射線</strong><span class="mono-num muted">10⁻²–10 nm</span></div>
+          <div class="em-seg"><strong>紫外線</strong><span class="mono-num muted">10–400 nm</span></div>
+          <div class="em-seg is-visible"><strong>可見光</strong><span class="mono-num">400–700 nm</span></div>
+          <div class="em-seg"><strong>紅外線</strong><span class="mono-num muted">700 nm–1 mm</span></div>
+          <div class="em-seg"><strong>微波</strong><span class="mono-num muted">1 mm–10 cm</span></div>
+          <div class="em-seg"><strong>無線電波</strong><span class="mono-num muted">&gt; 10 cm</span></div>
+        </div>
+      </div>
+
+      <div class="split-asymmetric">
+        <!-- Interactive Blackbody Radiation Curve -->
+        <div class="panel" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <div>
+              <span class="coord-label">INTERACTIVE BLACKBODY CURVE</span>
+              <h3 class="subhead" style="margin-bottom: 0;">黑體輻射光譜曲線與韋恩位移模擬器</h3>
+            </div>
+            <div class="formula-expr">λ<sub>波峰</sub> = 2900 / T (μm)</div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);" id="star-presets">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="setStarTemp(3200, '心宿二 / 參宿四')">心宿二 (3,200 K)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="setStarTemp(4500, '五車二')">五車二 (4,500 K)</button>
+            <button type="button" class="btn btn-secondary btn-sm is-active" onclick="setStarTemp(5800, '太陽')">太陽 (5,800 K)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="setStarTemp(9900, '天狼星')">天狼星 (9,900 K)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="setStarTemp(12500, '參宿七')">參宿七 (12,500 K)</button>
+          </div>
+
+          <div class="control-field">
+            <label class="control-label" for="temp-slider">
+              <span>調整恆星表面絕對溫度 (T)</span>
+              <span class="mono-num" id="temp-readout">5,800 K</span>
+            </label>
+            <input type="range" id="temp-slider" min="2800" max="15000" step="100" value="5800" oninput="setStarTemp(this.value, '自訂恆星')">
+          </div>
+
+          <div class="observation-well">
+            <div class="chart-box-tall">
+              <canvas id="planck-chart"></canvas>
+            </div>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap; background: var(--surface-container-low); padding: var(--space-md); border-radius: var(--rounded); border: var(--hairline);">
+            <div id="star-orb" class="star-preview-orb"></div>
+            <div style="flex: 1; min-width: 220px; display: grid; gap: var(--space-xs);">
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+                <strong id="star-name-out" style="font-size: 1.0625rem;">太陽 (5,800 K)</strong>
+                <span class="badge badge-brass mono-num" id="star-peak-out">峰值 λ = 500 nm (0.50 μm)</span>
+                <span class="badge" id="star-band-out">峰值波段：可見光</span>
+              </div>
+              <p class="muted" id="star-explain-out" style="margin: 0; font-size: 0.9375rem;"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table 3-2 & Core Explanations -->
+        <div style="display: grid; gap: var(--space-md);">
+          <div class="panel">
+            <span class="coord-label">TABLE 3-2 · TEMPERATURE TO COLOR</span>
+            <h3 class="subhead">恆星表面溫度與星色對照表</h3>
+            <div class="table-scroll">
+              <table class="astro-table">
+                <thead>
+                  <tr>
+                    <th class="num-col">表面溫度 (K)</th>
+                    <th>星色</th>
+                    <th>代表恆星</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="is-interactive" onclick="setStarTemp(12500, '參宿七')">
+                    <td class="num-col">&gt; 11,000</td>
+                    <td><span class="star-swatch" style="background: var(--star-blue);"></span>藍白</td>
+                    <td>獵戶座 β（參宿七）</td>
+                  </tr>
+                  <tr class="is-interactive" onclick="setStarTemp(9900, '天狼星')">
+                    <td class="num-col">7,500–11,000</td>
+                    <td><span class="star-swatch" style="background: var(--star-white);"></span>白</td>
+                    <td>大犬座 α（天狼星）</td>
+                  </tr>
+                  <tr class="is-interactive" onclick="setStarTemp(5800, '太陽')">
+                    <td class="num-col">5,000–6,000</td>
+                    <td><span class="star-swatch" style="background: var(--star-yellow);"></span>黃</td>
+                    <td>太陽</td>
+                  </tr>
+                  <tr class="is-interactive" onclick="setStarTemp(4500, '五車二')">
+                    <td class="num-col">3,500–5,000</td>
+                    <td><span class="star-swatch" style="background: var(--star-orange);"></span>橙</td>
+                    <td>御夫座 α（五車二）</td>
+                  </tr>
+                  <tr class="is-interactive" onclick="setStarTemp(3200, '心宿二 / 參宿四')">
+                    <td class="num-col">&lt; 3,500</td>
+                    <td><span class="star-swatch" style="background: var(--star-red);"></span>紅</td>
+                    <td>天蠍座 α（心宿二）、參宿四</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="muted" style="margin: var(--space-sm) 0 0 0; font-size: 0.875rem;">提示：點擊表格任一列可直接切換左側輻射曲線圖至該恆星溫度。</p>
+          </div>
+
+          <div class="callout-box">
+            <span class="coord-label">物理關鍵解析｜為何紅星峰值在紅外線？</span>
+            <p style="margin: 0; font-size: 0.9375rem;">
+              如 3,200 K 的參宿四或心宿二，依韋恩定律計算：<span class="mono-num">λ<sub>波峰</sub> = 2900 / 3200 ≈ 0.91 μm (906 nm)</span>，其輻射最強處其實落在肉眼看不見的<strong>紅外光</strong>！但在可見光 400–700 nm 範圍內，紅光端（~700 nm）的強度遠大於藍紫端，因此肉眼看起來呈現紅色。反之，表面溫度逾 11,000 K 的參宿七峰值落在<strong>紫外光</strong>，可見光內以藍紫光最強，故呈藍白色。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: MULTI-BAND OBSERVATION -->
+    <section id="multiband" class="chapter-section">
+      <div class="section-header">
+        <span class="coord-label">SECTION 04 · MULTI-WAVELENGTH ASTRONOMY</span>
+        <h2 class="title section-title">多波段觀測：穿透大氣窗口，拼湊同一天體的完整面貌</h2>
+        <p class="muted">地球大氣會吸收大部分短波與紅外電磁波。結合地面干涉陣列與太空望遠鏡，才能將極高溫電漿到極低溫塵埃一網打盡。</p>
+      </div>
+
+      <!-- Interactive Atmospheric Opacity & Multi-Band Selector -->
+      <div class="panel" style="display: grid; gap: var(--space-lg);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+          <div>
+            <span class="coord-label">ATMOSPHERIC WINDOWS &amp; M51 / SOLAR EXPLORER</span>
+            <h3 class="subhead" style="margin-bottom: 0;">點擊切換觀測波段：比較大氣穿透率、天體目標與 M51 渦漩星系樣貌</h3>
+          </div>
+          <span class="badge">短波長測高溫 · 長波長測低溫</span>
+        </div>
+
+        <div class="filter-group" id="band-buttons">
+          <button type="button" class="btn btn-secondary is-active" onclick="selectBand('xray')">X 射線 / γ 射線</button>
+          <button type="button" class="btn btn-secondary" onclick="selectBand('uv')">紫外線</button>
+          <button type="button" class="btn btn-secondary" onclick="selectBand('visible')">可見光</button>
+          <button type="button" class="btn btn-secondary" onclick="selectBand('ir')">紅外線</button>
+          <button type="button" class="btn btn-secondary" onclick="selectBand('radio')">微波 / 無線電波</button>
+        </div>
+
+        <div class="split-balanced">
+          <div class="observation-well" style="display: grid; gap: var(--space-md);">
+            <span class="coord-label">圖 3-5 地球大氣對電磁波之不透明度示意</span>
+            <svg viewBox="0 0 500 185" style="width: 100%; height: auto;" role="img" aria-label="地球大氣對各波段不透明度示意圖">
+              <line x1="30" y1="140" x2="480" y2="140" stroke="var(--outline-strong, var(--outline))" stroke-width="1.5" />
+              <text x="18" y="30" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">100%</text>
+              <text x="18" y="142" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">0%</text>
+              <!-- Opacity profile: X/UV opaque (high), Visible transparent (dip to 0), IR mostly opaque with partial windows, Radio transparent (dip to 0) -->
+              <path d="M 35 28 L 175 28 L 190 135 L 222 135 L 235 40 L 295 40 L 310 95 L 330 45 L 365 135 L 445 135 L 465 35 L 478 35 L 478 140 L 35 140 Z"
+                    fill="var(--sky-tint)" stroke="var(--tertiary)" stroke-width="2" />
+              <g id="opacity-highlight"></g>
+              <text x="75" y="160" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">γ / X 射線</text>
+              <text x="145" y="160" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">紫外線</text>
+              <text x="206" y="160" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10">可見光窗</text>
+              <text x="285" y="160" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">紅外線</text>
+              <text x="405" y="160" text-anchor="middle" fill="var(--primary)" font-family="var(--font-label)" font-size="10">無線電波窗</text>
+            </svg>
+            <div style="display: flex; justify-content: space-between; font-size: var(--label-size); color: var(--on-surface-variant);">
+              <span>縱軸：大氣不透明度（愈低愈能穿透至地表）</span>
+              <span class="mono-num">太空望遠鏡可避開吸收與擾動</span>
+            </div>
+          </div>
+
+          <div class="panel-low" id="band-detail-card" style="display: grid; gap: var(--space-sm);">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+              <h4 class="subhead" id="band-title" style="margin: 0;">X 射線 / γ 射線波段</h4>
+              <span class="badge badge-error" id="band-access">大氣完全吸收 · 須太空望遠鏡</span>
+            </div>
+            <div><span class="coord-label">主要觀測天體目標</span><p id="band-targets" style="margin: var(--space-xs) 0 0 0;"></p></div>
+            <div><span class="coord-label">M51 渦漩星系 / 太陽觀測樣貌</span><p id="band-m51" style="margin: var(--space-xs) 0 0 0;"></p></div>
+            <div><span class="coord-label">觀測儀器與代表成果</span><p id="band-tech" style="margin: var(--space-xs) 0 0 0; color: var(--on-surface-variant);"></p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="panel">
+          <span class="badge">陣列干涉與等效口徑</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">如何用多座小望遠鏡達成超大解析力？</h3>
+          <p class="muted" style="margin: 0;">
+            望遠鏡口徑愈大，解析能力愈佳。利用電腦合併兩架以上電波望遠鏡的訊號，其解析度等同於以<strong>「任兩架望遠鏡之間最遠距離」</strong>為口徑的單一望遠鏡。例如臺灣參與的夏威夷 <strong>SMA（次毫米波陣列）</strong>由 8 座 6 米望遠鏡組成，最遠相距 500 米，解析力即等效於 500 米口徑。
+          </p>
+        </article>
+
+        <article class="panel">
+          <span class="badge badge-brass">EHT 與假色處理</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">2019 年人類首張黑洞影像</h3>
+          <p class="muted" style="margin: 0;">
+            事件視界望遠鏡（EHT）運用<strong>甚長基線干涉技術（VLBI）</strong>串聯全球天文臺（含臺灣參與的夏威夷 SMA 與智利 ALMA），以<strong>毫米–次毫米微波</strong>觀測黑洞。由於微波肉眼不可見，影像中常見的橙紅色環並非真實色彩，而是科學家設定用以代表強度分布的<strong>「假色處理」</strong>。
+          </p>
+        </article>
+
+        <article class="panel">
+          <span class="badge">太空望遠鏡的三大優勢</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">為何仍要耗資將望遠鏡送入太空？</h3>
+          <p class="muted" style="margin: 0;">
+            地面僅適合設置光學（可見光）、電波及部分紅外望遠鏡。將望遠鏡送入大氣層外具備三大無可取代的優勢：<strong>1. 可觀測被大氣吸收的波段（如 X 光、紫外線）；2. 完全免除大氣擾動，影像極度穩定清晰；3. 不受白天藍天散射影響，全天候皆可觀測</strong>。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5: COSMIC STRUCTURE -->
+    <section id="structure" class="chapter-section">
+      <div class="section-header">
+        <span class="coord-label">SECTION 05 · COSMIC HIERARCHY</span>
+        <h2 class="title section-title">宇宙結構層級：太陽系只是銀河系一隅，銀河系再匯聚為超星系團</h2>
+        <p class="muted">由內而外檢視天體組成的尺度階梯：太陽系 → 銀河系 → 本星系群 → 室女座超星系團（本超星系團）。</p>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="panel" style="display: grid; gap: var(--space-md);">
+          <span class="coord-label">INTERACTIVE SCALE STEPPER</span>
+          <h3 class="subhead" style="margin-bottom: 0;">點擊探索宇宙的四層結構尺度</h3>
+          <div class="tier-list" id="cosmic-tiers">
+            <button type="button" class="tier-btn is-active" onclick="selectCosmicTier(0)">
+              <span><strong>第 1 層｜太陽系（行星系統）</strong></span>
+              <span class="badge">最小尺度 · &lt; 1 光年</span>
+            </button>
+            <button type="button" class="tier-btn" onclick="selectCosmicTier(1)">
+              <span><strong>第 2 層｜銀河系（棒旋星系）</strong></span>
+              <span class="badge badge-brass">直徑約 100,000 光年</span>
+            </button>
+            <button type="button" class="tier-btn" onclick="selectCosmicTier(2)">
+              <span><strong>第 3 層｜本星系群（星系群）</strong></span>
+              <span class="badge">含銀河系、M31、大小麥哲倫</span>
+            </button>
+            <button type="button" class="tier-btn" onclick="selectCosmicTier(3)">
+              <span><strong>第 4 層｜室女座超星系團（本超星系團）</strong></span>
+              <span class="badge badge-brass">星系群與星系團之聚集</span>
+            </button>
+          </div>
+
+          <div class="observation-well" id="tier-detail" style="display: grid; gap: var(--space-xs);">
+            <span class="coord-label" id="tier-tag">SCALE 01 // PLANETARY SYSTEM</span>
+            <h4 class="subhead" id="tier-name" style="margin: 0;">太陽系：地球所在的行星系統單位</h4>
+            <p id="tier-desc" style="margin: 0; font-size: 0.9375rem;"></p>
+          </div>
+        </div>
+
+        <!-- Milky Way Schematic -->
+        <div class="panel" style="display: grid; gap: var(--space-md);">
+          <span class="coord-label">FIG 3-9 MILKY WAY STRUCTURE</span>
+          <h3 class="subhead" style="margin-bottom: 0;">銀河系盤面、旋臂與銀暈剖面結構</h3>
+          <div class="observation-well">
+            <svg viewBox="0 0 420 260" style="width: 100%; height: auto;" role="img" aria-label="銀河系俯視與側面結構示意圖">
+              <!-- Top-down Spiral view -->
+              <text x="15" y="20" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">(A) 銀河系俯視圖：直徑約 100,000 光年</text>
+              <circle cx="120" cy="115" r="76" fill="none" stroke="var(--outline-variant)" stroke-dasharray="3 3" />
+              <ellipse cx="120" cy="115" rx="22" ry="11" fill="var(--primary)" opacity="0.7" transform="rotate(-25 120 115)" />
+              <path d="M 120 115 Q 155 75, 185 105 T 150 175" fill="none" stroke="var(--tertiary)" stroke-width="2.5" opacity="0.85" />
+              <path d="M 120 115 Q 85 155, 55 125 T 90 55" fill="none" stroke="var(--tertiary)" stroke-width="2.5" opacity="0.85" />
+              <circle cx="156" cy="134" r="4" fill="var(--positive)" />
+              <text x="165" y="148" fill="var(--positive)" font-family="var(--font-label)" font-size="10">太陽系 (距銀心約3萬光年)</text>
+
+              <!-- Side profile view -->
+              <text x="235" y="20" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">(B) 銀河系側面圖</text>
+              <circle cx="320" cy="125" r="72" fill="none" stroke="var(--outline)" stroke-dasharray="4 4" />
+              <rect x="245" y="121" width="150" height="8" rx="4" fill="var(--tertiary)" opacity="0.75" />
+              <ellipse cx="320" cy="125" rx="24" ry="15" fill="var(--primary)" opacity="0.85" />
+              <!-- Globular clusters in halo -->
+              <circle cx="290" cy="75" r="3" fill="var(--primary)" />
+              <circle cx="352" cy="82" r="3" fill="var(--primary)" />
+              <circle cx="345" cy="172" r="3" fill="var(--primary)" />
+              <circle cx="286" cy="164" r="3" fill="var(--primary)" />
+              <text x="320" y="64" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">銀暈 (球狀星團分布)</text>
+              <text x="320" y="216" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">銀河盤面 (夜空所見銀河帶)</text>
+            </svg>
+          </div>
+          <p class="muted" style="margin: 0; font-size: 0.9375rem;">
+            銀河系擁有約 2,000 多億顆恆星，大部分物質聚集於扁平盤面；夜晚肉眼見到的光帶「銀河」，正是我們從盤面內部朝盤面方向仰望的結果。
+          </p>
+        </div>
+      </div>
+
+      <!-- Star Clusters, Nebulae & Galaxies comparison -->
+      <div class="split-balanced">
+        <div class="panel">
+          <span class="coord-label">STAR CLUSTERS &amp; NEBULAE</span>
+          <h3 class="subhead">星團類型與星雲比較</h3>
+          <div class="table-scroll">
+            <table class="astro-table">
+              <thead>
+                <tr>
+                  <th>天體類型</th>
+                  <th>組成與數量</th>
+                  <th>主要位置</th>
+                  <th>恆星年齡 / 範例</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>疏散星團</strong></td>
+                  <td>幾十～幾百顆恆星</td>
+                  <td>銀河盤面</td>
+                  <td>較年輕｜M45 昴宿星團</td>
+                </tr>
+                <tr>
+                  <td><strong>球狀星團</strong></td>
+                  <td>數十萬～千萬顆恆星</td>
+                  <td>銀暈</td>
+                  <td>較年老｜球狀對稱分布</td>
+                </tr>
+                <tr>
+                  <td><strong>星雲</strong></td>
+                  <td>星際氣體與灰塵聚集</td>
+                  <td>星系盤面 / 恆星誕生區</td>
+                  <td>M42 獵戶座大星雲</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="coord-label">GALAXY MORPHOLOGY &amp; GROUPS</span>
+          <h3 class="subhead">星系分類與星系團尺度</h3>
+          <div class="card-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm);">
+            <div class="panel-low" style="padding: var(--space-sm) var(--space-md);">
+              <strong>螺旋 / 棒旋星系</strong>
+              <p class="muted" style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem;">具有中央核球與旋臂。如 M31 仙女座大星系（螺旋）、銀河系（棒旋）。</p>
+            </div>
+            <div class="panel-low" style="padding: var(--space-sm) var(--space-md);">
+              <strong>橢圓 / 不規則星系</strong>
+              <p class="muted" style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem;">橢圓星系多由年老恆星構成；大小麥哲倫星系為不規則星系。</p>
+            </div>
+            <div class="panel-low" style="padding: var(--space-sm) var(--space-md);">
+              <strong>星系群（十幾～上百個）</strong>
+              <p class="muted" style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem;">銀河系、仙女座大星系與大小麥哲倫星系同屬「本星系群」。</p>
+            </div>
+            <div class="panel-low" style="padding: var(--space-sm) var(--space-md);">
+              <strong>星系團與超星系團</strong>
+              <p class="muted" style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem;">數千個星系聚集為星系團；多組再匯聚為超星系團（如室女座超星系團）。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: COSMIC EXPANSION & BIG BANG -->
+    <section id="expansion" class="chapter-section">
+      <div class="section-header">
+        <span class="coord-label">SECTION 06 · HUBBLE REDSHIFT &amp; BIG BANG</span>
+        <h2 class="title section-title">宇宙膨脹與大霹靂：光譜紅位移與 3 K 微波背景輻射的雙重鐵證</h2>
+        <p class="muted">仰望星空其實是在回溯歷史。從星系光譜向長波移動的程度，天文學家推論宇宙正持續膨脹，並指向約 138 億年前的大霹靂起點。</p>
+      </div>
+
+      <div class="split-asymmetric">
+        <!-- Interactive Redshift Simulator -->
+        <div class="panel" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <div>
+              <span class="coord-label">INTERACTIVE DOPPLER REDSHIFT</span>
+              <h3 class="subhead" style="margin-bottom: 0;">哈伯星系距離與光譜紅位移模擬器</h3>
+            </div>
+            <span class="badge badge-brass mono-num" id="hub-badge">距離 250 萬光年 (M31)</span>
+          </div>
+
+          <div class="control-field">
+            <label class="control-label" for="hub-dist-slider">
+              <span>調整觀測星系距離（由近至遠）</span>
+              <span class="mono-num" id="hub-dist-label">1,000 百萬光年 (10 億光年)</span>
+            </label>
+            <input type="range" id="hub-dist-slider" min="100" max="12000" step="100" value="1000" oninput="updateHubbleSim(this.value)">
+          </div>
+
+          <div class="observation-well" style="display: grid; gap: var(--space-md);">
+            <div>
+              <span class="coord-label">實驗室靜止參考光譜（基準吸收線）</span>
+              <div class="spectrum-strip" style="margin-top: var(--space-xs);">
+                <div class="abs-line" style="left: 22%;"></div>
+                <div class="abs-line" style="left: 41%;"></div>
+                <div class="abs-line" style="left: 63%;"></div>
+              </div>
+            </div>
+            <div>
+              <span class="coord-label" style="color: var(--primary);">遙遠星系實測光譜（向紅端 / 長波長位移）</span>
+              <div class="spectrum-strip" style="margin-top: var(--space-xs);">
+                <div class="abs-line" id="rs-line-1" style="left: 25%;"></div>
+                <div class="abs-line" id="rs-line-2" style="left: 44%;"></div>
+                <div class="abs-line" id="rs-line-3" style="left: 66%;"></div>
+              </div>
+            </div>
+
+            <div class="quiz-dashboard">
+              <div class="panel-low" style="padding: var(--space-sm) var(--space-md);">
+                <span class="coord-label">遠離速度趨勢</span>
+                <div class="mono-num" style="font-size: 1.125rem; color: var(--primary);" id="hub-vel-out">高速遠離中</div>
+              </div>
+              <div class="panel-low" style="padding: var(--space-sm) var(--space-md);">
+                <span class="coord-label">光譜紅移量</span>
+                <div class="mono-num" style="font-size: 1.125rem; color: var(--tertiary);" id="hub-shift-out">+3% 波長伸長</div>
+              </div>
+              <div class="panel-low" style="padding: var(--space-sm) var(--space-md);">
+                <span class="coord-label">影像回溯時間</span>
+                <div class="mono-num" style="font-size: 1.125rem; color: var(--on-surface);" id="hub-time-out">10 億年前樣貌</div>
+              </div>
+            </div>
+          </div>
+
+          <p class="muted" style="margin: 0; font-size: 0.9375rem;">
+            <strong>關鍵概念：</strong>影像以光速傳遞。仙女座大星系（M31）距離約 250 萬光年，此刻看見的是它 250 萬年前的樣子；目前科學家可觀測到的極限影像約為 <strong>138 億年前</strong>。1920 年哈伯發現星系普遍紅移，且愈遠紅移量愈大、遠離愈快，證明宇宙正不斷膨脹。
+          </p>
+        </div>
+
+        <!-- Big Bang Timeline & CMB -->
+        <div class="panel" style="display: grid; gap: var(--space-md);">
+          <span class="coord-label">FIG 3-11 BIG BANG EVOLUTION</span>
+          <h3 class="subhead" style="margin-bottom: 0;">大霹靂學說與宇宙微波背景輻射</h3>
+          <div style="display: grid; gap: var(--space-sm);">
+            <div class="panel-low" style="padding: var(--space-sm) var(--space-md); border-left: 3px solid var(--primary);">
+              <span class="mono-num" style="color: var(--primary);">t = 0｜高溫高密起點與暴漲</span>
+              <p class="muted" style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem;">宇宙質量與能量緊密聚集於一點，透過瞬間劇烈膨脹產生質量與能量，初期溫度極高並帶有量子漲落。</p>
+            </div>
+            <div class="panel-low" style="padding: var(--space-sm) var(--space-md); border-left: 3px solid var(--tertiary);">
+              <span class="mono-num" style="color: var(--tertiary);">約 38 萬年後｜宇宙微波背景形成</span>
+              <p class="muted" style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem;">隨著膨脹降溫，光線得以自由穿透宇宙。經過漫長降溫，今日在任何方向皆可測得約 <strong>3 K</strong> 的微波背景輻射（1964 年彭季爾斯與威爾森發現）。</p>
+            </div>
+            <div class="panel-low" style="padding: var(--space-sm) var(--space-md); border-left: 3px solid var(--positive);">
+              <span class="mono-num" style="color: var(--positive);">約 4 億年後｜第一顆恆星誕生</span>
+              <p class="muted" style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem;">歷經黑暗時期後，氣體因重力聚集點燃第一批恆星，逐步演化出星系與各類天體。</p>
+            </div>
+            <div class="panel-low" style="padding: var(--space-sm) var(--space-md); border-left: 3px solid var(--data-4);">
+              <span class="mono-num" style="color: var(--data-4);">歷時約 138 億年｜今日膨脹宇宙</span>
+              <p class="muted" style="margin: var(--space-xs) 0 0 0; font-size: 0.875rem;">宇宙不僅持續膨脹，近期觀測更顯示暗能量使宇宙處於加速膨脹狀態。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: 20-QUESTION INTERACTIVE QUIZ -->
+    <section id="quiz" class="chapter-section">
+      <div class="section-header">
+        <span class="coord-label">SECTION 07 · DIAGNOSTIC ASSESSMENT (20 ITEMS)</span>
+        <h2 class="title section-title">20 題互動練習題：即時批改、選項解析與歷屆大考實戰</h2>
+        <p class="muted">涵蓋星等計算、輻射曲線、多波段望遠鏡、宇宙結構與大霹靂證據。點選任一選項後系統將立即批改，並展開完整解題步驟與逐項除錯解析。</p>
+      </div>
+
+      <!-- Scoreboard & Controls -->
+      <div class="panel" style="display: grid; gap: var(--space-md);">
+        <div class="quiz-dashboard">
+          <div class="panel-low" style="padding: var(--space-md);">
+            <span class="coord-label">作答進度</span>
+            <div class="metric-val" id="q-stat-done">0 / 20</div>
+          </div>
+          <div class="panel-low" style="padding: var(--space-md);">
+            <span class="coord-label">答對題數</span>
+            <div class="metric-val" style="color: var(--positive);" id="q-stat-correct">0 題</div>
+          </div>
+          <div class="panel-low" style="padding: var(--space-md);">
+            <span class="coord-label">即時分數 (每題5分)</span>
+            <div class="metric-val" style="color: var(--primary);" id="q-stat-score">0 分</div>
+          </div>
+          <div class="panel-low" style="padding: var(--space-md);">
+            <span class="coord-label">正確率</span>
+            <div class="metric-val" style="color: var(--tertiary);" id="q-stat-acc">—</div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md);">
+          <div class="filter-group" id="quiz-filters">
+            <button type="button" class="btn btn-secondary btn-sm is-active" onclick="filterQuiz('all')">全部 20 題</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="filterQuiz('星光與星等')">星光與星等</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="filterQuiz('星色與溫度')">星色與溫度</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="filterQuiz('多波段觀測')">多波段觀測</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="filterQuiz('宇宙結構')">宇宙結構</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="filterQuiz('宇宙膨脹')">膨脹與大霹靂</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="filterQuiz('wrong')">僅看錯題</button>
+          </div>
+
+          <button type="button" class="btn btn-secondary btn-sm" id="quiz-reset-btn" onclick="resetAllQuiz(this)">重置全部作答</button>
+        </div>
+
+        <div>
+          <span class="coord-label" style="margin-bottom: var(--space-xs);">題號快速跳轉（1–20 題狀態一覽）</span>
+          <div class="quiz-nav-grid" id="quiz-nav-grid"></div>
+        </div>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="quiz-container" style="display: grid; gap: var(--space-md);"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>高中地球科學｜第 3 章《宇宙與天體》互動教學資源</span>
+    <span>內容取材自高中地科課程講義（ch03-1 / ch03-2）與歷屆基測、會考、學測試題彙編</span>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. DATA MODELS (Backtick literals throughout for defensive safety)
+    // =========================================================================
+
+    const MINDMAP_NODES = {
+      root: {
+        id: `root`,
+        branch: `all`,
+        branchLabel: `核心總覽`,
+        title: `第 3 章：天文與宇宙全景`,
+        summary: `天文學家透過接收宇宙中不同波段的電磁波，解讀星體亮度、表面溫度、化學成分與空間尺度，進而發現星系紅位移與宇宙微波背景，建構出大霹靂宇宙膨脹模型。`,
+        points: [
+          `主幹一：星光訊息（星等、光度與距離平方反比）`,
+          `主幹二：星色與溫度（黑體輻射曲線、韋恩定律）`,
+          `主幹三：多波段觀測（大氣窗口、太空與陣列干涉）`,
+          `主幹四：宇宙結構（太陽系 → 銀河系 → 本星系群 → 超星系團）`,
+          `主幹五：宇宙膨脹（光速回溯、哈伯紅移、3 K 背景輻射）`
+        ],
+        tip: `研讀本單元時，請特別區分「地球看見的表觀現象（視星等、投影距離）」與「天體真實物理性質（光度與絕對星等、三維距離）」。`,
+        target: `#starlight`,
+        x: 410, y: 280, w: 150, h: 48
+      },
+      // Branch 1: Starlight
+      starlight: {
+        id: `starlight`,
+        branch: `starlight`,
+        branchLabel: `主幹 1 · 星光訊息`,
+        title: `星光透露的訊息：亮度、光度與星等`,
+        summary: `由地球測得的明暗為「視星等」，與天體發光總能量（光度）及距離平方反比有關；將距離固定為 32.6 光年所得之「絕對星等」，才能比較真實發光能力。`,
+        points: [
+          `星等數值愈小愈亮（可為負數，如太陽 -26.8、天狼星 -1.5）`,
+          `每差 1 等亮度差 2.512 倍；差 5 等恰差 100 倍`,
+          `視星等 m、絕對星等 M 與距離平方反比 B = L / (4πd²)`
+        ],
+        tip: `絕對星等不能直接代表肉眼看起來誰最亮；地球看見最亮的恆星永遠是太陽（因距離極近）。`,
+        target: `#starlight`,
+        x: 165, y: 120, w: 136, h: 40
+      },
+      sl_mag: {
+        id: `sl_mag`,
+        branch: `starlight`,
+        branchLabel: `星光訊息`,
+        title: `視星等換算（普格遜定律）`,
+        summary: `依巴谷最初將可見星分 1 至 6 等，1850 年普格遜定量化為「1 等星亮度是 6 等星的 100 倍」。`,
+        points: [
+          `差 1 等 = 2.512 倍（100 開 5 次方根）`,
+          `差 n 等 = 2.512ⁿ 倍（例：差 3.5 等 ≈ 25.1 倍）`,
+          `滿月 -12 等與太陽 -26 等差 14 等 → 亮度差約 40 萬倍`
+        ],
+        tip: `大考計算差 14 等或 15 等時，先拆成「5 的倍數」（100 倍）再乘上剩餘次方，計算最快。`,
+        target: `#starlight`,
+        x: 78, y: 42, w: 120, h: 32
+      },
+      sl_abs: {
+        id: `sl_abs`,
+        branch: `starlight`,
+        branchLabel: `星光訊息`,
+        title: `絕對星等與距離判讀`,
+        summary: `把星體假想移至 32.6 光年處測得的視星等即為絕對星等 M，用來衡量恆星真實發光能力（光度）。`,
+        points: [
+          `d = 32.6 光年 ⇒ m = M`,
+          `d < 32.6 光年 ⇒ m < M（比放在標準距離更亮）`,
+          `d > 32.6 光年 ⇒ m > M；(m - M) 數值愈大，距離愈遠`
+        ],
+        tip: `注意正負號相減！例如心宿二 m = 1.0, M = -5.3，則 m - M = 1.0 - (-5.3) = +6.3。`,
+        target: `#starlight`,
+        x: 235, y: 42, w: 120, h: 32
+      },
+      sl_inv: {
+        id: `sl_inv`,
+        branch: `starlight`,
+        branchLabel: `星光訊息`,
+        title: `距離平方反比定律`,
+        summary: `恆星光線向外球面輻散，距離變為原來的 d 倍時，球面積變為 d² 倍，單位面積亮度降為 1/d²。`,
+        points: [
+          `亮度公式：B = L / (4πd²)`,
+          `距離變 10 倍，亮度變 1/100，星等數值加 5 等`,
+          `常結合光度與表面積及溫度四次方關係判斷恆星體積大小`
+        ],
+        tip: `亮度變暗時星等數值要「加上」對應的等差，切勿誤減。`,
+        target: `#starlight`,
+        x: 72, y: 195, w: 120, h: 32
+      },
+      // Branch 2: Color & Temp
+      color: {
+        id: `color`,
+        branch: `color`,
+        branchLabel: `主幹 2 · 星色與溫度`,
+        title: `星色與表面溫度`,
+        summary: `恆星光譜呈現單峰的黑體輻射分布，表面溫度愈高，能量愈強且波峰愈偏向短波長，呈現藍白色；低溫恆星則偏紅色。`,
+        points: [
+          `溫度由高至低：藍白 (>11000 K) → 白 → 黃 (太陽) → 橙 → 紅 (<3500 K)`,
+          `韋恩定律：λ波峰 = 2900 / T（單位微米 μm）`,
+          `可見光波長為 400 nm（紫）至 700 nm（紅）`
+        ],
+        tip: `星星顏色決定於「表面溫度」，與化學組成、星體年齡或大氣吸收無關。`,
+        target: `#spectrum`,
+        x: 655, y: 120, w: 136, h: 40
+      },
+      col_wien: {
+        id: `col_wien`,
+        branch: `color`,
+        branchLabel: `星色與溫度`,
+        title: `輻射曲線與韋恩定律`,
+        summary: `溫度愈高的恆星，整體輻射曲線愈高聳，且波峰位置愈往短波長移動。`,
+        points: [
+          `6,000 K（太陽）：峰值約 0.48 μm (483 nm)，落在可見光`,
+          `3,000 K（紅巨星）：峰值約 0.97 μm，落在紅外光波段`,
+          `> 11,000 K（參宿七）：峰值落在紫外線，可見光藍端最強`
+        ],
+        tip: `常考陷阱：參宿四肉眼看是紅色，但其輻射「強度最強」的波長是紅外光而非可見光。`,
+        target: `#spectrum`,
+        x: 580, y: 42, w: 120, h: 32
+      },
+      col_stars: {
+        id: `col_stars`,
+        branch: `color`,
+        branchLabel: `星色與溫度`,
+        title: `代表性恆星溫度排序`,
+        summary: `熟悉課本表 3-2 常見亮星對應之星色與溫度區間。`,
+        points: [
+          `參宿七（藍白，>11,000 K）、天狼星（白，7,500–11,000 K）`,
+          `太陽（黃，5,000–6,000 K）、五車二（橙，3,500–5,000 K）`,
+          `心宿二、參宿四（紅，<3,500 K）`
+        ],
+        tip: `獵戶座冬季兩顆亮星對比極強：左上參宿四偏紅低溫，右下參宿七偏藍白高溫。`,
+        target: `#spectrum`,
+        x: 740, y: 42, w: 120, h: 32
+      },
+      // Branch 3: Multiband
+      multiband: {
+        id: `multiband`,
+        branch: `multiband`,
+        branchLabel: `主幹 3 · 多波段觀測`,
+        title: `多波段天文觀測`,
+        summary: `不同波段反映同一天體的不同物理區域與溫度層，受地球大氣吸收影響，地面與太空需採取不同觀測策略。`,
+        points: [
+          `穿透大氣至地表：可見光、無線電波及少數紅外光波段`,
+          `短波長（γ、X、UV）測高溫電漿與中子星；長波長（紅外、無線電）測星雲塵埃與低溫分子雲`,
+          `太空望遠鏡可全波段觀測、避開大氣擾動、白天也能觀測`
+        ],
+        tip: `大氣幾乎完全阻擋 γ 射線、X 射線與多數紫外線，地面蓋 X 光望遠鏡無法運作。`,
+        target: `#multiband`,
+        x: 675, y: 310, w: 136, h: 40
+      },
+      mb_array: {
+        id: `mb_array`,
+        branch: `multiband`,
+        branchLabel: `多波段觀測`,
+        title: `干涉陣列與 EHT 黑洞`,
+        summary: `運用電腦合併多座電波望遠鏡訊號，解析度等效於「最遠兩座望遠鏡距離」為口徑的單一望遠鏡。`,
+        points: [
+          `夏威夷 SMA（臺灣參與）：8 座 6 米相距 500 米 → 等效 500 米解析力`,
+          `2019 年 EHT 運用 VLBI（含 SMA 與智利 ALMA）拍下首張黑洞影像`,
+          `EHT 使用毫米–次毫米微波，影像顏色為「假色處理」`
+        ],
+        tip: `陣列提高「解析度」取決於最遠相距距離（基線），而非單純把口徑相加。`,
+        target: `#multiband`,
+        x: 730, y: 222, w: 126, h: 32
+      },
+      mb_targets: {
+        id: `mb_targets`,
+        branch: `multiband`,
+        branchLabel: `多波段觀測`,
+        title: `各波段專屬觀測對象`,
+        summary: `以渦漩星系 M51 與太陽為例，多波段合成才能揭示全貌。`,
+        points: [
+          `γ/X 射線與紫外線：高溫恆星、超新星爆發、極高溫原子雲`,
+          `可見光：行星表面細節（如木星大紅斑）、類太陽恆星、星團`,
+          `紅外線：星雲、低溫恆星、穿透塵埃看銀河系中心；無線電波：低溫分子雲、宇宙背景輻射`
+        ],
+        tip: `觀測木星大紅斑或行星反光變化，最適合以地面可見光望遠鏡觀測。`,
+        target: `#multiband`,
+        x: 725, y: 398, w: 126, h: 32
+      },
+      // Branch 4: Structure
+      structure: {
+        id: `structure`,
+        branch: `structure`,
+        branchLabel: `主幹 4 · 宇宙結構`,
+        title: `宇宙結構與天體層級`,
+        summary: `天體依重力逐級群聚：太陽系位於銀河系旋臂上，銀河系與鄰近星系組成星系群，再組成龐大的超星系團。`,
+        points: [
+          `層級：太陽系 → 銀河系 → 本星系群 → 室女座超星系團（本超星系團）`,
+          `銀河系為棒旋結構，盤面直徑約 10 萬光年，太陽系距銀心約 3 萬光年`,
+          `疏散星團（年輕、盤面）vs 球狀星團（年老、銀暈）`
+        ],
+        tip: `分辨天體歸屬：M45 昴宿星團與 M42 獵戶座大星雲都在銀河系內；M31 仙女座大星系在銀河系之外。`,
+        target: `#structure`,
+        x: 155, y: 340, w: 136, h: 40
+      },
+      st_cluster: {
+        id: `st_cluster`,
+        branch: `structure`,
+        branchLabel: `宇宙結構`,
+        title: `星團與星雲對照`,
+        summary: `星團是恆星的聚集，星雲則是星際氣體與塵埃的聚集（恆星誕生搖籃）。`,
+        points: [
+          `疏散星團：幾十～幾百顆、銀河盤面、較年輕（例 M45 昴宿星團）`,
+          `球狀星團：數十萬～千萬顆、分布於銀暈、恆星較年老`,
+          `星雲：氣體與灰塵聚集（例 M42 獵戶座大星雲）`
+        ],
+        tip: `夜空中看到的銀河帶，是朝銀河系「盤面」方向看去的結果，並非看到銀暈。`,
+        target: `#structure`,
+        x: 76, y: 432, w: 120, h: 32
+      },
+      st_group: {
+        id: `st_group`,
+        branch: `structure`,
+        branchLabel: `宇宙結構`,
+        title: `星系、星系群與超星系團`,
+        summary: `星系依外觀可分螺旋、棒旋、橢圓與不規則星系；多個星系再聚成群或團。`,
+        points: [
+          `星系群：十幾至上百個星系聚集（本星系群含銀河系、M31、大小麥哲倫星系）`,
+          `星系團：數千個以上星系聚集`,
+          `超星系團：星系群與星系團再聚集之最大尺度結構`
+        ],
+        tip: `太陽、海王星、哈雷彗星都在 1 光年內；銀河系中心距離達 3 萬光年；M31 達 250 萬光年。`,
+        target: `#structure`,
+        x: 230, y: 446, w: 130, h: 32
+      },
+      // Branch 5: Expansion & Big Bang
+      expansion: {
+        id: `expansion`,
+        branch: `expansion`,
+        branchLabel: `主幹 5 · 宇宙膨脹與大霹靂`,
+        title: `宇宙膨脹與大霹靂學說`,
+        summary: `星系光譜紅位移顯示宇宙正在膨脹；將時間倒推並結合 3 K 宇宙微波背景輻射的發現，奠定了大霹靂宇宙論。`,
+        points: [
+          `光速傳遞限制：距離愈遠的天體，我們看見的是愈久以前的影像`,
+          `1920 年哈伯發現星系普遍紅移，愈遠紅移量愈大、遠離速度愈快`,
+          `大霹靂學說：高溫高密一點爆炸後不斷膨脹降溫，歷時約 138 億年`
+        ],
+        tip: `大霹靂並非發生在空間中某個定點向外噴發，而是空間本身在膨脹。`,
+        target: `#expansion`,
+        x: 410, y: 445, w: 148, h: 40
+      },
+      ex_hubble: {
+        id: `ex_hubble`,
+        branch: `expansion`,
+        branchLabel: `膨脹與大霹靂`,
+        title: `光速回溯與哈伯紅位移`,
+        summary: `都卜勒效應使遠離光源的波長拉長（紅移），哈伯以此揭示距離與退行速度的正比關係。`,
+        points: [
+          `仙女座大星系距 250 萬光年 ⇒ 看見其 250 萬年前影像`,
+          `目前觀測極限約為 138 億年前的宇宙影像`,
+          `愈遠星系紅移量愈大 ⇒ 遠離速度愈快 ⇒ 宇宙持續膨脹`
+        ],
+        tip: `不可把星系紅移誤認為星系表面溫度下降；星系紅移是空間膨脹造成的譜線波長伸長。`,
+        target: `#expansion`,
+        x: 332, y: 520, w: 128, h: 32
+      },
+      ex_cmb: {
+        id: `ex_cmb`,
+        branch: `expansion`,
+        branchLabel: `膨脹與大霹靂`,
+        title: `3 K 宇宙微波背景輻射`,
+        summary: `1964 年彭季爾斯與威爾森發現全天各向均勻的微弱雜訊，溫度相當於約 3 K 黑體輻射。`,
+        points: [
+          `產生於大霹靂後約 38 萬年，經 138 億年膨脹冷卻至約 3 K`,
+          `不論朝宇宙任何方向皆能接收到此均勻微波輻射`,
+          `與星系紅位移並列為宇宙膨脹與大霹靂學說的兩大證據`
+        ],
+        tip: `宇宙微波背景位於「微波 / 無線電波」波段，並非可見光。`,
+        target: `#expansion`,
+        x: 492, y: 520, w: 132, h: 32
+      }
+    };
+
+    const MINDMAP_EDGES = [
+      [`root`, `starlight`],
+      [`root`, `color`],
+      [`root`, `multiband`],
+      [`root`, `structure`],
+      [`root`, `expansion`],
+      [`starlight`, `sl_mag`],
+      [`starlight`, `sl_abs`],
+      [`starlight`, `sl_inv`],
+      [`color`, `col_wien`],
+      [`color`, `col_stars`],
+      [`multiband`, `mb_array`],
+      [`multiband`, `mb_targets`],
+      [`structure`, `st_cluster`],
+      [`structure`, `st_group`],
+      [`expansion`, `ex_hubble`],
+      [`expansion`, `ex_cmb`]
+    ];
+
+    const BAND_DATA = {
+      xray: {
+        title: `X 射線 / γ 射線波段`,
+        access: `大氣完全吸收 · 必須使用太空望遠鏡`,
+        accessClass: `badge-error`,
+        targets: `極高溫恆星、中子星、黑洞吸積盤、超新星爆炸遺骸與星系內極高溫離子雲。`,
+        m51: `太陽在 X 射線下顯現炙熱的日冕活躍區；M51 渦漩星系中則標示出高能雙星系統與極高溫原子/離子雲。`,
+        tech: `波長極短（< 10 nm），能量極高，需發射至大氣層外（如錢德拉 X 射線太空望遠鏡）才可接收。`,
+        xStart: 35, xEnd: 118
+      },
+      uv: {
+        title: `紫外線波段`,
+        access: `臭氧層與大氣大量吸收 · 須太空望遠鏡`,
+        accessClass: `badge-error`,
+        targets: `表面溫度極高（> 10,000 K）的巨大年輕藍色恆星、太陽色球層與活躍星系核。`,
+        m51: `揭示太陽表面激烈的電漿活動；在 M51 星系中能凸顯沿旋臂誕生的巨大高溫年輕藍色恆星群。`,
+        tech: `波長約 10–400 nm，為韋恩定律下高溫藍星的主要峰值所在區間。`,
+        xStart: 118, xEnd: 178
+      },
+      visible: {
+        title: `可見光波段（400–700 nm）`,
+        access: `可穿透大氣至地表 · 地面與太空皆宜`,
+        accessClass: `badge-positive`,
+        targets: `行星表面特徵（如木星大紅斑）、一般恆星（類太陽恆星）、疏散與球狀星團。`,
+        m51: `展現我們熟悉的黃白色恆星盤面與旋臂輪廓；地面觀測仍會受大氣擾動（星光閃爍）影響，太空光學望遠鏡更清晰。`,
+        tech: `人眼唯一可直接感測的波段。地面大型光學望遠鏡亦可觀測，但白天受陽光大氣散射限制。`,
+        xStart: 178, xEnd: 234
+      },
+      ir: {
+        title: `紅外線波段`,
+        access: `部分被水氣與 CO₂ 吸收 · 高山/乾燥地區或太空觀測`,
+        accessClass: `badge-brass`,
+        targets: `星雲內部、表面溫度較低之紅巨星/棕矮星、能穿透塵埃窺視銀河系中心。`,
+        m51: `看穿厚重星際塵埃遮蔽，呈現 M51 中低溫紅色恆星分布與受熱塵埃的骨架紋理。`,
+        tech: `波長較長不易被塵埃散射，適合研究恆星誕生區（如 M42 星雲內新生原恆星）。`,
+        xStart: 234, xEnd: 345
+      },
+      radio: {
+        title: `微波與無線電波段`,
+        access: `無線電波窗可穿透地表 · 地面大型陣列首選`,
+        accessClass: `badge-positive`,
+        targets: `低溫分子雲、脈衝星、黑洞陰影（毫米-次毫米波）、3 K 宇宙微波背景輻射。`,
+        m51: `描繪 M51 盤面內尚未形成恆星的冷分子雲氣分布；全天觀測則能測得均勻的 3 K 背景輻射。`,
+        tech: `適合在地面架設干涉陣列（如臺灣參與的 SMA 與 ALMA、全球連線之 EHT），全天候白天亦可觀測。`,
+        xStart: 345, xEnd: 465
+      }
+    };
+
+    const COSMIC_TIERS = [
+      {
+        tag: `SCALE 01 // PLANETARY SYSTEM`,
+        name: `太陽系：地球所在的行星系統單位`,
+        desc: `由太陽與繞行其公轉的行星（如地球、火星、木星、土星）、矮行星、衛星及彗星（如哈雷彗星）組成。全系統尺度遠小於 1 光年（太陽至海王星約 30 天文單位），相較銀河系僅如微塵。`
+      },
+      {
+        tag: `SCALE 02 // MILKY WAY GALAXY`,
+        name: `銀河系：擁有約 2,000 多億顆恆星的棒旋星系`,
+        desc: `整體為扁平盤狀的「棒旋星系」，盤面直徑約 100,000 光年，太陽系位於其中一條旋臂上，距離銀河系中心約 30,000 光年。內部包含疏散星團（盤面、年輕）、星雲（氣體塵埃），以及盤面上下方的「銀暈」（分布著年老的球狀星團）。`
+      },
+      {
+        tag: `SCALE 03 // LOCAL GROUP`,
+        name: `本星系群：十幾至上百個星系的引力集合`,
+        desc: `包含我們的銀河系、鄰近的大小麥哲倫星系（不規則星系），以及距離地球約 250 萬光年的仙女座大星系（M31，大型螺旋星系）等數十個星系。`
+      },
+      {
+        tag: `SCALE 04 // VIRGO SUPERCLUSTER`,
+        name: `室女座超星系團（本超星系團）：宏觀宇宙網格`,
+        desc: `星系群（十幾至上百個星系）與規模更大的星系團（數千個以上星系）再藉由重力匯聚，形成橫跨數億光年的「超星系團」，為宇宙結構中的最高層級組織之一。`
+      }
+    ];
+
+    // 20 Verified Practice Questions grounded in ch03-1 & ch03-2
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        topic: `星光與星等`,
+        source: `102 基測`,
+        stem: `下列何種計算方式之結果，可以描述「光的行進速率」？`,
+        options: [
+          `1 光年 / 1 年`,
+          `1 年 / 1 光年`,
+          `1 光年 / 1 公里`,
+          `1 公里 / 1 光年`
+        ],
+        answer: 0,
+        explanation: `速率定義為「距離 ÷ 時間」。「光年」是光在一年內所行進的距離（距離單位），「年」則是時間單位，故兩者相除（1 光年 / 1 年）即為光速。`,
+        optNotes: [
+          `正確：距離（1 光年）除以時間（1 年）即為光速。`,
+          `錯誤：時間除以距離並非速率定義。`,
+          `錯誤：光年與公里皆為距離單位，相除為無因次常數（約 9.46×10¹²）。`,
+          `錯誤：距離除以距離無法描述行進速率。`
+        ]
+      },
+      {
+        id: 2,
+        topic: `星光與星等`,
+        source: `101 基測`,
+        stem: `在地球上以裸眼看來最亮的各種星體之敘述，下列何者正確？`,
+        options: [
+          `火星是看來最亮的恆星`,
+          `太陽是看來最亮的恆星`,
+          `月球是看來最亮的行星`,
+          `北極星是看來最亮的行星`
+        ],
+        answer: 1,
+        explanation: `太陽視星等高達 -26.8，是地球上看來最亮的恆星；夜間最亮恆星則為天狼星（-1.5 等）。`,
+        optNotes: [
+          `錯誤：火星是太陽系八大行星之一，不會自行發光。`,
+          `正確：太陽是距離地球最近的恆星，視星等 -26.8，遠亮於其他天體。`,
+          `錯誤：月球是地球的天然衛星，並非行星。`,
+          `錯誤：北極星是恆星（視星等約 2.0），且並非最亮。`
+        ]
+      },
+      {
+        id: 3,
+        topic: `星光與星等`,
+        source: `92 學測`,
+        stem: `已知 1 等星亮度是 6 等星亮度的 100 倍，則每差 1 個星等，其亮度約為多少倍？`,
+        options: [
+          `0.5 倍`,
+          `1 倍`,
+          `2.5 倍`,
+          `6 倍`,
+          `100 倍`
+        ],
+        answer: 2,
+        explanation: `1 等星與 6 等星相差 5 個星等、亮度差 100 倍，故每差 1 等亮度比為 100 開 5 次方根：100^(1/5) ≈ 2.512 ≈ 2.5 倍。`,
+        optNotes: [
+          `錯誤：每差 1 等比值大於 1（約 2.512 倍）。`,
+          `錯誤：若差 1 倍代表亮度相同。`,
+          `正確：2.512⁵ ≈ 100，約為 2.5 倍。`,
+          `錯誤：6 是星等分級極限，非倍率。`,
+          `錯誤：100 倍是「相差 5 個星等」的總亮度比。`
+        ]
+      },
+      {
+        id: 4,
+        topic: `星光與星等`,
+        source: `經典範例`,
+        stem: `夜空中最亮的恆星為天狼星，視星等為 -1.5；北極星則為 2.0 等星。請問天狼星看起來的亮度約為北極星的多少倍？`,
+        options: [
+          `2.5～6.3 倍`,
+          `6.3～15.8 倍`,
+          `15.8～40 倍`,
+          `40～100 倍`
+        ],
+        answer: 2,
+        explanation: `星等差 Δm = 2.0 - (-1.5) = 3.5 等。因 2.512³ ≈ 15.85、2.512⁴ ≈ 39.81 ≈ 40，故 2.512³·⁵ ≈ 25.12 倍，落在 15.8～40 倍區間。`,
+        optNotes: [
+          `錯誤：2.5～6.3 倍對應星等差 1～2 等。`,
+          `錯誤：6.3～15.8 倍對應星等差 2～3 等。`,
+          `正確：相差 3.5 等，亮度為 2.512³·⁵ ≈ 25.1 倍。`,
+          `錯誤：40～100 倍對應星等差 4～5 等。`
+        ]
+      },
+      {
+        id: 5,
+        topic: `星光與星等`,
+        source: `96 學測`,
+        stem: `亮度每差約 2.512 倍，星等則差 1 星等。目前已知滿月約為 -12 星等，太陽約為 -26 星等，則太陽的亮度大約是滿月的幾倍？`,
+        options: [
+          `超過 4 百萬倍`,
+          `1 百萬倍`,
+          `40 萬倍`,
+          `25 萬倍`,
+          `14 萬倍`
+        ],
+        answer: 2,
+        explanation: `太陽與滿月相差 (-12) - (-26) = 14 個星等。拆解 14 等 = 5 等 + 5 等 + 4 等，即 100 × 100 × 2.512⁴ ≈ 10,000 × 39.81 ≈ 398,107 ≈ 40 萬倍。`,
+        optNotes: [
+          `錯誤：差 15 等（100³ = 100 萬倍）以上才會達百萬級，差 14 等不到 100 萬倍。`,
+          `錯誤：100 萬倍對應相差 15 等。`,
+          `正確：100² × 2.512⁴ ≈ 40 萬倍。`,
+          `錯誤：25 萬倍對應相差約 13.5 等。`,
+          `錯誤：不可直接將 14 等乘上 1 萬倍。`
+        ]
+      },
+      {
+        id: 6,
+        topic: `星光與星等`,
+        source: `基礎概念`,
+        stem: `已知某顆恆星實際距離地球恰好為 32.6 光年，則其視星等數值 m 與絕對星等數值 M 之大小關係為何？`,
+        options: [
+          `m < M`,
+          `m = M`,
+          `m > M`,
+          `無法判斷，須視表面溫度而定`
+        ],
+        answer: 1,
+        explanation: `絕對星等 M 的定義即為「將星體置於 32.6 光年處所測得的視星等」，因此當實際距離恰等於 32.6 光年時，m 必然等於 M。`,
+        optNotes: [
+          `錯誤：m < M 表示恆星實際距離小於 32.6 光年。`,
+          `正確：符合絕對星等的定義基準距離（32.6 光年）。`,
+          `錯誤：m > M 表示恆星實際距離大於 32.6 光年。`,
+          `錯誤：視星等與絕對星等的比較只取決於距離是否為 32.6 光年，與溫度無關。`
+        ]
+      },
+      {
+        id: 7,
+        topic: `星光與星等`,
+        source: `經典範例`,
+        stem: `已知甲、乙兩恆星的發光強度（光度）比為 5 : 2，若地球距離甲、乙兩恆星的距離比為 3 : 2，則從地球看甲、乙兩恆星的亮度比為何？`,
+        options: [
+          `20 : 27`,
+          `15 : 6`,
+          `1 : 1`,
+          `10 : 9`
+        ],
+        answer: 3,
+        explanation: `由平方反比定律 B = L / (4πd²)，亮度與光度成正比、與距離平方成反比：B甲 : B乙 = (5 / 3²) : (2 / 2²) = (5/9) : (1/2) = 10 : 9。`,
+        optNotes: [
+          `錯誤：距離次方誤用為三次方或反置比例。`,
+          `錯誤：距離忘記取平方。`,
+          `錯誤：未正確代入光度與距離平方反比計算。`,
+          `正確：(5/9) : (2/4) 通分後即為 10 : 9。`
+        ]
+      },
+      {
+        id: 8,
+        topic: `星光與星等`,
+        source: `綜合試題`,
+        stem: `參考資料：天狼星（白，m = -1.5，M = 1.4）、大角（橙，m = 0.0，M = -0.4）、角宿一（藍，m = 1.0，M = -3.5）、心宿二（紅，m = 1.0，M = -5.3）。請問哪顆恆星「發光能力最強」且「離地球最遠」？`,
+        options: [
+          `天狼星發光最強；心宿二最遠`,
+          `心宿二發光最強；心宿二最遠`,
+          `角宿一發光最強；天狼星最遠`,
+          `心宿二發光最強；大角最遠`
+        ],
+        answer: 1,
+        explanation: `「發光能力（光度）」看絕對星等 M，數值愈小愈強（心宿二 M = -5.3 最小）；「距離遠近」看 (m - M)，數值愈大愈遠（心宿二 1.0 - (-5.3) = +6.3 最大）。`,
+        optNotes: [
+          `錯誤：天狼星 m 最小只是地球看起來最亮，其 M = 1.4 光度反而最弱且距離最近。`,
+          `正確：心宿二 M = -5.3 光度最強，且 m - M = +6.3 距離最遠。`,
+          `錯誤：角宿一 m - M = 4.5 次遠，天狼星 m - M = -2.9 最近。`,
+          `錯誤：大角 m - M = +0.4，距離僅略大於 32.6 光年。`
+        ]
+      },
+      {
+        id: 9,
+        topic: `星光與星等`,
+        source: `綜合試題`,
+        stem: `已知土星與太陽的距離約是地球與太陽距離的 10 倍。在地球上看太陽的視星等為 -26.7 等，請問在土星上看見太陽的視星等應為幾等？`,
+        options: [
+          `-16.7 等`,
+          `-21.7 等`,
+          `-26.7 等`,
+          `-31.7 等`
+        ],
+        answer: 1,
+        explanation: `距離增為 10 倍，依平方反比定律，太陽亮度變為原來的 1 / 10² = 1/100。亮度變暗 100 倍對應星等差 5 等，數值變大應加 5：-26.7 + 5 = -21.7 等。`,
+        optNotes: [
+          `錯誤：加 10 等代表亮度變暗為 1/10000（距離 100 倍）。`,
+          `正確：亮度降為 1/100，視星等增加 5 等成為 -21.7 等。`,
+          `錯誤：距離改變，視亮度與視星等必定改變。`,
+          `錯誤：減 5 等代表變亮 100 倍，方向相反。`
+        ]
+      },
+      {
+        id: 10,
+        topic: `星光與星等`,
+        source: `進階綜合題`,
+        stem: `甲星（8000 K、500 光年、M = -6）與乙星（10000 K、80 光年、M = -1），已知恆星光度與「表面積」及「表面溫度四次方」成正比。下列敘述何者正確？`,
+        options: [
+          `乙比較會發光，且乙體積較大`,
+          `甲比較會發光，但乙體積較大`,
+          `甲比較會發光、體積較大，且從地球看乙比較亮`,
+          `甲比較會發光、體積較大，且從地球看甲比較亮（視星等比乙小約 1 等）`
+        ],
+        answer: 3,
+        explanation: `甲 M = -6 小於乙 M = -1（差 5 等），故甲光度為乙的 100 倍；甲溫度較低卻光度大 100 倍，體積必遠大於乙；比較地球所見視亮度：B甲/B乙 = 100 × (80/500)² = 2.56 倍 ≈ 2.512¹，故甲在地球上看起來也較亮（視星等差約 1 等）。`,
+        optNotes: [
+          `錯誤：絕對星等 M 愈小光度愈強，故甲光度為乙的 100 倍。`,
+          `錯誤：甲溫度較低但光度遠高於乙，半徑與體積遠大於乙。`,
+          `錯誤：代入距離平方反比得 B甲/B乙 = 100 × (80/500)² = 2.56 > 1，甲較亮。`,
+          `正確：甲在光度、體積與地球視亮度三方面皆大於乙，且視星等差約 1 等。`
+        ]
+      },
+      {
+        id: 11,
+        topic: `星色與溫度`,
+        source: `88 學測`,
+        stem: `當我們看到三顆恆星的顏色分別是紅色、黃色與藍色，則此三顆恆星的表面溫度由高至低排列順序為何？`,
+        options: [
+          `紅、黃、藍`,
+          `紅、藍、黃`,
+          `黃、紅、藍`,
+          `藍、黃、紅`
+        ],
+        answer: 3,
+        explanation: `依據黑體輻射與韋恩定律，表面溫度愈高輻射峰值愈偏短波，星色依溫度由高至低為「藍白 → 白 → 黃 → 橙 → 紅」。`,
+        optNotes: [
+          `錯誤：此為由低溫到高溫的順序。`,
+          `錯誤：黃色恆星溫度介於藍星與紅星之間。`,
+          `錯誤：藍色恆星表面溫度最高（>10,000 K）。`,
+          `正確：表面溫度由高至低為藍（>11000 K）、黃（~5800 K）、紅（<3500 K）。`
+        ]
+      },
+      {
+        id: 12,
+        topic: `星色與溫度`,
+        source: `經典範例`,
+        stem: `小明仰望夜空發現星星有些偏藍、有些偏紅，這是恆星哪一種性質的差異所致？又如偏紅的紅超巨星「參宿四」，其輻射強度最強的光波段最可能為何？`,
+        options: [
+          `化學組成不同；輻射最強為可見光`,
+          `星光通過地球大氣吸收不同；輻射最強為紫外線`,
+          `星球年齡不同；輻射最強為 X 射線`,
+          `恆星表面溫度不同；參宿四輻射最強為紅外光`
+        ],
+        answer: 3,
+        explanation: `恆星顏色由「表面溫度」決定。參宿四溫度低（< 3,500 K），由韋恩定律 λ波峰 = 2900/T 得峰值大於 0.83 μm（> 700 nm），落在紅外光波段，僅因可見光內紅端強度最強而呈紅色。`,
+        optNotes: [
+          `錯誤：恆星化學組成主要都是氫與氦，顏色差異主因是表面溫度。`,
+          `錯誤：大氣對藍紅星色並非決定性成因；低溫星峰值往長波移動。`,
+          `錯誤：星色與溫度相關，不能單靠顏色直接等同星體年齡。`,
+          `正確：低溫紅星輻射曲線峰值落在長波長的紅外光波段。`
+        ]
+      },
+      {
+        id: 13,
+        topic: `星色與溫度`,
+        source: `91 學測`,
+        stem: `下列根據「北斗七星周日運動相片」所做的天文判讀，何者正確？`,
+        options: [
+          `其中視星等為 1.8 者，其光度較 3.3 者暗`,
+          `各成員的周日運動，幾乎均以天狼星為中心來進行`,
+          `其中具紅色星光者，其星球表面溫度較具藍光者低`,
+          `其中最接近北極星者，即保證它是三維空間中距北極星最近的星`
+        ],
+        answer: 2,
+        explanation: `星色反映表面溫度，紅星表面溫度低於藍星。視星等只能比較地球視亮度（無法直接等於光度），周日運動中心則接近北極星。`,
+        optNotes: [
+          `錯誤：視星等 1.8 比 3.3「亮」，且視星等不能代表「光度」。`,
+          `錯誤：北半球周日運動繞天球北極（近北極星）旋轉，非天狼星。`,
+          `正確：紅星表面溫度較藍星低。`,
+          `錯誤：天球投影接近不代表真實立體空間距離最近。`
+        ]
+      },
+      {
+        id: 14,
+        topic: `星色與溫度`,
+        source: `基礎概念`,
+        stem: `根據韋恩定律 λ波峰 = 2900 / T（λ 單位為 μm，T 為絕對溫度 K），太陽表面溫度約 5,800 K，其輻射曲線的峰值波長最接近下列何者？`,
+        options: [
+          `0.1 μm（紫外線）`,
+          `0.5 μm（可見光，約 500 nm）`,
+          `1.2 μm（紅外線）`,
+          `5.8 μm（中紅外線）`
+        ],
+        answer: 1,
+        explanation: `代入公式：λ波峰 = 2900 / 5800 = 0.5 μm = 500 nm，恰好落在人眼最敏感的可見光（400–700 nm）區間中央。`,
+        optNotes: [
+          `錯誤：0.1 μm 對應溫度約 29,000 K 的極高溫恆星。`,
+          `正確：2900 ÷ 5800 = 0.5 μm = 500 nm（可見光綠黃波段）。`,
+          `錯誤：1.2 μm 對應溫度約 2,417 K。`,
+          `錯誤：5.8 μm 對應溫度僅約 500 K。`
+        ]
+      },
+      {
+        id: 15,
+        topic: `多波段觀測`,
+        source: `經典範例`,
+        stem: `臺灣參與的夏威夷「次毫米波陣列望遠鏡」(SMA) 包括 8 座 6 米口徑望遠鏡，解析度卻能達到等效約 500 米的解析能力，它是如何辦到的？`,
+        options: [
+          `4,000 公尺以上的高山大氣條件極佳`,
+          `擺放陣列最遠兩座望遠鏡相距約 500 公尺，以電腦合併訊號進行干涉`,
+          `8 座望遠鏡同步觀測的最大聚光面積總和`,
+          `改以穿透力強的 γ 射線波段觀測`
+        ],
+        answer: 1,
+        explanation: `利用電腦將兩架以上電波望遠鏡的訊號合併處理（干涉技術），其影像解析度等同於以「任兩架望遠鏡之間最遠距離」為口徑的單一望遠鏡。`,
+        optNotes: [
+          `錯誤：高山條件可減少水氣干擾，但無法把 6 米口徑放大成 500 米解析力。`,
+          `正確：等效口徑取決於陣列中最遠兩座望遠鏡的距離（500 公尺）。`,
+          `錯誤：8 座 6 米面積相加僅相當於約 17 米單一聚光口徑，解析力仍需靠最遠基線。`,
+          `錯誤：SMA 觀測的是次毫米微波，且地表無法接收 γ 射線。`
+        ]
+      },
+      {
+        id: 16,
+        topic: `多波段觀測`,
+        source: `經典範例`,
+        stem: `木星上著名的大紅斑是大氣風暴現象，若地球上的觀測者想觀測木星大紅斑細節隨時間的變化，最適合使用哪個波段？`,
+        options: [
+          `X 光`,
+          `可見光`,
+          `γ 射線`,
+          `微波`
+        ],
+        answer: 1,
+        explanation: `大紅斑主要反射太陽光並呈現明顯顏色與結構細節，且可見光能順利穿透地球大氣，故在地面用可見光望遠鏡觀測最適合。`,
+        optNotes: [
+          `錯誤：行星雲層溫度低不放射強烈 X 光，且地面會被大氣吸收。`,
+          `正確：行星反射太陽可見光，解析度與色彩細節最直接清晰。`,
+          `錯誤：大紅斑不是高能核反應天體，且 γ 射線無法穿透大氣。`,
+          `錯誤：微波波長較長且無法看見大紅斑可見色彩紋理。`
+        ]
+      },
+      {
+        id: 17,
+        topic: `多波段觀測`,
+        source: `綜合試題`,
+        stem: `關於 2019 年事件視界望遠鏡（EHT）發表的人類首張黑洞觀測影像與多波段觀測敘述，下列何者<strong>錯誤</strong>？`,
+        options: [
+          `EHT 運用甚長基線干涉技術（VLBI）串聯全球電波望遠鏡，臺灣亦有參與`,
+          `該影像是利用毫米–次毫米微波波段觀測，並經科學家「假色處理」呈現強度`,
+          `若想在宇宙中尋找高溫中子星與超新星爆發，適合使用 γ 射線或 X 光波段`,
+          `宇宙背景輻射主要分布在紫外線波段，因此只能在太空觀測`
+        ],
+        answer: 3,
+        explanation: `宇宙微波背景輻射因大霹靂冷卻至約 3 K，主要波長落在「微波 / 無線電波」波段，而非紫外線波段。`,
+        optNotes: [
+          `正確敘述：臺灣透過夏威夷 SMA 與智利 ALMA 參與 EHT 計畫。`,
+          `正確敘述：微波肉眼不可見，影像上的亮環顏色為假色標記強度。`,
+          `正確敘述：短波長（γ、X 光、UV）對應高能、高溫天體事件。`,
+          `錯誤敘述（本題答案）：宇宙背景輻射屬於無線電波/微波波段，非紫外線。`
+        ]
+      },
+      {
+        id: 18,
+        topic: `宇宙結構`,
+        source: `106 會考`,
+        stem: `下列四個天體或區域中，何者與地球之間的直線距離最遠？`,
+        options: [
+          `太陽`,
+          `海王星`,
+          `哈雷彗星`,
+          `銀河系中心`
+        ],
+        answer: 3,
+        explanation: `太陽（1 AU）、海王星（約 30 AU）與哈雷彗星皆位於太陽系內（距離遠小於 1 光年）；銀河系中心距離地球則高達約 3 萬光年。`,
+        optNotes: [
+          `錯誤：太陽距地球僅約 8 光分（1 天文單位）。`,
+          `錯誤：海王星距地球約 4 光時（約 30 天文單位）。`,
+          `錯誤：哈雷彗星為太陽系內週期彗星，遠日點亦僅約 35 天文單位。`,
+          `正確：銀河系中心距離太陽系約 30,000 光年。`
+        ]
+      },
+      {
+        id: 19,
+        topic: `宇宙結構`,
+        source: `經典範例`,
+        stem: `小妘拍攝了三張天文攝影作品：「M45 昴宿星團」、「M42 獵戶座大星雲」、「M31 仙女座大星系」。關於這三個天體的敘述，何者正確？`,
+        options: [
+          `三個天體皆位於銀河系之外`,
+          `M45 昴宿星團屬於球狀星團，恆星極為年老且位於銀暈`,
+          `M31 仙女座大星系不屬於銀河系，且三者中距離地球最遠`,
+          `M42 獵戶座大星雲距離地球約 250 萬光年`
+        ],
+        answer: 2,
+        explanation: `M45（疏散星團，盤面年輕恆星）與 M42（星雲）皆位於銀河系內；M31 仙女座大星系則獨立於銀河系之外，位於本星系群，距離約 250 萬光年為最遠。`,
+        optNotes: [
+          `錯誤：M45 與 M42 均屬於銀河系內部天體。`,
+          `錯誤：M45 昴宿星團為年輕的「疏散星團」，位於銀河盤面。`,
+          `正確：M31 是銀河系外的獨立星系，距離達 250 萬光年。`,
+          `錯誤：250 萬光年是 M31 仙女座大星系的距離。`
+        ]
+      },
+      {
+        id: 20,
+        topic: `宇宙膨脹`,
+        source: `基礎概念`,
+        stem: `結合哈伯（1920 年）與彭季爾斯、威爾森（1964 年）的觀測發現，下列關於「宇宙膨脹與大霹靂學說」的推論何者正確？`,
+        options: [
+          `距離地球愈遠的星系，光譜紅移量愈大，代表遠離速度愈慢`,
+          `我們現在看見 250 萬光年外的仙女座大星系，是它 250 萬年後的樣子`,
+          `宇宙微波背景輻射僅能從室女座超星系團的方向接收到`,
+          `星系光譜紅位移與全天約 3 K 的宇宙微波背景輻射，共同構成宇宙膨脹與大霹靂學說的強有力證據`
+        ],
+        answer: 3,
+        explanation: `哈伯發現距離愈遠紅移量愈大（遠離速度愈快），證實宇宙膨脹；彭季爾斯與威爾森則測得各方向均勻約 3 K 的宇宙微波背景輻射，符合大霹靂初期高溫降溫至今的預測。`,
+        optNotes: [
+          `錯誤：距離愈遠紅移量愈大，代表遠離速度「愈快」。`,
+          `錯誤：光線傳遞需時 250 萬年，我們看見的是它「250 萬年前」的影像。`,
+          `錯誤：無論朝宇宙任何方向皆可接收到均勻約 3 K 的微波背景輻射。`,
+          `正確：星系紅位移與 3 K 微波背景輻射為大霹靂理論的兩大核心證據。`
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+
+    const APP_STATE = {
+      selectedMindNode: `root`,
+      mindBranchFilter: `all`,
+      invDist: 2,
+      calcLum: 2.5,
+      calcDist: 1.5,
+      starTemp: 5800,
+      starName: `太陽`,
+      activeBand: `xray`,
+      activeTier: 0,
+      hubDist: 1000,
+      quizFilter: `all`,
+      quizAnswers: {} // { [questionId]: selectedOptionIndex }
+    };
+
+    let planckChartInstance = null;
+    let magChartInstance = null;
+    let isInitializing = true;
+
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function saveAppState() {
+      if (isInitializing) return;
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            selectedMindNode: APP_STATE.selectedMindNode,
+            mindBranchFilter: APP_STATE.mindBranchFilter,
+            invDist: APP_STATE.invDist,
+            calcLum: APP_STATE.calcLum,
+            calcDist: APP_STATE.calcDist,
+            starTemp: APP_STATE.starTemp,
+            starName: APP_STATE.starName,
+            activeBand: APP_STATE.activeBand,
+            activeTier: APP_STATE.activeTier,
+            hubDist: APP_STATE.hubDist,
+            quizFilter: APP_STATE.quizFilter,
+            quizAnswers: APP_STATE.quizAnswers
+          });
+        }
+      } catch (err) {
+        // Silent fallback when outside host container
+      }
+    }
+
+    // =========================================================================
+    // 3. INTERACTIVE MIND MAP
+    // =========================================================================
+
+    function renderMindMap() {
+      const linksLayer = document.getElementById(`mm-links-layer`);
+      const nodesLayer = document.getElementById(`mm-nodes-layer`);
+      if (!linksLayer || !nodesLayer) return;
+
+      const selectedId = APP_STATE.selectedMindNode;
+      const filter = APP_STATE.mindBranchFilter;
+
+      // Connected links for highlight
+      const activeLinks = new Set();
+      MINDMAP_EDGES.forEach(([from, to], idx) => {
+        if (from === selectedId || to === selectedId) {
+          activeLinks.add(idx);
+        }
+        // Also highlight parent->root if leaf selected
+        if (to === selectedId) {
+          const parentEdgeIdx = MINDMAP_EDGES.findIndex(([f, t]) => t === from);
+          if (parentEdgeIdx >= 0) activeLinks.add(parentEdgeIdx);
+        }
+      });
+
+      let linksHtml = ``;
+      MINDMAP_EDGES.forEach(([fromId, toId], idx) => {
+        const a = MINDMAP_NODES[fromId];
+        const b = MINDMAP_NODES[toId];
+        if (!a || !b) return;
+        const mx = (a.x + b.x) / 2;
+        const my = (a.y + b.y) / 2 - 12;
+        const isBranchMatch = filter === `all` || b.branch === filter || a.branch === filter;
+        const cls = [
+          `mm-link`,
+          activeLinks.has(idx) ? `is-highlighted` : ``,
+          !isBranchMatch ? `is-dimmed` : ``
+        ].filter(Boolean).join(` `);
+        linksHtml += `<path class="${cls}" d="M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}" />`;
+      });
+      linksLayer.innerHTML = linksHtml;
+
+      let nodesHtml = ``;
+      Object.values(MINDMAP_NODES).forEach((node) => {
+        const isRoot = node.id === `root`;
+        const isMain = [`starlight`, `color`, `multiband`, `structure`, `expansion`].includes(node.id);
+        const isBranchMatch = filter === `all` || node.branch === filter || isRoot;
+        const isSelected = node.id === selectedId;
+
+        const fill = isRoot
+          ? `var(--primary-container)`
+          : isMain
+            ? `var(--surface-container-high)`
+            : `var(--surface-container)`;
+        const stroke = isSelected
+          ? `var(--primary)`
+          : isRoot
+            ? `var(--primary)`
+            : isMain
+              ? `var(--tertiary)`
+              : `var(--outline)`;
+        const textColor = isRoot || isSelected ? `var(--primary)` : isMain ? `var(--on-surface)` : `var(--on-surface-variant)`;
+        const fontSize = isRoot ? 14 : isMain ? 12.5 : 11.5;
+
+        const cls = [
+          `mm-node`,
+          isSelected ? `is-selected` : ``,
+          !isBranchMatch ? `is-dimmed` : ``
+        ].filter(Boolean).join(` `);
+
+        const rx = node.x - node.w / 2;
+        const ry = node.y - node.h / 2;
+
+        // Clean short label for SVG
+        let shortLabel = node.title.split(`：`)[0];
+        if (shortLabel.length > 10) shortLabel = shortLabel.slice(0, 10);
+
+        nodesHtml += `
+          <g class="${cls}" tabindex="0" role="button" aria-label="${node.title}"
+             onclick="selectMindMapNode('${node.id}')"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMindMapNode('${node.id}');}">
+            <rect x="${rx}" y="${ry}" width="${node.w}" height="${node.h}" rx="6"
+                  fill="${fill}" stroke="${stroke}" stroke-width="${isMain || isRoot ? 1.8 : 1.2}" />
+            <text x="${node.x}" y="${node.y + 4}" text-anchor="middle"
+                  fill="${textColor}" font-family="var(--font-body)" font-size="${fontSize}" font-weight="${isRoot || isMain ? 600 : 500}">
+              ${shortLabel}
+            </text>
+          </g>
+        `;
+      });
+      nodesLayer.innerHTML = nodesHtml;
+    }
+
+    function updateMindMapInspector(nodeId) {
+      const node = MINDMAP_NODES[nodeId] || MINDMAP_NODES.root;
+      const bEl = document.getElementById(`mm-ins-branch`);
+      const idEl = document.getElementById(`mm-ins-id`);
+      const tEl = document.getElementById(`mm-ins-title`);
+      const sEl = document.getElementById(`mm-ins-summary`);
+      const pEl = document.getElementById(`mm-ins-points`);
+      const tipEl = document.getElementById(`mm-ins-tip`);
+      const jumpEl = document.getElementById(`mm-ins-jump`);
+
+      if (bEl) bEl.textContent = node.branchLabel;
+      if (idEl) idEl.textContent = `NODE // ${node.id.toUpperCase()}`;
+      if (tEl) tEl.textContent = node.title;
+      if (sEl) sEl.textContent = node.summary;
+      if (pEl) pEl.innerHTML = node.points.map((pt) => `<li>${pt}</li>`).join(``);
+      if (tipEl) tipEl.textContent = node.tip;
+      if (jumpEl) jumpEl.setAttribute(`href`, node.target);
+    }
+
+    function selectMindMapNode(nodeId) {
+      if (!MINDMAP_NODES[nodeId]) return;
+      APP_STATE.selectedMindNode = nodeId;
+      renderMindMap();
+      updateMindMapInspector(nodeId);
+      saveAppState();
+    }
+
+    function filterMindMap(branch) {
+      APP_STATE.mindBranchFilter = branch;
+      const btns = document.querySelectorAll(`#mm-branch-filters button`);
+      const keys = [`all`, `starlight`, `color`, `multiband`, `structure`, `expansion`];
+      btns.forEach((btn, i) => {
+        btn.classList.toggle(`is-active`, keys[i] === branch);
+      });
+      if (branch !== `all` && MINDMAP_NODES[branch]) {
+        APP_STATE.selectedMindNode = branch;
+        updateMindMapInspector(branch);
+      } else if (branch === `all`) {
+        APP_STATE.selectedMindNode = `root`;
+        updateMindMapInspector(`root`);
+      }
+      renderMindMap();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // 4. STARLIGHT: INVERSE SQUARE + MAGNITUDE CHART + CALCULATOR
+    // =========================================================================
+
+    function updateInverseSquare(val) {
+      const d = Math.max(1, Math.min(5, parseFloat(val) || 1));
+      APP_STATE.invDist = d;
+
+      const slider = document.getElementById(`inv-dist-slider`);
+      if (slider && parseFloat(slider.value) !== d) slider.value = d;
+
+      const area = d * d;
+      const brightPct = (100 / area);
+      const deltaM = 5 * Math.log10(d);
+
+      const badge = document.getElementById(`inv-badge`);
+      const readout = document.getElementById(`inv-dist-readout`);
+      const areaEl = document.getElementById(`inv-area-val`);
+      const brightEl = document.getElementById(`inv-bright-val`);
+      const magEl = document.getElementById(`inv-mag-val`);
+      const svgGroup = document.getElementById(`inv-target-group`);
+
+      if (badge) badge.textContent = `d = ${d.toFixed(1)} 倍距離`;
+      if (readout) readout.textContent = `${d.toFixed(1)} × d₀`;
+      if (areaEl) areaEl.textContent = `${area.toFixed(2)} 倍`;
+      if (brightEl) brightEl.textContent = `${brightPct.toFixed(1)}% (1/${area.toFixed(1)})`;
+      if (magEl) magEl.textContent = d === 1 ? `0.00 等 (基準)` : `+${deltaM.toFixed(2)} 等 (變暗)`;
+
+      if (svgGroup) {
+        const xPos = 116 + (d - 1) * 62;
+        const halfH = 20 * d;
+        const yTop = Math.max(14, 88 - halfH);
+        const hTotal = Math.min(148, halfH * 2);
+        const opacity = Math.max(0.15, 1 / area);
+        svgGroup.innerHTML = `
+          <rect x="${xPos - 10}" y="${yTop}" width="20" height="${hTotal}"
+                fill="var(--primary)" fill-opacity="${opacity.toFixed(2)}"
+                stroke="var(--primary)" stroke-width="1.8" rx="2" />
+          <text x="${xPos}" y="${Math.min(168, yTop + hTotal + 16)}" text-anchor="middle"
+                fill="var(--primary)" font-family="var(--font-label)" font-size="11">
+            ${d.toFixed(1)}d (面積 ${area.toFixed(1)})
+          </text>
+        `;
+      }
+      saveAppState();
+    }
+
+    function initMagChart() {
+      const canvas = document.getElementById(`mag-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const cPrimary = getCssVar(`--data-1`);
+      const cSky = getCssVar(`--data-2`);
+      const cGrid = getCssVar(`--outline-variant`);
+      const cText = getCssVar(`--on-surface-variant`);
+
+      if (magChartInstance) magChartInstance.destroy();
+      magChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [`太陽`, `天狼星`, `織女星`, `牛郎星`, `北極星`],
+          datasets: [
+            {
+              label: `視星等 m`,
+              data: [-26.8, -1.5, 0.0, 0.8, 2.0],
+              backgroundColor: cPrimary,
+              borderRadius: 3
+            },
+            {
+              label: `絕對星等 M (32.6 光年)`,
+              data: [4.8, 1.4, 0.6, 2.2, -4.6],
+              backgroundColor: cSky,
+              borderRadius: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: { color: cText, font: { family: `JetBrains Mono` } }
+            },
+            tooltip: {
+              callbacks: {
+                afterBody: function() {
+                  return `提示：星等數值愈小（負得愈多）代表愈亮！`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: cGrid },
+              ticks: { color: cText }
+            },
+            y: {
+              reverse: true, // Brighter (more negative) sits higher visually
+              grid: { color: cGrid },
+              ticks: { color: cText },
+              title: {
+                display: true,
+                text: `星等數值（愈上方愈亮）`,
+                color: cText
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function toggleExample(id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const isOpen = el.classList.toggle(`is-open`);
+      if (btn) btn.textContent = isOpen ? `收合詳解` : `展開詳解`;
+    }
+
+    function updateCalculator() {
+      const lum = Math.max(0.05, APP_STATE.calcLum);
+      const dist = Math.max(0.05, APP_STATE.calcDist);
+      const ratio = lum / (dist * dist);
+      const deltaMag = -2.5 * Math.log10(ratio); // m_A - m_B
+
+      const lumLabel = document.getElementById(`calc-lum-label`);
+      const distLabel = document.getElementById(`calc-dist-label`);
+      const resRatio = document.getElementById(`calc-res-ratio`);
+      const resMag = document.getElementById(`calc-res-mag`);
+      const resSteps = document.getElementById(`calc-res-steps`);
+
+      if (lumLabel) lumLabel.textContent = lum.toFixed(2);
+      if (distLabel) distLabel.textContent = dist.toFixed(2);
+      if (resRatio) resRatio.textContent = `${ratio.toFixed(2)} : 1`;
+
+      if (resMag) {
+        if (Math.abs(deltaMag) < 0.02) {
+          resMag.textContent = `視星等差：兩者視亮度幾乎相等（差約 0.0 等）`;
+        } else if (ratio > 1) {
+          resMag.textContent = `視星等差：甲比乙亮約 ${Math.abs(deltaMag).toFixed(2)} 等`;
+        } else {
+          resMag.textContent = `視星等差：甲比乙暗約 ${Math.abs(deltaMag).toFixed(2)} 等`;
+        }
+      }
+      if (resSteps) {
+        resSteps.textContent = `推導：B甲 / B乙 = (L甲/L乙) ÷ (d甲/d乙)² = ${lum.toFixed(2)} ÷ (${dist.toFixed(2)})² = ${ratio.toFixed(3)}`;
+      }
+      saveAppState();
+    }
+
+    // Dedicated dual-input sync handlers (no snap-back!)
+    function syncLumFromSlider(val) {
+      const v = parseFloat(val) || 1;
+      APP_STATE.calcLum = v;
+      const numEl = document.getElementById(`calc-lum-num`);
+      if (numEl) numEl.value = v;
+      updateCalculator();
+    }
+    function syncLumFromNumber(val) {
+      const v = Math.max(0.1, Math.min(1000, parseFloat(val) || 0.1));
+      APP_STATE.calcLum = v;
+      const sliderEl = document.getElementById(`calc-lum-slider`);
+      if (sliderEl) sliderEl.value = Math.min(100, v);
+      updateCalculator();
+    }
+    function syncDistFromSlider(val) {
+      const v = parseFloat(val) || 1;
+      APP_STATE.calcDist = v;
+      const numEl = document.getElementById(`calc-dist-num`);
+      if (numEl) numEl.value = v;
+      updateCalculator();
+    }
+    function syncDistFromNumber(val) {
+      const v = Math.max(0.1, Math.min(100, parseFloat(val) || 0.1));
+      APP_STATE.calcDist = v;
+      const sliderEl = document.getElementById(`calc-dist-slider`);
+      if (sliderEl) sliderEl.value = Math.min(10, v);
+      updateCalculator();
+    }
+    function loadCalcPreset(lum, dist) {
+      APP_STATE.calcLum = lum;
+      APP_STATE.calcDist = dist;
+      const lS = document.getElementById(`calc-lum-slider`);
+      const lN = document.getElementById(`calc-lum-num`);
+      const dS = document.getElementById(`calc-dist-slider`);
+      const dN = document.getElementById(`calc-dist-num`);
+      if (lS) lS.value = Math.min(100, lum);
+      if (lN) lN.value = lum;
+      if (dS) dS.value = Math.min(10, dist);
+      if (dN) dN.value = dist;
+      updateCalculator();
+    }
+
+    // =========================================================================
+    // 5. BLACKBODY RADIATION CURVE (PLANCK + WIEN'S LAW)
+    // =========================================================================
+
+    function planckIntensity(lambdaNm, T) {
+      // Normalized spectral radiance B(lambda, T) using hc/k = 1.4388e7 nm*K
+      const c2 = 14388000;
+      const x = c2 / (lambdaNm * T);
+      if (x > 60) return 0;
+      return 1e18 / (Math.pow(lambdaNm, 5) * (Math.exp(x) - 1));
+    }
+
+    function buildCurvePoints(T, scaleMax) {
+      const pts = [];
+      for (let wl = 100; wl <= 2500; wl += 50) {
+        const val = planckIntensity(wl, T);
+        pts.push(scaleMax ? (val / scaleMax) * 100 : val);
+      }
+      return pts;
+    }
+
+    function getStarVisualMeta(T) {
+      if (T > 11000) {
+        return {
+          colorVar: `var(--star-blue)`,
+          colorDesc: `藍白色`,
+          note: `表面溫度極高，波峰落在紫外線波段；在可見光內藍紫端輻射遠大於紅端，肉眼呈藍白色。`
+        };
+      } else if (T >= 7500) {
+        return {
+          colorVar: `var(--star-white)`,
+          colorDesc: `白色`,
+          note: `表面溫度約 7,500–11,000 K，波峰鄰近紫藍交界，可見光各色光皆強，呈現明亮白色。`
+        };
+      } else if (T >= 5000) {
+        return {
+          colorVar: `var(--star-yellow)`,
+          colorDesc: `黃色`,
+          note: `表面溫度近似太陽（5,000–6,000 K），波峰恰落在可見光中央，對人類而言最為柔和明亮。`
+        };
+      } else if (T >= 3500) {
+        return {
+          colorVar: `var(--star-orange)`,
+          colorDesc: `橙色`,
+          note: `表面溫度約 3,500–5,000 K，波峰已移往紅光至近紅外區，呈現溫暖橙色。`
+        };
+      } else {
+        return {
+          colorVar: `var(--star-red)`,
+          colorDesc: `紅色`,
+          note: `表面溫度低於 3,500 K，輻射最強波峰其實落在「紅外光」，但可見光中以紅光最強，故顯現紅色。`
+        };
+      }
+    }
+
+    const planckOverlayPlugin = {
+      id: `planckOverlay`,
+      beforeDatasetsDraw(chart) {
+        const { ctx, chartArea, scales } = chart;
+        if (!chartArea || !scales.x) return;
+        const x400 = scales.x.getPixelForValue(400);
+        const x700 = scales.x.getPixelForValue(700);
+        ctx.save();
+        const grad = ctx.createLinearGradient(x400, 0, x700, 0);
+        grad.addColorStop(0, getCssVar(`--spec-violet`));
+        grad.addColorStop(0.25, getCssVar(`--spec-blue`));
+        grad.addColorStop(0.5, getCssVar(`--spec-green`));
+        grad.addColorStop(0.75, getCssVar(`--spec-yellow`));
+        grad.addColorStop(1, getCssVar(`--spec-red`));
+        ctx.globalAlpha = 0.22;
+        ctx.fillStyle = grad;
+        ctx.fillRect(x400, chartArea.top, x700 - x400, chartArea.bottom - chartArea.top);
+        ctx.restore();
+      },
+      afterDatasetsDraw(chart) {
+        const { ctx, chartArea, scales } = chart;
+        if (!chartArea || !scales.x) return;
+        const T = APP_STATE.starTemp;
+        const peakNm = (2900 / T) * 1000;
+        const px = scales.x.getPixelForValue(Math.min(2450, Math.max(100, peakNm)));
+        ctx.save();
+        ctx.strokeStyle = getCssVar(`--primary`);
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(px, chartArea.top);
+        ctx.lineTo(px, chartArea.bottom);
+        ctx.stroke();
+        ctx.fillStyle = getCssVar(`--primary`);
+        ctx.font = `500 11px "JetBrains Mono", monospace`;
+        const labelX = px > chartArea.right - 110 ? px - 105 : px + 6;
+        ctx.fillText(`λpeak = ${Math.round(peakNm)} nm`, labelX, chartArea.top + 16);
+        ctx.restore();
+      }
+    };
+
+    function renderPlanckChart() {
+      const canvas = document.getElementById(`planck-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const wavelengths = [];
+      for (let wl = 100; wl <= 2500; wl += 50) wavelengths.push(wl);
+
+      const T = APP_STATE.starTemp;
+      // Scale relative to 10,000 K peak or current curve peak if T > 10000
+      const refPeak = Math.max(planckIntensity(290, 10000), planckIntensity((2900 / T) * 1000, T));
+
+      const activePts = wavelengths.map((wl) => ({
+        x: wl,
+        y: (planckIntensity(wl, T) / refPeak) * 100
+      }));
+      const ref10k = wavelengths.map((wl) => ({ x: wl, y: (planckIntensity(wl, 10000) / refPeak) * 100 }));
+      const ref6k = wavelengths.map((wl) => ({ x: wl, y: (planckIntensity(wl, 6000) / refPeak) * 100 }));
+      const ref4k = wavelengths.map((wl) => ({ x: wl, y: (planckIntensity(wl, 4000) / refPeak) * 100 }));
+
+      const cPrimary = getCssVar(`--data-1`);
+      const cContext = getCssVar(`--data-context`);
+      const cGrid = getCssVar(`--outline-variant`);
+      const cText = getCssVar(`--on-surface-variant`);
+
+      if (planckChartInstance) {
+        planckChartInstance.data.datasets[0].label = `當前恆星 (${T.toLocaleString()} K)`;
+        planckChartInstance.data.datasets[0].data = activePts;
+        planckChartInstance.data.datasets[1].data = ref10k;
+        planckChartInstance.data.datasets[2].data = ref6k;
+        planckChartInstance.data.datasets[3].data = ref4k;
+        planckChartInstance.update(`none`);
+        return;
+      }
+
+      planckChartInstance = new Chart(canvas, {
+        type: `line`,
+        data: {
+          datasets: [
+            {
+              label: `當前恆星 (${T.toLocaleString()} K)`,
+              data: activePts,
+              borderColor: cPrimary,
+              backgroundColor: getCssVar(`--brass-tint`),
+              borderWidth: 2.5,
+              pointRadius: 0,
+              fill: true,
+              tension: 0.3
+            },
+            {
+              label: `參考 10,000 K`,
+              data: ref10k,
+              borderColor: cContext,
+              borderWidth: 1.2,
+              borderDash: [5, 5],
+              pointRadius: 0,
+              fill: false,
+              tension: 0.3
+            },
+            {
+              label: `參考 6,000 K`,
+              data: ref6k,
+              borderColor: cContext,
+              borderWidth: 1.2,
+              borderDash: [3, 4],
+              pointRadius: 0,
+              fill: false,
+              tension: 0.3
+            },
+            {
+              label: `參考 4,000 K`,
+              data: ref4k,
+              borderColor: cContext,
+              borderWidth: 1.2,
+              borderDash: [2, 3],
+              pointRadius: 0,
+              fill: false,
+              tension: 0.3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: `nearest`, intersect: false },
+          plugins: {
+            legend: {
+              labels: { color: cText, font: { family: `JetBrains Mono`, size: 11 } }
+            }
+          },
+          scales: {
+            x: {
+              type: `linear`,
+              min: 100,
+              max: 2500,
+              grid: { color: cGrid },
+              ticks: { color: cText },
+              title: {
+                display: true,
+                text: `波長 (nm) — 彩帶區間為 400–700 nm 可見光`,
+                color: cText
+              }
+            },
+            y: {
+              min: 0,
+              max: 105,
+              grid: { color: cGrid },
+              ticks: { color: cText },
+              title: {
+                display: true,
+                text: `相對輻射強度 (%)`,
+                color: cText
+              }
+            }
+          }
+        },
+        plugins: [planckOverlayPlugin]
+      });
+    }
+
+    function setStarTemp(tempVal, labelName) {
+      const T = Math.max(2800, Math.min(15000, parseInt(tempVal, 10) || 5800));
+      APP_STATE.starTemp = T;
+      if (labelName) APP_STATE.starName = labelName;
+
+      const slider = document.getElementById(`temp-slider`);
+      const readout = document.getElementById(`temp-readout`);
+      const orb = document.getElementById(`star-orb`);
+      const nameOut = document.getElementById(`star-name-out`);
+      const peakOut = document.getElementById(`star-peak-out`);
+      const bandOut = document.getElementById(`star-band-out`);
+      const explainOut = document.getElementById(`star-explain-out`);
+
+      if (slider) slider.value = T;
+      if (readout) readout.textContent = `${T.toLocaleString()} K`;
+
+      const peakUm = 2900 / T;
+      const peakNm = Math.round(peakUm * 1000);
+      const bandName = peakNm < 400 ? `紫外線 (< 400 nm)` : peakNm <= 700 ? `可見光 (400–700 nm)` : `紅外線 (> 700 nm)`;
+      const meta = getStarVisualMeta(T);
+
+      if (orb) orb.style.backgroundColor = meta.colorVar;
+      if (nameOut) nameOut.textContent = `${APP_STATE.starName} (${T.toLocaleString()} K · ${meta.colorDesc})`;
+      if (peakOut) peakOut.textContent = `峰值 λ = ${peakNm} nm (${peakUm.toFixed(2)} μm)`;
+      if (bandOut) bandOut.textContent = `峰值波段：${bandName}`;
+      if (explainOut) explainOut.textContent = meta.note;
+
+      // Update preset button active state
+      const presets = [3200, 4500, 5800, 9900, 12500];
+      const btns = document.querySelectorAll(`#star-presets button`);
+      btns.forEach((b, i) => {
+        b.classList.toggle(`is-active`, presets[i] === T);
+      });
+
+      renderPlanckChart();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // 6. MULTI-BAND EXPLORER, COSMIC TIERS & HUBBLE REDSHIFT SIMULATOR
+    // =========================================================================
+
+    function selectBand(bandKey) {
+      const data = BAND_DATA[bandKey] || BAND_DATA.xray;
+      APP_STATE.activeBand = bandKey;
+
+      const keys = [`xray`, `uv`, `visible`, `ir`, `radio`];
+      const btns = document.querySelectorAll(`#band-buttons button`);
+      btns.forEach((b, i) => b.classList.toggle(`is-active`, keys[i] === bandKey));
+
+      const titleEl = document.getElementById(`band-title`);
+      const accEl = document.getElementById(`band-access`);
+      const tarEl = document.getElementById(`band-targets`);
+      const m51El = document.getElementById(`band-m51`);
+      const techEl = document.getElementById(`band-tech`);
+      const hlGroup = document.getElementById(`opacity-highlight`);
+
+      if (titleEl) titleEl.textContent = data.title;
+      if (accEl) {
+        accEl.textContent = data.access;
+        accEl.className = `badge ${data.accessClass}`;
+      }
+      if (tarEl) tarEl.textContent = data.targets;
+      if (m51El) m51El.textContent = data.m51;
+      if (techEl) techEl.textContent = data.tech;
+      if (hlGroup) {
+        const w = data.xEnd - data.xStart;
+        hlGroup.innerHTML = `<rect x="${data.xStart}" y="20" width="${w}" height="120" fill="var(--brass-tint)" stroke="var(--primary)" stroke-width="1.5" />`;
+      }
+      saveAppState();
+    }
+
+    function selectCosmicTier(idx) {
+      const tier = COSMIC_TIERS[idx] || COSMIC_TIERS[0];
+      APP_STATE.activeTier = idx;
+
+      const btns = document.querySelectorAll(`#cosmic-tiers button`);
+      btns.forEach((b, i) => b.classList.toggle(`is-active`, i === idx));
+
+      const tagEl = document.getElementById(`tier-tag`);
+      const nameEl = document.getElementById(`tier-name`);
+      const descEl = document.getElementById(`tier-desc`);
+      if (tagEl) tagEl.textContent = tier.tag;
+      if (nameEl) nameEl.textContent = tier.name;
+      if (descEl) descEl.textContent = tier.desc;
+      saveAppState();
+    }
+
+    function updateHubbleSim(val) {
+      const mly = Math.max(100, Math.min(12000, parseInt(val, 10) || 1000));
+      APP_STATE.hubDist = mly;
+
+      const slider = document.getElementById(`hub-dist-slider`);
+      if (slider && parseInt(slider.value, 10) !== mly) slider.value = mly;
+
+      const shiftPct = (mly / 12000) * 26; // Up to +26% shift visually on spectrum bar
+      const l1 = document.getElementById(`rs-line-1`);
+      const l2 = document.getElementById(`rs-line-2`);
+      const l3 = document.getElementById(`rs-line-3`);
+      if (l1) l1.style.left = `${(22 + shiftPct).toFixed(1)}%`;
+      if (l2) l2.style.left = `${(41 + shiftPct).toFixed(1)}%`;
+      if (l3) l3.style.left = `${(63 + shiftPct).toFixed(1)}%`;
+
+      const badge = document.getElementById(`hub-badge`);
+      const dLabel = document.getElementById(`hub-dist-label`);
+      const velOut = document.getElementById(`hub-vel-out`);
+      const shiftOut = document.getElementById(`hub-shift-out`);
+      const timeOut = document.getElementById(`hub-time-out`);
+
+      const billionLy = (mly / 1000).toFixed(1);
+      if (badge) badge.textContent = `觀測距離 ${billionLy} 億光年`;
+      if (dLabel) dLabel.textContent = `${mly.toLocaleString()} 百萬光年 (${billionLy} 億光年)`;
+      if (velOut) velOut.textContent = mly < 1500 ? `中速遠離` : mly < 6000 ? `高速遠離` : `極高速遠離`;
+      if (shiftOut) shiftOut.textContent = `+${shiftPct.toFixed(1)}% 波長往紅端位移`;
+      if (timeOut) timeOut.textContent = `${billionLy} 億年前發出的影像`;
+
+      saveAppState();
+    }
+
+    // =========================================================================
+    // 7. 20-QUESTION INTERACTIVE QUIZ ENGINE
+    // =========================================================================
+
+    function renderQuizNav() {
+      const nav = document.getElementById(`quiz-nav-grid`);
+      if (!nav) return;
+      let html = ``;
+      QUIZ_QUESTIONS.forEach((q) => {
+        const chosen = APP_STATE.quizAnswers[q.id];
+        let cls = `q-pill`;
+        if (chosen !== undefined) {
+          cls += chosen === q.answer ? ` is-correct` : ` is-wrong`;
+        }
+        html += `<a class="${cls}" href="#quiz-q-${q.id}" title="跳至第 ${q.id} 題">${q.id}</a>`;
+      });
+      nav.innerHTML = html;
+    }
+
+    function updateQuizStats() {
+      const total = QUIZ_QUESTIONS.length;
+      let done = 0;
+      let correct = 0;
+      QUIZ_QUESTIONS.forEach((q) => {
+        const chosen = APP_STATE.quizAnswers[q.id];
+        if (chosen !== undefined) {
+          done += 1;
+          if (chosen === q.answer) correct += 1;
+        }
+      });
+
+      const doneEl = document.getElementById(`q-stat-done`);
+      const corrEl = document.getElementById(`q-stat-correct`);
+      const scoreEl = document.getElementById(`q-stat-score`);
+      const accEl = document.getElementById(`q-stat-acc`);
+
+      if (doneEl) doneEl.textContent = `${done} / ${total}`;
+      if (corrEl) corrEl.textContent = `${correct} 題`;
+      if (scoreEl) scoreEl.textContent = `${correct * 5} 分`;
+      if (accEl) accEl.textContent = done > 0 ? `${Math.round((correct / done) * 100)}%` : `—`;
+    }
+
+    function renderQuizCards() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      const letters = [`A`, `B`, `C`, `D`, `E`];
+      const filter = APP_STATE.quizFilter;
+
+      let html = ``;
+      let visibleCount = 0;
+
+      QUIZ_QUESTIONS.forEach((q) => {
+        const chosen = APP_STATE.quizAnswers[q.id];
+        const isAnswered = chosen !== undefined;
+        const isCorrect = isAnswered && chosen === q.answer;
+        const isWrong = isAnswered && chosen !== q.answer;
+
+        let visible = true;
+        if (filter === `wrong`) {
+          visible = isWrong;
+        } else if (filter !== `all`) {
+          visible = q.topic === filter;
+        }
+        if (visible) visibleCount += 1;
+
+        const optsHtml = q.options.map((optText, idx) => {
+          let btnCls = `quiz-opt-btn`;
+          if (isAnswered) {
+            if (idx === q.answer) btnCls += ` opt-correct`;
+            else if (idx === chosen) btnCls += ` opt-wrong`;
+          }
+          return `
+            <button type="button" class="${btnCls}" onclick="answerQuestion(${q.id}, ${idx})">
+              <span class="quiz-opt-key">${letters[idx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join(``);
+
+        let feedbackHtml = ``;
+        if (isAnswered) {
+          const statusBadge = isCorrect
+            ? `<span class="badge badge-positive">答對了 · 正確答案 (${letters[q.answer]})</span>`
+            : `<span class="badge badge-error">作答錯誤 · 正確答案為 (${letters[q.answer]})</span>`;
+
+          const breakdownList = q.optNotes.map((note, idx) =>
+            `<li><strong>(${letters[idx]})</strong> ${note}</li>`
+          ).join(``);
+
+          feedbackHtml = `
+            <div class="quiz-feedback">
+              <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm);">
+                ${statusBadge}
+                <button type="button" class="btn btn-secondary btn-sm" onclick="clearSingleQuestion(${q.id})">清除此題重作</button>
+              </div>
+              <div>
+                <span class="coord-label">詳細解答</span>
+                <p style="margin: var(--space-xs) 0 0 0;">${q.explanation}</p>
+              </div>
+              <div>
+                <span class="coord-label">逐項解析</span>
+                <ul class="opt-breakdown">${breakdownList}</ul>
+              </div>
+            </div>
+          `;
+        }
+
+        html += `
+          <article id="quiz-q-${q.id}" class="quiz-card ${visible ? `` : `is-hidden`}">
+            <div class="quiz-card-head">
+              <div style="display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+                <span class="badge badge-brass mono-num">第 ${q.id} 題</span>
+                <span class="badge">${q.topic}</span>
+              </div>
+              <span class="coord-label">${q.source}</span>
+            </div>
+            <p class="quiz-stem">${q.stem}</p>
+            <div class="quiz-options">${optsHtml}</div>
+            ${feedbackHtml}
+          </article>
+        `;
+      });
+
+      if (visibleCount === 0 && filter === `wrong`) {
+        html += `
+          <div class="panel" style="text-align: center; padding: var(--space-xl);">
+            <h3 class="subhead">目前沒有錯誤題目</h3>
+            <p class="muted" style="margin: 0 0 var(--space-md) 0;">您目前作答的題目全數正確，或尚未開始作答。</p>
+            <button type="button" class="btn btn-primary" onclick="filterQuiz('all')">檢視全部 20 題</button>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+      renderQuizNav();
+      updateQuizStats();
+    }
+
+    function answerQuestion(qId, optIdx) {
+      APP_STATE.quizAnswers[qId] = optIdx;
+      renderQuizCards();
+      saveAppState();
+    }
+
+    function clearSingleQuestion(qId) {
+      delete APP_STATE.quizAnswers[qId];
+      renderQuizCards();
+      saveAppState();
+    }
+
+    function filterQuiz(filterKey) {
+      APP_STATE.quizFilter = filterKey;
+      const keys = [`all`, `星光與星等`, `星色與溫度`, `多波段觀測`, `宇宙結構`, `宇宙膨脹`, `wrong`];
+      const btns = document.querySelectorAll(`#quiz-filters button`);
+      btns.forEach((b, i) => b.classList.toggle(`is-active`, keys[i] === filterKey));
+      renderQuizCards();
+      saveAppState();
+    }
+
+    // Two-step inline reset (no confirm())
+    function resetAllQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認清空 20 題紀錄`;
+        btn.classList.add(`is-active`);
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `重置全部作答`;
+            btn.classList.remove(`is-active`);
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重置全部作答`;
+      btn.classList.remove(`is-active`);
+      APP_STATE.quizAnswers = {};
+      APP_STATE.quizFilter = `all`;
+      filterQuiz(`all`);
+      saveAppState();
+    }
+
+    // =========================================================================
+    // 8. INITIALIZATION
+    // =========================================================================
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (saved.selectedMindNode && MINDMAP_NODES[saved.selectedMindNode]) {
+        APP_STATE.selectedMindNode = saved.selectedMindNode;
+      }
+      if (saved.mindBranchFilter) APP_STATE.mindBranchFilter = saved.mindBranchFilter;
+      if (typeof saved.invDist === `number`) APP_STATE.invDist = saved.invDist;
+      if (typeof saved.calcLum === `number`) APP_STATE.calcLum = saved.calcLum;
+      if (typeof saved.calcDist === `number`) APP_STATE.calcDist = saved.calcDist;
+      if (typeof saved.starTemp === `number`) APP_STATE.starTemp = saved.starTemp;
+      if (saved.starName) APP_STATE.starName = saved.starName;
+      if (saved.activeBand && BAND_DATA[saved.activeBand]) APP_STATE.activeBand = saved.activeBand;
+      if (typeof saved.activeTier === `number`) APP_STATE.activeTier = saved.activeTier;
+      if (typeof saved.hubDist === `number`) APP_STATE.hubDist = saved.hubDist;
+      if (saved.quizFilter) APP_STATE.quizFilter = saved.quizFilter;
+      if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+        APP_STATE.quizAnswers = saved.quizAnswers;
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreFromState(saved);
+        }
+      } catch (err) {
+        // Proceed with defaults if storage unavailable
+      }
+
+      // Apply UI states cleanly
+      filterMindMap(APP_STATE.mindBranchFilter);
+      selectMindMapNode(APP_STATE.selectedMindNode);
+      updateInverseSquare(APP_STATE.invDist);
+      initMagChart();
+      loadCalcPreset(APP_STATE.calcLum, APP_STATE.calcDist);
+      setStarTemp(APP_STATE.starTemp, APP_STATE.starName);
+      selectBand(APP_STATE.activeBand);
+      selectCosmicTier(APP_STATE.activeTier);
+      updateHubbleSim(APP_STATE.hubDist);
+      filterQuiz(APP_STATE.quizFilter);
+      isInitializing = false;
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

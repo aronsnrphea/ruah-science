@@ -1,0 +1,2873 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>固體地球｜高中地球科學互動教學手冊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-control: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fbeae8;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #9a5b04;
+      --warning-soft: #fdf3dc;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+      --crust-ocean: #3c6e71;
+      --crust-cont: #c9a66b;
+      --mantle-upper: #d4894a;
+      --mantle-astheno: #b84a39;
+      --mantle-lower: #9c4a2d;
+      --core-outer: #d99000;
+      --core-inner: #f2b705;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', 'Noto Serif TC', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.1rem, 1.35rem + 2.8vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.75rem;
+      --space-3xl: 5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.14;
+      letter-spacing: var(--heading-tracking);
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      line-height: 1.5;
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 68ch;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      letter-spacing: var(--heading-tracking);
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .sub-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      color: var(--secondary);
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+    }
+    .prose {
+      max-width: 66ch;
+      margin: 0 0 var(--space-md) 0;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      font-variant-numeric: tabular-nums;
+      display: inline-block;
+    }
+
+    /* Quick-Jump Nav Strip */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0 var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-lg);
+    }
+    .nav-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .nav-jump:hover {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+      transform: translateY(-1px);
+    }
+    .nav-jump .nav-idx {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Figure Cards & Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      font-weight: 600;
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.8rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid var(--border-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--on-surface);
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-pill-active, .btn[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-pill-active:hover:not(:disabled), .btn[aria-pressed="true"]:hover:not(:disabled) {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Tags / Chips */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--tag-bg);
+      color: var(--tertiary);
+    }
+    .tag-blue {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-green {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+    table.briefing-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: 0.75rem 0.9rem;
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    table.briefing-table tbody td {
+      padding: 0.72rem 0.9rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.briefing-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    table.briefing-table tbody tr:hover {
+      background: var(--background);
+    }
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Mind Map Styles */
+    .mindmap-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .mindmap-canvas-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .mindmap-svg {
+      width: 100%;
+      height: auto;
+      min-height: 430px;
+      display: block;
+    }
+    .mm-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .mm-node rect {
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out), stroke-width var(--dur-micro) var(--ease-out);
+    }
+    .mm-node:hover rect {
+      stroke-width: 2.5px;
+    }
+    .mm-node.dimmed {
+      opacity: 0.25;
+    }
+    .mm-link {
+      transition: opacity var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out);
+    }
+    .mm-link.dimmed {
+      opacity: 0.16;
+    }
+    .mindmap-inspector {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Interactive Diagram & Telemetry Styles */
+    .diagram-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .diagram-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-md);
+    }
+    .diagram-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin: 0 0 0.25rem 0;
+      color: var(--on-surface);
+    }
+    .diagram-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .control-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      height: 28px;
+    }
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .telemetry-item {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.6rem 0.75rem;
+    }
+    .telemetry-item .t-key {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin-bottom: 0.15rem;
+    }
+    .telemetry-item .t-val {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Concept Cards Grid */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .concept-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .concept-card h4 {
+      margin: var(--space-xs) 0 var(--space-sm) 0;
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      color: var(--on-surface);
+    }
+    .concept-card p, .concept-card ul {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--on-surface);
+    }
+    .concept-card ul {
+      padding-left: 1.2rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    /* Classic Example Interactive Cards */
+    .example-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .example-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .example-options {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .ex-opt-btn {
+      text-align: left;
+      justify-content: flex-start;
+      font-weight: 500;
+      padding: 0.55rem 0.85rem;
+    }
+    .ex-opt-btn.opt-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .ex-opt-btn.opt-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .solution-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.92rem;
+      border-top: 1.5px solid var(--secondary);
+      display: none;
+    }
+    .solution-box.visible {
+      display: block;
+    }
+
+    /* Quiz Lab Section */
+    .quiz-toolbar {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .select-styled {
+      min-height: 44px;
+      padding: 0.5rem 2.2rem 0.5rem 0.85rem;
+      border: 1px solid var(--border-control);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .progress-track {
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      container-type: inline-size;
+    }
+    .quiz-card.answered-correct {
+      border-left: 4px solid var(--positive);
+    }
+    .quiz-card.answered-wrong {
+      border-left: 4px solid var(--error);
+    }
+    .quiz-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .quiz-stem {
+      font-weight: 600;
+      font-size: 1.03rem;
+      line-height: 1.6;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    @container (max-width: 560px) {
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+    }
+    .q-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      min-height: 46px;
+      padding: 0.65rem 0.9rem;
+      border: 1px solid var(--border-control);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      font-size: 0.94rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .q-opt:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .q-opt.selected {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .q-opt.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .q-opt.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .q-opt-badge {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8rem;
+      min-width: 1.6rem;
+      height: 1.6rem;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .q-opt.is-correct .q-opt-badge {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .q-opt.is-wrong .q-opt-badge {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .q-opt.selected .q-opt-badge {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      border-top: 2px solid var(--secondary);
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+    .quiz-feedback.fb-correct {
+      border-top-color: var(--positive);
+    }
+    .quiz-feedback.fb-wrong {
+      border-top-color: var(--error);
+    }
+
+    .status-msg {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--secondary);
+      min-height: 1.25rem;
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .mindmap-shell, .split-layout, .split-equal {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .diagram-card, .quiz-card, .figure-card, .example-card {
+        padding: var(--space-md);
+      }
+      .telemetry-grid {
+        grid-template-columns: 1fr;
+      }
+      .quiz-controls-row {
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO & OVERVIEW -->
+    <header>
+      <div class="dossier-bar">
+        <span class="dossier-pill">EARTH SCIENCE · CH.04</span>
+        <span class="dossier-meta">高中地球科學｜固體地球互動教學手冊｜三大單元 × 互動圖譜 × 20 題實戰測驗</span>
+      </div>
+      <h1 class="hero-title">固體地球：從震波透視地心到板塊重塑地表</h1>
+      <p class="standfirst">從 5.5 g/cm<sup>3</sup> 的地球平均密度出發，透過 P 波與 S 波揭開地下 6,370 公里的層圈奧秘，串聯大陸漂移、海底擴張與板塊邊界動力，並解析臺灣花東縱谷的聚合地質現場。</p>
+
+      <nav class="chapter-nav" aria-label="單元快速導覽">
+        <a class="nav-jump" href="#mindmap"><span class="nav-idx">01</span> 心智圖概念架構</a>
+        <a class="nav-jump" href="#sec-4-1"><span class="nav-idx">02</span> 4-1 地球內部分層</a>
+        <a class="nav-jump" href="#sec-4-2"><span class="nav-idx">03</span> 4-2 板塊學說演進</a>
+        <a class="nav-jump" href="#sec-4-3"><span class="nav-idx">04</span> 4-3 板塊邊界與臺灣</a>
+        <a class="nav-jump" href="#quiz-lab"><span class="nav-idx">05</span> 20 題互動測驗</a>
+      </nav>
+
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <div class="figure-card-label"><span>地球平均密度</span><span class="index-num">01</span></div>
+          <div class="value">5.5 <span style="font-size:0.62em;font-weight:500;">g/cm<sup>3</sup></span></div>
+          <p class="caption">遠高於地表岩石平均密度（約 2.8 g/cm<sup>3</sup>），證實深部富含高密度鐵、鎳金屬。</p>
+        </div>
+        <div class="figure-card">
+          <div class="figure-card-label"><span>地球半徑總深度</span><span class="index-num">02</span></div>
+          <div class="value">6,370 <span style="font-size:0.62em;font-weight:500;">km</span></div>
+          <p class="caption">人類直接鑽探極限僅約十餘公里，必須仰賴地震波折射與反射透視內部。</p>
+        </div>
+        <div class="figure-card">
+          <div class="figure-card-label"><span>軟流圈低速帶</span><span class="index-num">03</span></div>
+          <div class="value">100–200 <span style="font-size:0.62em;font-weight:500;">km</span></div>
+          <p class="caption">上部地函部分熔融固態層，具高度可塑性與熱對流，其上層為剛性岩石圈。</p>
+        </div>
+        <div class="figure-card">
+          <div class="figure-card-label"><span>臺灣板塊聚合率</span><span class="index-num">04</span></div>
+          <div class="value">~8 <span style="font-size:0.62em;font-weight:500;">cm/yr</span></div>
+          <p class="caption">菲律賓海板塊向西北擠壓歐亞板塊，以花東縱谷為界造成強烈地殼壓縮變形。</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: MIND MAP -->
+    <section id="mindmap" aria-labelledby="mindmap-heading">
+      <div class="dossier-bar">
+        <span class="dossier-pill">01 · CONCEPT MAP</span>
+        <span class="dossier-meta">互動心智圖概念架構｜點擊節點展開重點並標記精熟度</span>
+      </div>
+      <h2 id="mindmap-heading" class="section-title">固體地球知識架構心智圖：四大脈絡一站掌握</h2>
+      <p class="prose">點擊下方心智圖任一節點，即可在右側檢視該概念的核心定義、高頻考點與迷思提醒，並可標記為「已掌握」以追蹤複習進度。</p>
+
+      <div class="btn-row" style="margin-bottom: var(--space-md);" role="group" aria-label="心智圖分支篩選">
+        <button type="button" class="btn" id="mm-filter-all" aria-pressed="true" onclick="filterMindMap('all')">全部架構</button>
+        <button type="button" class="btn" id="mm-filter-b1" aria-pressed="false" onclick="filterMindMap('b1')">4-1 地震波與內部分層</button>
+        <button type="button" class="btn" id="mm-filter-b2" aria-pressed="false" onclick="filterMindMap('b2')">4-2 大陸漂移與海底擴張</button>
+        <button type="button" class="btn" id="mm-filter-b3" aria-pressed="false" onclick="filterMindMap('b3')">4-3 板塊邊界與臺灣</button>
+        <button type="button" class="btn" id="mm-filter-b4" aria-pressed="false" onclick="filterMindMap('b4')">延伸：地磁與火山氣候</button>
+      </div>
+
+      <div class="mindmap-shell">
+        <div class="mindmap-canvas-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);">
+            <span class="diagram-sub">INTERACTIVE ARCHITECTURE · 點擊節點切換右側詳解</span>
+            <span class="tag tag-green" id="mm-mastery-badge">已掌握：0 / 12 節點</span>
+          </div>
+          <svg class="mindmap-svg" viewBox="0 0 760 470" role="img" aria-label="固體地球概念心智圖">
+            <!-- Connector Curves -->
+            <g id="mm-links" fill="none" stroke-linecap="round">
+              <!-- Root to 4 Branches -->
+              <path class="mm-link" data-branch="b1" d="M135,235 C185,235 190,72 245,72" stroke="var(--data-1)" stroke-width="3"/>
+              <path class="mm-link" data-branch="b2" d="M135,235 C185,235 190,182 245,182" stroke="var(--data-2)" stroke-width="3"/>
+              <path class="mm-link" data-branch="b3" d="M135,235 C185,235 190,300 245,300" stroke="var(--data-3)" stroke-width="3"/>
+              <path class="mm-link" data-branch="b4" d="M135,235 C185,235 190,410 245,410" stroke="var(--data-4)" stroke-width="3"/>
+
+              <!-- B1 Leaves -->
+              <path class="mm-link" data-branch="b1" d="M405,72 C445,72 455,34 495,34" stroke="var(--data-1)" stroke-width="1.8"/>
+              <path class="mm-link" data-branch="b1" d="M405,72 C445,72 455,72 495,72" stroke="var(--data-1)" stroke-width="1.8"/>
+              <path class="mm-link" data-branch="b1" d="M405,72 C445,72 455,110 495,110" stroke="var(--data-1)" stroke-width="1.8"/>
+
+              <!-- B2 Leaves -->
+              <path class="mm-link" data-branch="b2" d="M405,182 C445,182 455,152 495,152" stroke="var(--data-2)" stroke-width="1.8"/>
+              <path class="mm-link" data-branch="b2" d="M405,182 C445,182 455,188 495,188" stroke="var(--data-2)" stroke-width="1.8"/>
+              <path class="mm-link" data-branch="b2" d="M405,182 C445,182 455,224 495,224" stroke="var(--data-2)" stroke-width="1.8"/>
+
+              <!-- B3 Leaves -->
+              <path class="mm-link" data-branch="b3" d="M405,300 C445,300 455,264 495,264" stroke="var(--data-3)" stroke-width="1.8"/>
+              <path class="mm-link" data-branch="b3" d="M405,300 C445,300 455,300 495,300" stroke="var(--data-3)" stroke-width="1.8"/>
+              <path class="mm-link" data-branch="b3" d="M405,300 C445,300 455,336 495,336" stroke="var(--data-3)" stroke-width="1.8"/>
+              <path class="mm-link" data-branch="b3" d="M405,300 C445,300 455,372 495,372" stroke="var(--data-3)" stroke-width="1.8"/>
+
+              <!-- B4 Leaves -->
+              <path class="mm-link" data-branch="b4" d="M405,410 C445,410 455,408 495,408" stroke="var(--data-4)" stroke-width="1.8"/>
+              <path class="mm-link" data-branch="b4" d="M405,410 C445,410 455,444 495,444" stroke="var(--data-4)" stroke-width="1.8"/>
+            </g>
+
+            <!-- Root Node -->
+            <g class="mm-node" data-id="root" data-branch="all" tabindex="0" role="button" aria-label="核心主題：固體地球" onclick="selectMindNode('root')" onkeydown="handleMindKey(event,'root')">
+              <rect x="16" y="205" width="120" height="60" rx="6" fill="var(--primary)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="76" y="232" text-anchor="middle" fill="var(--on-primary)" font-weight="700" font-size="16">固體地球</text>
+              <text x="76" y="251" text-anchor="middle" fill="var(--primary-container)" font-family="var(--font-label)" font-size="11">CH.04 CORE</text>
+            </g>
+
+            <!-- Branch 1 -->
+            <g class="mm-node" data-id="b1" data-branch="b1" tabindex="0" role="button" onclick="selectMindNode('b1')" onkeydown="handleMindKey(event,'b1')">
+              <rect x="245" y="49" width="160" height="46" rx="5" fill="var(--data-1)" stroke="var(--data-1)" stroke-width="2"/>
+              <text x="325" y="77" text-anchor="middle" fill="var(--on-primary)" font-weight="700" font-size="14">4-1 地球內部分層</text>
+            </g>
+            <g class="mm-node" data-id="n1_1" data-branch="b1" tabindex="0" role="button" onclick="selectMindNode('n1_1')" onkeydown="handleMindKey(event,'n1_1')">
+              <rect x="495" y="18" width="245" height="32" rx="4" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="1.5"/>
+              <text x="510" y="39" fill="var(--on-surface)" font-size="13" font-weight="600">地震波：P波(任何態) / S波(僅固態)</text>
+            </g>
+            <g class="mm-node" data-id="n1_2" data-branch="b1" tabindex="0" role="button" onclick="selectMindNode('n1_2')" onkeydown="handleMindKey(event,'n1_2')">
+              <rect x="495" y="56" width="245" height="32" rx="4" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="1.5"/>
+              <text x="510" y="77" fill="var(--on-surface)" font-size="13" font-weight="600">三大不連續面與密度(2.8 vs 5.5)</text>
+            </g>
+            <g class="mm-node" data-id="n1_3" data-branch="b1" tabindex="0" role="button" onclick="selectMindNode('n1_3')" onkeydown="handleMindKey(event,'n1_3')">
+              <rect x="495" y="94" width="245" height="32" rx="4" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="1.5"/>
+              <text x="510" y="115" fill="var(--on-surface)" font-size="13" font-weight="600">岩石圈(板塊) 與 軟流圈(低速帶)</text>
+            </g>
+
+            <!-- Branch 2 -->
+            <g class="mm-node" data-id="b2" data-branch="b2" tabindex="0" role="button" onclick="selectMindNode('b2')" onkeydown="handleMindKey(event,'b2')">
+              <rect x="245" y="159" width="160" height="46" rx="5" fill="var(--data-2)" stroke="var(--data-2)" stroke-width="2"/>
+              <text x="325" y="187" text-anchor="middle" fill="var(--on-primary-container)" font-weight="700" font-size="14">4-2 板塊學說演進</text>
+            </g>
+            <g class="mm-node" data-id="n2_1" data-branch="b2" tabindex="0" role="button" onclick="selectMindNode('n2_1')" onkeydown="handleMindKey(event,'n2_1')">
+              <rect x="495" y="136" width="245" height="32" rx="4" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="1.5"/>
+              <text x="510" y="157" fill="var(--on-surface)" font-size="13" font-weight="600">大陸漂移說：盤古大陸與四大證據</text>
+            </g>
+            <g class="mm-node" data-id="n2_2" data-branch="b2" tabindex="0" role="button" onclick="selectMindNode('n2_2')" onkeydown="handleMindKey(event,'n2_2')">
+              <rect x="495" y="172" width="245" height="32" rx="4" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="1.5"/>
+              <text x="510" y="193" fill="var(--on-surface)" font-size="13" font-weight="600">海底擴張說：古地磁與洋殼年齡對稱</text>
+            </g>
+            <g class="mm-node" data-id="n2_3" data-branch="b2" tabindex="0" role="button" onclick="selectMindNode('n2_3')" onkeydown="handleMindKey(event,'n2_3')">
+              <rect x="495" y="208" width="245" height="32" rx="4" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="1.5"/>
+              <text x="510" y="229" fill="var(--on-surface)" font-size="13" font-weight="600">板塊構造學說：地函熱對流驅動</text>
+            </g>
+
+            <!-- Branch 3 -->
+            <g class="mm-node" data-id="b3" data-branch="b3" tabindex="0" role="button" onclick="selectMindNode('b3')" onkeydown="handleMindKey(event,'b3')">
+              <rect x="245" y="277" width="160" height="46" rx="5" fill="var(--data-3)" stroke="var(--data-3)" stroke-width="2"/>
+              <text x="325" y="305" text-anchor="middle" fill="var(--on-primary)" font-weight="700" font-size="14">4-3 板塊邊界與臺灣</text>
+            </g>
+            <g class="mm-node" data-id="n3_1" data-branch="b3" tabindex="0" role="button" onclick="selectMindNode('n3_1')" onkeydown="handleMindKey(event,'n3_1')">
+              <rect x="495" y="248" width="245" height="32" rx="4" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="1.5"/>
+              <text x="510" y="269" fill="var(--on-surface)" font-size="13" font-weight="600">張裂性：中洋脊 / 正斷層 / 淺源地震</text>
+            </g>
+            <g class="mm-node" data-id="n3_2" data-branch="b3" tabindex="0" role="button" onclick="selectMindNode('n3_2')" onkeydown="handleMindKey(event,'n3_2')">
+              <rect x="495" y="284" width="245" height="32" rx="4" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="1.5"/>
+              <text x="510" y="305" fill="var(--on-surface)" font-size="13" font-weight="600">聚合性：海溝 / 逆斷層 / 淺中深源地震</text>
+            </g>
+            <g class="mm-node" data-id="n3_3" data-branch="b3" tabindex="0" role="button" onclick="selectMindNode('n3_3')" onkeydown="handleMindKey(event,'n3_3')">
+              <rect x="495" y="320" width="245" height="32" rx="4" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="1.5"/>
+              <text x="510" y="341" fill="var(--on-surface)" font-size="13" font-weight="600">錯動性：轉形斷層 / 平移斷層 / 淺源</text>
+            </g>
+            <g class="mm-node" data-id="n3_4" data-branch="b3" tabindex="0" role="button" onclick="selectMindNode('n3_4')" onkeydown="handleMindKey(event,'n3_4')">
+              <rect x="495" y="356" width="245" height="32" rx="4" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="1.5"/>
+              <text x="510" y="377" fill="var(--on-surface)" font-size="13" font-weight="600">臺灣碰撞：花東縱谷與南北隱沒反轉</text>
+            </g>
+
+            <!-- Branch 4 -->
+            <g class="mm-node" data-id="b4" data-branch="b4" tabindex="0" role="button" onclick="selectMindNode('b4')" onkeydown="handleMindKey(event,'b4')">
+              <rect x="245" y="387" width="160" height="46" rx="5" fill="var(--data-4)" stroke="var(--data-4)" stroke-width="2"/>
+              <text x="325" y="415" text-anchor="middle" fill="var(--on-primary)" font-weight="700" font-size="14">科學延伸專題</text>
+            </g>
+            <g class="mm-node" data-id="n4_1" data-branch="b4" tabindex="0" role="button" onclick="selectMindNode('n4_1')" onkeydown="handleMindKey(event,'n4_1')">
+              <rect x="495" y="392" width="245" height="32" rx="4" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="1.5"/>
+              <text x="510" y="413" fill="var(--on-surface)" font-size="13" font-weight="600">地球磁場四要素與百年快速反轉</text>
+            </g>
+            <g class="mm-node" data-id="n4_2" data-branch="b4" tabindex="0" role="button" onclick="selectMindNode('n4_2')" onkeydown="handleMindKey(event,'n4_2')">
+              <rect x="495" y="428" width="245" height="32" rx="4" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="1.5"/>
+              <text x="510" y="449" fill="var(--on-surface)" font-size="13" font-weight="600">坦博拉火山爆發與 1816 無夏之年</text>
+            </g>
+          </svg>
+        </div>
+
+        <aside class="mindmap-inspector" aria-live="polite">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-sm);">
+              <span class="tag" id="mm-ins-tag">核心架構</span>
+              <span class="index-num" id="mm-ins-code">NODE · ROOT</span>
+            </div>
+            <h3 id="mm-ins-title" style="font-family:var(--font-headline);margin:0 0 var(--space-sm) 0;font-size:1.35rem;">固體地球全章脈絡</h3>
+            <p id="mm-ins-summary" style="margin:0 0 var(--space-md) 0;font-size:0.95rem;">固體地球單元以「如何探知地球內部構造」為起點，接著回顧板塊構造學說的三階段發展史，最終統整三大板塊邊界與臺灣本土的地質現象。</p>
+            <div class="aside-box" style="padding:var(--space-sm) var(--space-md);">
+              <div style="font-family:var(--font-label);font-size:0.75rem;color:var(--secondary);font-weight:700;margin-bottom:0.25rem;">大考重點與易錯提醒</div>
+              <p id="mm-ins-tip" style="margin:0;font-size:0.9rem;">區分「化學分層（地殼、地函、地核）」與「力學分層（岩石圈、軟流圈）」是本單元最核心的高頻考點！</p>
+            </div>
+          </div>
+          <div class="btn-row" style="justify-content:space-between;">
+            <a id="mm-ins-link" href="#sec-4-1" class="btn btn-primary" style="text-decoration:none;">前往對應章節</a>
+            <button type="button" id="mm-ins-master-btn" class="btn" onclick="toggleMindMastery()">標記為已掌握</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2: LESSON 4-1 -->
+    <section id="sec-4-1" aria-labelledby="h-4-1">
+      <div class="dossier-bar">
+        <span class="dossier-pill">02 · LESSON 4-1</span>
+        <span class="dossier-meta">如何看穿地球內部？｜地震波特性 × 地球分層 × 經典範例</span>
+      </div>
+      <h2 id="h-4-1" class="section-title">用地震波當聽診器：揭開地下 6,370 公里的層圈秘密</h2>
+      <p class="prose">人類鑽探地球最深僅約 12 公里，遠不及地球半徑 6,370 公里。然而地表岩石平均密度只有 <strong>2.8 g/cm<sup>3</sup></strong>，地球整體平均密度卻高達 <strong>5.5 g/cm<sup>3</sup></strong>，證實地球內部必然存在密度更高的鐵、鎳等重元素。科學家藉由世界各地測站接收大地震後地震波的<strong>折射、反射與波速突變</strong>，成功描繪出地球內部的精細分層。</p>
+
+      <div class="concept-grid" style="margin-bottom: var(--space-lg);">
+        <article class="concept-card">
+          <span class="tag tag-blue">地震波種類</span>
+          <h4>P 波、S 波與表面波比較</h4>
+          <ul>
+            <li><strong>P 波（縱波／疏密波）</strong>：波速最快，最早抵達測站；<strong>固、液、氣態皆可傳遞</strong>。</li>
+            <li><strong>S 波（橫波／剪力波）</strong>：波速次快，第二抵達；<strong>僅能在固態傳遞</strong>，無法通過液態外地核。</li>
+            <li><strong>表面波</strong>：沿地表傳遞，波速最慢但振幅最大，對建築物破壞程度最劇烈。</li>
+          </ul>
+        </article>
+        <article class="concept-card">
+          <span class="tag">探測類比</span>
+          <h4>像醫師診斷般認識地球內部</h4>
+          <ul>
+            <li><strong>震測 ↔ 聽診器</strong>：聽取地震波穿過各層的回音與波速變化。</li>
+            <li><strong>火山熔岩氣體 ↔ 排汗排尿</strong>：間接檢驗深部地函物質成分。</li>
+            <li><strong>重力異常 ↔ 體重測量</strong>；<strong>隕石研究 ↔ 家族病史</strong>（同源太陽系星子）。</li>
+            <li><strong>注意</strong>：鑽井僅能採集表層標本，<strong>不可類比</strong>成能穿透全身的 X 光！</li>
+          </ul>
+        </article>
+        <article class="concept-card">
+          <span class="tag tag-green">三大不連續面</span>
+          <h4>波速劇變劃出地下邊界</h4>
+          <ul>
+            <li><strong>莫氏不連續面</strong>：地殼與地函交界（海洋約 5–10 km、大陸約 35 km），下層波速高於上層。</li>
+            <li><strong>古騰堡不連續面（2,900 km）</strong>：地函與外地核交界，<strong>S 波波速驟降為 0</strong>、P 波劇減，證實外地核為液態。</li>
+            <li><strong>雷氏不連續面（5,150 km）</strong>：外地核與內地核交界，P 波波速略增，內地核呈固態。</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- INTERACTIVE DIAGRAM 4-1A: EARTH CROSS SECTION + WAVE VELOCITY -->
+      <div class="diagram-card" style="margin-bottom: var(--space-lg);">
+        <div class="diagram-header">
+          <div>
+            <h3 class="diagram-title">互動圖表 4-1A：地球內部剖面與 P 波／S 波波速深度探測儀</h3>
+            <p class="diagram-sub">SEISMIC VELOCITY PROFILE (0–6,370 KM) · 拖曳深度滑桿或點擊快速定位鈕觀察波速與物態突變</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="地球深度快速定位">
+            <button type="button" class="btn" onclick="setSeismicDepth(15)">地殼 (15 km)</button>
+            <button type="button" class="btn" onclick="setSeismicDepth(150)">軟流圈低速帶 (150 km)</button>
+            <button type="button" class="btn" onclick="setSeismicDepth(2900)">古騰堡面 (2,900 km)</button>
+            <button type="button" class="btn" onclick="setSeismicDepth(5150)">雷氏面 (5,150 km)</button>
+          </div>
+        </div>
+
+        <div class="split-equal">
+          <!-- Left: Earth Cross Section & Shadow Zone -->
+          <div>
+            <svg viewBox="0 0 420 330" style="width:100%;height:auto;display:block;" role="img" aria-label="地球內部同心圓剖面與震波陰影區示意圖">
+              <!-- Outer Mantle & Crust Circle -->
+              <circle cx="210" cy="165" r="142" fill="var(--crust-ocean)" stroke="var(--outline)" stroke-width="1.5"/>
+              <circle cx="210" cy="165" r="139" fill="var(--mantle-upper)"/>
+              <!-- Asthenosphere band -->
+              <circle cx="210" cy="165" r="134" fill="none" stroke="var(--mantle-astheno)" stroke-width="4" stroke-dasharray="6 3"/>
+              <!-- Lower Mantle -->
+              <circle cx="210" cy="165" r="126" fill="var(--mantle-lower)"/>
+              <!-- Outer Core -->
+              <circle cx="210" cy="165" r="77" fill="var(--core-outer)" stroke="var(--outline)" stroke-width="1.2"/>
+              <!-- Inner Core -->
+              <circle cx="210" cy="165" r="27" fill="var(--core-inner)" stroke="var(--outline)" stroke-width="1.2"/>
+
+              <!-- Epicenter at Top -->
+              <circle cx="210" cy="23" r="6" fill="var(--error)" stroke="var(--on-primary)" stroke-width="1.5"/>
+              <text x="222" y="25" font-size="11" font-weight="700" fill="var(--error)">震源</text>
+
+              <!-- S-wave rays (deflected/stopped at outer core) -->
+              <path d="M210,23 Q138,75 95,120" fill="none" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="4 2"/>
+              <path d="M210,23 Q158,110 144,125" fill="none" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="4 2"/>
+              <!-- P-wave refracted through core -->
+              <path d="M210,23 L190,92 L203,188 L186,304" fill="none" stroke="var(--data-1)" stroke-width="2.2"/>
+              <path d="M210,23 L230,92 L217,188 L234,304" fill="none" stroke="var(--data-1)" stroke-width="2.2"/>
+
+              <!-- Active Depth Ring Highlight -->
+              <circle id="earth-depth-ring" cx="210" cy="165" r="138" fill="none" stroke="var(--on-primary)" stroke-width="2.5" stroke-dasharray="5 3"/>
+
+              <!-- Labels -->
+              <text x="210" y="169" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">內地核</text>
+              <text x="210" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">外地核(液態)</text>
+              <text x="210" y="65" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-primary)">地函(固態橄欖岩)</text>
+
+              <!-- Shadow zone indicator -->
+              <text x="72" y="275" font-size="10.5" fill="var(--on-surface-variant)" font-weight="600">陰影區：S波無法</text>
+              <text x="72" y="289" font-size="10.5" fill="var(--on-surface-variant)" font-weight="600">穿越液態外地核</text>
+              <text x="292" y="275" font-size="10.5" fill="var(--data-1)" font-weight="700">B點測站：</text>
+              <text x="292" y="289" font-size="10.5" fill="var(--data-1)" font-weight="700">僅能測得 P 波</text>
+            </svg>
+          </div>
+
+          <!-- Right: P and S Wave Velocity Graph + Controls -->
+          <div style="display:flex;flex-direction:column;gap:var(--space-md);">
+            <svg viewBox="0 0 430 245" style="width:100%;height:auto;display:block;background:var(--background);border:1px solid var(--outline-variant);border-radius:var(--rounded);" role="img" aria-label="P波與S波波速隨深度變化折線圖">
+              <!-- Gridlines -->
+              <line x1="55" y1="30" x2="55" y2="200" stroke="var(--outline)" stroke-width="1.2"/>
+              <line x1="55" y1="200" x2="405" y2="200" stroke="var(--outline)" stroke-width="1.2"/>
+              <line x1="55" y1="143" x2="405" y2="143" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+              <line x1="55" y1="87" x2="405" y2="87" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+              <line x1="55" y1="30" x2="405" y2="30" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+
+              <!-- Discontinuity vertical lines -->
+              <!-- 2900km => x = 55 + (2900/6370)*350 = 214.3 -->
+              <line x1="214" y1="22" x2="214" y2="200" stroke="var(--data-4)" stroke-width="1" stroke-dasharray="4 3"/>
+              <text x="214" y="17" text-anchor="middle" font-size="9.5" fill="var(--data-4)" font-family="var(--font-label)">2900 km 古騰堡面</text>
+              <!-- 5150km => x = 55 + (5150/6370)*350 = 337.9 -->
+              <line x1="338" y1="22" x2="338" y2="200" stroke="var(--tertiary)" stroke-width="1" stroke-dasharray="4 3"/>
+              <text x="338" y="17" text-anchor="middle" font-size="9.5" fill="var(--tertiary)" font-family="var(--font-label)">5150 km 雷氏面</text>
+
+              <!-- Y-axis ticks (0 to 15 km/s: y = 200 - v*(170/15)) -->
+              <text x="48" y="204" text-anchor="end" font-size="10" font-family="var(--font-label)" fill="var(--on-surface-variant)">0</text>
+              <text x="48" y="147" text-anchor="end" font-size="10" font-family="var(--font-label)" fill="var(--on-surface-variant)">5</text>
+              <text x="48" y="91" text-anchor="end" font-size="10" font-family="var(--font-label)" fill="var(--on-surface-variant)">10</text>
+              <text x="48" y="34" text-anchor="end" font-size="10" font-family="var(--font-label)" fill="var(--on-surface-variant)">15</text>
+              <text x="16" y="118" transform="rotate(-90 16 118)" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">波速 (km/s)</text>
+
+              <!-- X-axis ticks -->
+              <text x="55" y="216" text-anchor="middle" font-size="10" font-family="var(--font-label)" fill="var(--on-surface-variant)">0</text>
+              <text x="165" y="216" text-anchor="middle" font-size="10" font-family="var(--font-label)" fill="var(--on-surface-variant)">2000</text>
+              <text x="275" y="216" text-anchor="middle" font-size="10" font-family="var(--font-label)" fill="var(--on-surface-variant)">4000</text>
+              <text x="405" y="216" text-anchor="end" font-size="10" font-family="var(--font-label)" fill="var(--on-surface-variant)">6370 km</text>
+              <text x="230" y="234" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">地下深度 (km)</text>
+
+              <!-- P-wave curve -->
+              <polyline points="55,132 58,110 64,113 77,104 92,88 140,68 214,45 214,109 275,92 338,83 338,72 405,70"
+                fill="none" stroke="var(--data-1)" stroke-width="2.8" stroke-linejoin="round"/>
+              <text x="125" y="60" font-size="11" font-weight="700" fill="var(--data-1)">P 波（縱波）</text>
+
+              <!-- S-wave curve -->
+              <polyline points="55,160 58,149 64,152 77,145 92,135 140,124 214,118 214,200 338,200 338,160 405,158"
+                fill="none" stroke="var(--data-2)" stroke-width="2.6" stroke-linejoin="round"/>
+              <text x="120" y="144" font-size="11" font-weight="700" fill="var(--tertiary)">S 波（橫波）</text>
+
+              <!-- Active Depth Crosshair -->
+              <line id="seismic-cursor" x1="63" y1="22" x2="63" y2="200" stroke="var(--error)" stroke-width="1.8"/>
+              <circle id="seismic-dot-p" cx="63" cy="113" r="4.5" fill="var(--data-1)" stroke="var(--on-primary)" stroke-width="1.5"/>
+              <circle id="seismic-dot-s" cx="63" cy="152" r="4.5" fill="var(--data-2)" stroke="var(--on-primary)" stroke-width="1.5"/>
+            </svg>
+
+            <div class="control-field">
+              <label for="depth-slider" class="control-label">
+                <span>探測深度滑桿（0–6,370 km）</span>
+                <span class="mono-num" id="depth-val-label">150 km</span>
+              </label>
+              <input type="range" id="depth-slider" min="0" max="6370" step="10" value="150" oninput="updateSeismicDepth(this.value)">
+            </div>
+
+            <div class="telemetry-grid" id="seismic-telemetry">
+              <div class="telemetry-item">
+                <div class="t-key">化學分層 / 物質組成</div>
+                <div class="t-val" id="tel-chem">上部地函（橄欖岩質）</div>
+              </div>
+              <div class="telemetry-item">
+                <div class="t-key">力學分層 / 物態</div>
+                <div class="t-val" id="tel-mech">軟流圈低速帶（部分熔融固態）</div>
+              </div>
+              <div class="telemetry-item">
+                <div class="t-key">P 波波速</div>
+                <div class="t-val mono-num" id="tel-vp" style="color:var(--data-1);">~7.8 km/s</div>
+              </div>
+              <div class="telemetry-item">
+                <div class="t-key">S 波波速</div>
+                <div class="t-val mono-num" id="tel-vs" style="color:var(--tertiary);">~4.2 km/s（低速帶下降）</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAYER COMPARISON TABLE + LOW VELOCITY ZONE -->
+      <div class="split-layout" style="margin-bottom: var(--space-lg);">
+        <div class="table-wrap">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>化學分層</th>
+                <th>主要岩石／組成</th>
+                <th>狀態</th>
+                <th>力學分層對照</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>大陸地殼</strong><br><span class="mono-num" style="font-size:0.8rem;color:var(--on-surface-variant);">厚約 35 km</span></td>
+                <td>花岡岩質（密度約 2.7 g/cm<sup>3</sup>）</td>
+                <td>堅硬固態</td>
+                <td rowspan="2" style="background:var(--secondary-soft);color:var(--secondary);font-weight:600;vertical-align:middle;"><strong>岩石圈（即板塊）</strong><br>地殼 ＋ 最上部堅硬地函<br>（含莫氏不連續面）</td>
+              </tr>
+              <tr>
+                <td><strong>海洋地殼</strong><br><span class="mono-num" style="font-size:0.8rem;color:var(--on-surface-variant);">厚約 5–10 km</span></td>
+                <td>玄武岩質（密度約 3.0 g/cm<sup>3</sup>）</td>
+                <td>堅硬固態</td>
+              </tr>
+              <tr>
+                <td><strong>上部地函</strong></td>
+                <td rowspan="2" style="vertical-align:middle;">橄欖岩質</td>
+                <td>部分熔融（固態）</td>
+                <td style="background:var(--warning-soft);color:var(--warning);font-weight:600;"><strong>軟流圈（低速帶）</strong><br>100–200 km 具可塑性與對流</td>
+              </tr>
+              <tr>
+                <td><strong>下部地函</strong></td>
+                <td>固態</td>
+                <td>中層圈（高壓固態）</td>
+              </tr>
+              <tr>
+                <td><strong>外地核</strong></td>
+                <td rowspan="2" style="vertical-align:middle;">鐵、鎳金屬</td>
+                <td style="color:var(--error);font-weight:700;">液態</td>
+                <td>S 波無法穿透，形成地磁對流</td>
+              </tr>
+              <tr>
+                <td><strong>內地核</strong></td>
+                <td>固態</td>
+                <td>極高壓下凝固成固態核心</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="diagram-card">
+          <h3 class="diagram-title" style="font-size:1.1rem;">圖表說明 4-1B：地下 0–500 km S 波波速與低速帶</h3>
+          <p class="diagram-sub" style="margin-bottom:var(--space-sm);">S-WAVE VELOCITY (KM/S) · 大陸地區 vs. 海洋地區</p>
+          <svg viewBox="0 0 380 230" style="width:100%;height:auto;display:block;background:var(--background);border:1px solid var(--outline-variant);border-radius:var(--rounded);" role="img" aria-label="大陸與海洋地區地下0至500公里S波波速圖">
+            <!-- Axes -->
+            <line x1="55" y1="25" x2="355" y2="25" stroke="var(--outline)" stroke-width="1.2"/>
+            <line x1="55" y1="25" x2="55" y2="210" stroke="var(--outline)" stroke-width="1.2"/>
+            <!-- Depth gridlines: 100=>62, 200=>99, 300=>136, 400=>173, 500=>210 -->
+            <line x1="55" y1="62" x2="355" y2="62" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+            <line x1="55" y1="99" x2="355" y2="99" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+            <line x1="55" y1="136" x2="355" y2="136" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+            <line x1="55" y1="173" x2="355" y2="173" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+            <!-- Low velocity zone highlight -->
+            <rect x="56" y="62" width="298" height="37" fill="var(--warning-soft)" opacity="0.65"/>
+            <text x="348" y="83" text-anchor="end" font-size="10" fill="var(--warning)" font-weight="700">丙：低速帶（軟流圈，約100–200 km）</text>
+
+            <!-- Labels -->
+            <text x="48" y="29" text-anchor="end" font-size="10" font-family="var(--font-label)">0</text>
+            <text x="48" y="66" text-anchor="end" font-size="10" font-family="var(--font-label)">100</text>
+            <text x="48" y="103" text-anchor="end" font-size="10" font-family="var(--font-label)">200</text>
+            <text x="48" y="140" text-anchor="end" font-size="10" font-family="var(--font-label)">300</text>
+            <text x="48" y="177" text-anchor="end" font-size="10" font-family="var(--font-label)">400</text>
+            <text x="48" y="214" text-anchor="end" font-size="10" font-family="var(--font-label)">500</text>
+            <text x="16" y="118" transform="rotate(-90 16 118)" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">深度 (km)</text>
+
+            <text x="55" y="17" text-anchor="middle" font-size="10" font-family="var(--font-label)">3.0</text>
+            <text x="130" y="17" text-anchor="middle" font-size="10" font-family="var(--font-label)">3.5</text>
+            <text x="205" y="17" text-anchor="middle" font-size="10" font-family="var(--font-label)">4.0</text>
+            <text x="280" y="17" text-anchor="middle" font-size="10" font-family="var(--font-label)">4.5</text>
+            <text x="355" y="17" text-anchor="middle" font-size="10" font-family="var(--font-label)">5.0 km/s</text>
+
+            <!-- Continental curve (Moho ~35km => y=38) -->
+            <polyline points="115,25 130,38 250,38 265,55 235,72 205,88 228,108 268,136 285,173 315,210"
+              fill="none" stroke="var(--data-4)" stroke-width="2.5"/>
+            <!-- Oceanic curve (Moho ~8km => y=28) -->
+            <polyline points="105,25 120,28 280,28 292,42 205,65 168,85 210,108 268,136 285,173 315,210"
+              fill="none" stroke="var(--data-1)" stroke-width="2.5" stroke-dasharray="6 3"/>
+
+            <!-- Annotation -->
+            <circle cx="250" cy="38" r="3.5" fill="var(--data-4)"/>
+            <text x="256" y="47" font-size="9.5" fill="var(--data-4)" font-weight="700">大陸莫氏面 (~35km)</text>
+            <text x="95" y="198" font-size="10" font-weight="700" fill="var(--data-4)">實線：大陸地區</text>
+            <text x="95" y="212" font-size="10" font-weight="700" fill="var(--data-1)">虛線：海洋地區</text>
+          </svg>
+          <p style="font-size:0.88rem;color:var(--on-surface-variant);margin:var(--space-sm) 0 0 0;">重點解讀：S 波波速在 100–200 km 明顯下降（具高度可塑性），但並未歸零（非液態）；約至 <strong>225 km 深處</strong>波速又再度回升。</p>
+        </div>
+      </div>
+
+      <!-- CLASSIC EXAMPLES 4-1 -->
+      <div class="example-grid">
+        <article class="example-card">
+          <div>
+            <span class="dossier-pill" style="margin-bottom:var(--space-xs);">經典範例 A · 4-1</span>
+            <h4 style="margin:0.25rem 0;font-family:var(--font-headline);">地震波波速曲線與層圈狀態判讀</h4>
+            <p style="margin:0;font-size:0.93rem;">在地球內部 0 至 6,370 km 的地震波速分布圖中，曲線 1 在深度 2,900 km 處由約 13.7 km/s 驟降至 8 km/s；曲線 2 則在深度 2,900 km 處驟降為 0。若 2,900 km 處為 B 層的起始點，下列關於曲線與層圈的敘述何者正確？</p>
+          </div>
+          <div class="example-options" id="ex-a-opts">
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('a', 0, 2)">(A) 曲線 2 為 P 波，B 層為液態外地核</button>
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('a', 1, 2)">(B) 曲線 1 為 S 波，A 層（地函）為液態</button>
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('a', 2, 2)">(C) 曲線 1 為 P 波，C 層（5,150–6,370 km）為固態內地核</button>
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('a', 3, 2)">(D) B 層因沒有 S 波通過，判斷為氣態</button>
+          </div>
+          <div class="solution-box" id="ex-a-sol">
+            <strong>詳解說明：</strong>正確答案為 <strong>(C)</strong>。速度較快的曲線 1 為 P 波（固、液態皆能傳遞），曲線 2 為 S 波（僅能在固態傳遞）。在 2,900 km（古騰堡不連續面）S 波消失，證實 B 層「外地核」為<strong>液態</strong>；而在 5,150 km（雷氏不連續面）P 波回升且出現微小橫波震相，證實 C 層「內地核」在高壓下呈現<strong>固態</strong>。
+          </div>
+        </article>
+
+        <article class="example-card">
+          <div>
+            <span class="dossier-pill" style="margin-bottom:var(--space-xs);">經典範例 B · 4-1</span>
+            <h4 style="margin:0.25rem 0;font-family:var(--font-headline);">0–500 km S 波波速圖與常見迷思</h4>
+            <p style="margin:0;font-size:0.93rem;">觀察上方「圖表說明 4-1B」，關於大陸地區與海洋地區 S 波波速隨深度的變化，下列敘述何者<strong>有誤</strong>？</p>
+          </div>
+          <div class="example-options" id="ex-b-opts">
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('b', 0, 0)">(A) 軟流圈有熱對流作用，所以物質狀態屬於液態岩漿</button>
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('b', 1, 0)">(B) 大陸地殼由花岡岩質岩石組成，密度比海洋地殼略小</button>
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('b', 2, 0)">(C) 波速驟升的交界處為莫氏不連續面，海洋區比大陸區更淺</button>
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('b', 3, 0)">(D) 岩石圈包含地殼與地函上部一小部分，位於低速帶之上</button>
+          </div>
+          <div class="solution-box" id="ex-b-sol">
+            <strong>詳解說明：</strong>正確答案為 <strong>(A)</strong>（本題問有誤者）。軟流圈雖然具有熱對流與較大的可塑性，但從 S 波仍可穿透該層（波速僅降至約 4.0 km/s 而未歸零）即可證明其為<strong>部分熔融的固態</strong>，並非液態岩漿。
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: LESSON 4-2 -->
+    <section id="sec-4-2" aria-labelledby="h-4-2">
+      <div class="dossier-bar">
+        <span class="dossier-pill">03 · LESSON 4-2</span>
+        <span class="dossier-meta">板塊構造學說是怎麼來的？｜大陸漂移 × 海底擴張 × 經典範例</span>
+      </div>
+      <h2 id="h-4-2" class="section-title">從「大陸在漂移」到「海底在擴張」：板塊理論的三部曲</h2>
+      <p class="prose">1915 年德國氣象學家<strong>韋格納</strong>正式發表「大陸漂移說」，提出 2 億多年前全球陸地曾合為一塊<strong>盤古大陸</strong>（Pangaea），中間夾著特提斯海（古地中海）。雖然他收集了豐富證據，卻因無法提出足夠的動力機制而遭當時地質學界質疑；直到 1960 年代<strong>海底擴張說</strong>問世，才與大陸漂移說整合成現代的<strong>板塊構造學說</strong>。</p>
+
+      <div class="split-equal" style="margin-bottom: var(--space-lg);">
+        <!-- Interactive Seafloor Spreading & Paleomagnetism -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <div>
+              <h3 class="diagram-title" style="font-size:1.15rem;">互動圖表 4-2A：海底擴張與海洋古地磁對稱反轉模擬器</h3>
+              <p class="diagram-sub">SEAFLOOR SPREADING · 調整擴張時間觀察地殼年齡與正／反向磁極條帶對稱分布</p>
+            </div>
+          </div>
+
+          <svg id="spreading-svg" viewBox="0 0 460 230" style="width:100%;height:auto;display:block;background:var(--background);border:1px solid var(--outline-variant);border-radius:var(--rounded);margin-bottom:var(--space-md);" role="img" aria-label="中洋脊海底擴張與兩側古地磁對稱紀錄模擬圖">
+            <!-- Sea water -->
+            <rect x="0" y="0" width="460" height="72" fill="var(--secondary-soft)"/>
+            <text x="16" y="22" font-size="10.5" font-weight="700" fill="var(--secondary)">大洋海面</text>
+
+            <!-- Asthenosphere mantle convection -->
+            <rect x="0" y="130" width="460" height="100" fill="var(--surface-container)"/>
+            <!-- Upwelling arrows -->
+            <path d="M230,220 L230,115" stroke="var(--data-4)" stroke-width="3.5" stroke-linecap="round"/>
+            <polygon points="230,103 223,118 237,118" fill="var(--data-4)"/>
+            <path d="M210,165 C175,165 150,150 105,150" fill="none" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="5 3"/>
+            <path d="M250,165 C285,165 310,150 355,150" fill="none" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="230" y="222" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--data-4)">地函熱對流上升（岩漿湧出）</text>
+
+            <!-- Dynamic Crust Stripes Container -->
+            <g id="crust-stripes-group"></g>
+
+            <!-- Mid-Ocean Ridge Peak -->
+            <polygon points="212,92 230,74 248,92" fill="var(--data-4)" stroke="var(--outline)" stroke-width="1"/>
+            <text x="230" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">中洋脊（0 百萬年）</text>
+          </svg>
+
+          <div class="control-field" style="margin-bottom:var(--space-sm);">
+            <label for="spread-slider" class="control-label">
+              <span>海底擴張演進時間（百萬年前迄今）</span>
+              <span class="mono-num" id="spread-age-label">16 百萬年</span>
+            </label>
+            <input type="range" id="spread-slider" min="4" max="20" step="4" value="16" oninput="updateSpreading(this.value)">
+          </div>
+
+          <div class="btn-row" style="justify-content:space-between;">
+            <span style="font-size:0.85rem;color:var(--on-surface-variant);">
+              <span style="display:inline-block;width:11px;height:11px;background:var(--data-1);vertical-align:middle;border-radius:2px;"></span> 正向地磁（與現今相同）　
+              <span style="display:inline-block;width:11px;height:11px;background:var(--data-2);vertical-align:middle;border-radius:2px;"></span> 反向地磁（極性倒轉）
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive Pangaea Evidence Switcher -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <div>
+              <h3 class="diagram-title" style="font-size:1.15rem;">互動圖表 4-2B：韋格納大陸漂移說四大證據</h3>
+              <p class="diagram-sub">PANGAEA RECONSTRUCTION · 切換古生物化石與古氣候冰川拼合視圖</p>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:var(--space-sm);" role="group" aria-label="盤古大陸證據切換">
+            <button type="button" class="btn" id="pg-btn-fossil" aria-pressed="true" onclick="setPangaeaMode('fossil')">古生物化石分布</button>
+            <button type="button" class="btn" id="pg-btn-glacial" aria-pressed="false" onclick="setPangaeaMode('glacial')">古冰層與岩層分布</button>
+          </div>
+
+          <svg viewBox="0 0 460 225" style="width:100%;height:auto;display:block;background:var(--secondary-soft);border:1px solid var(--outline-variant);border-radius:var(--rounded);margin-bottom:var(--space-sm);" role="img" aria-label="盤古大陸拼合後生物化石與冰河分布對比圖">
+            <!-- Simplified Pangaea landmass shapes -->
+            <!-- South America -->
+            <path d="M95,70 L145,75 L155,115 L125,175 L105,168 L85,105 Z" fill="var(--crust-cont)" stroke="var(--outline)" stroke-width="1.2"/>
+            <!-- Africa -->
+            <path d="M150,50 L235,55 L245,105 L210,165 L175,155 L152,102 Z" fill="var(--crust-cont)" stroke="var(--outline)" stroke-width="1.2"/>
+            <!-- India -->
+            <path d="M245,120 L295,122 L278,162 L248,152 Z" fill="var(--crust-cont)" stroke="var(--outline)" stroke-width="1.2"/>
+            <!-- Antarctica -->
+            <path d="M165,172 L275,170 L285,208 L155,205 Z" fill="var(--crust-cont)" stroke="var(--outline)" stroke-width="1.2"/>
+            <!-- Australia -->
+            <path d="M295,148 L365,145 L370,192 L298,195 Z" fill="var(--crust-cont)" stroke="var(--outline)" stroke-width="1.2"/>
+
+            <text x="115" y="102" font-size="10.5" font-weight="700" fill="var(--on-surface)">南美洲</text>
+            <text x="195" y="92" font-size="10.5" font-weight="700" fill="var(--on-surface)">非洲</text>
+            <text x="268" y="142" font-size="10" font-weight="700" fill="var(--on-surface)">印度</text>
+            <text x="220" y="194" font-size="10.5" font-weight="700" fill="var(--on-surface)">南極洲</text>
+            <text x="332" y="175" font-size="10.5" font-weight="700" fill="var(--on-surface)">澳洲</text>
+
+            <!-- Fossil Bands Overlay -->
+            <g id="pg-fossil-layer">
+              <path d="M102,145 Q150,152 192,145" fill="none" stroke="var(--data-4)" stroke-width="6" stroke-linecap="round" opacity="0.82"/>
+              <text x="148" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="var(--data-4)">中龍（淡水爬蟲）</text>
+
+              <path d="M115,160 Q225,185 352,165" fill="none" stroke="var(--data-3)" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+              <text x="275" y="164" text-anchor="middle" font-size="10" font-weight="700" fill="var(--data-3)">舌羊齒植物化石帶</text>
+
+              <path d="M195,112 Q240,128 275,134" fill="none" stroke="var(--data-1)" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+              <text x="235" y="114" text-anchor="middle" font-size="10" font-weight="700" fill="var(--data-1)">犬頭龍／水龍獸</text>
+            </g>
+
+            <!-- Glacial Overlay -->
+            <g id="pg-glacial-layer" style="display:none;">
+              <ellipse cx="220" cy="175" rx="95" ry="38" fill="var(--surface-container-low)" opacity="0.72" stroke="var(--data-1)" stroke-width="2" stroke-dasharray="5 3"/>
+              <path d="M215,178 L130,150 M220,175 L195,130 M230,175 L270,138 M245,178 L325,168" stroke="var(--data-1)" stroke-width="2.2" stroke-linecap="round"/>
+              <text x="225" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="var(--data-1)">2 億多年前南極冰層與刮痕輻射方向</text>
+            </g>
+          </svg>
+          <p id="pg-caption" style="font-size:0.9rem;margin:0;color:var(--on-surface);"><strong>古生物化石證據：</strong>中龍、舌羊齒等陸生生物無法橫渡大洋，但將各大陸拼合為盤古大陸後，化石分布帶能完美相連。</p>
+        </div>
+      </div>
+
+      <!-- CLASSIC EXAMPLES 4-2 -->
+      <div class="example-grid">
+        <article class="example-card">
+          <div>
+            <span class="dossier-pill" style="margin-bottom:var(--space-xs);">經典範例 C · 4-2</span>
+            <h4 style="margin:0.25rem 0;font-family:var(--font-headline);">海域海洋地殼年齡分布與板塊邊界判讀</h4>
+            <p style="margin:0;font-size:0.93rem;">某海域採集到海底玄武岩標本，由西向東各點年齡（百萬年）大致為：13 → 3（西側中軸）、5 → 6 → 12 → 16（東側）。已知該區有一條南北走向的板塊邊界，其位置與地形特徵何者最合理？</p>
+          </div>
+          <div class="example-options" id="ex-c-opts">
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('c', 0, 0)">(A) 中洋脊，位於年齡最年輕（3 與 5 百萬年）之間</button>
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('c', 1, 0)">(B) 中洋脊，位於年齡最老（13 與 16 百萬年）外側</button>
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('c', 2, 0)">(C) 海溝，位於年齡最年輕（3 與 5 百萬年）之間</button>
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('c', 3, 0)">(D) 海溝，地殼年齡會以海溝為中心向兩側對稱變年輕</button>
+          </div>
+          <div class="solution-box" id="ex-c-sol">
+            <strong>詳解說明：</strong>正確答案為 <strong>(A)</strong>。中洋脊是新海洋地殼生成的位置，因此距離中洋脊越近岩石越年輕（3、5 百萬年），往兩側推開距離越遠則岩石越老（12、13、16 百萬年），呈現對稱分布。
+          </div>
+        </article>
+
+        <article class="example-card">
+          <div>
+            <span class="dossier-pill" style="margin-bottom:var(--space-xs);">經典範例 D · 4-2</span>
+            <h4 style="margin:0.25rem 0;font-family:var(--font-headline);">研究船地殼年齡採樣與中洋脊／海溝距離比較</h4>
+            <p style="margin:0;font-size:0.93rem;">海洋研究船在板塊邊界附近（含一中洋脊與一海溝）採樣甲、乙、丙三地海洋地殼，測得形成時間分別為 8 百萬年前、17 百萬年前、40 百萬年前。若中洋脊兩側張裂速率相同，下列距離比較何者最合理？</p>
+          </div>
+          <div class="example-options" id="ex-d-opts">
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('d', 0, 3)">(A) 與海溝距離必為 甲 &gt; 乙 &gt; 丙</button>
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('d', 1, 3)">(B) 與海溝距離必為 甲 &lt; 乙 &lt; 丙</button>
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('d', 2, 3)">(C) 與中洋脊距離必為 甲 &gt; 乙 &gt; 丙</button>
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('d', 3, 3)">(D) 與中洋脊距離必為 甲 &lt; 乙 &lt; 丙</button>
+          </div>
+          <div class="solution-box" id="ex-d-sol">
+            <strong>詳解說明：</strong>正確答案為 <strong>(D)</strong>。由於海洋地殼皆在中洋脊生成且兩側張裂速率相同，因此地殼年齡越年輕者，距離中洋脊越近，故與中洋脊距離必為 甲(8 Ma) &lt; 乙(17 Ma) &lt; 丙(40 Ma)。因未確定三點是否位於中洋脊同一側或與海溝的相對位置，故與海溝距離無法保證單調大小關係。
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: LESSON 4-3 -->
+    <section id="sec-4-3" aria-labelledby="h-4-3">
+      <div class="dossier-bar">
+        <span class="dossier-pill">04 · LESSON 4-3</span>
+        <span class="dossier-meta">板塊邊界類型與臺灣構造｜三大邊界 × 花東縱谷 × 科學專題</span>
+      </div>
+      <h2 id="h-4-3" class="section-title">張裂、聚合與錯動：板塊交界帶的地質語言與臺灣碰撞現場</h2>
+      <p class="prose">板塊之間的相對運動塑造了地球表面絕大多數的地震帶、火山帶與山脈海溝。理解三大板塊邊界的作用力與斷層類型，就能讀懂臺灣為何頻繁發生地震與劇烈隆升。</p>
+
+      <!-- 3 PLATE BOUNDARIES TABLE -->
+      <div class="table-wrap" style="margin-bottom: var(--space-lg);">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>板塊邊界類型</th>
+              <th>主要應力／斷層</th>
+              <th>代表地形特徵</th>
+              <th>地震震源深度</th>
+              <th>岩漿與火山活動</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>張裂性板塊邊界</strong></td>
+              <td>張力作用 → <strong>正斷層</strong></td>
+              <td><strong>中洋脊</strong>（海底）、大裂谷（陸地）</td>
+              <td>僅有<strong>淺源地震</strong></td>
+              <td>地函對流上升，玄武岩質岩漿湧出</td>
+            </tr>
+            <tr>
+              <td><strong>聚合性板塊邊界</strong></td>
+              <td>壓力作用 → <strong>逆斷層</strong></td>
+              <td><strong>海溝</strong>、火山島弧、褶皺山脈</td>
+              <td><strong>淺、中、深源地震都有</strong></td>
+              <td>隱沒帶部分熔融，多安山岩質火山</td>
+            </tr>
+            <tr>
+              <td><strong>錯動性板塊邊界</strong></td>
+              <td>剪力作用 → <strong>平移斷層</strong></td>
+              <td><strong>轉形斷層</strong>（錯斷中洋脊）</td>
+              <td>僅有<strong>淺源地震</strong></td>
+              <td>少有火山活動</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- INTERACTIVE 4-3A & 4-3B -->
+      <div class="split-equal" style="margin-bottom: var(--space-lg);">
+        <!-- 4-3A: Interactive Plate Boundary Cross Section -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <div>
+              <h3 class="diagram-title" style="font-size:1.15rem;">互動圖表 4-3A：三大板塊邊界剖面切換器</h3>
+              <p class="diagram-sub">PLATE BOUNDARIES · 切換邊界類型比較斷層錯動與震源深度</p>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:var(--space-sm);" role="group" aria-label="切換板塊邊界類型">
+            <button type="button" class="btn" id="pb-btn-div" aria-pressed="true" onclick="setBoundaryMode('div')">張裂性邊界</button>
+            <button type="button" class="btn" id="pb-btn-con" aria-pressed="false" onclick="setBoundaryMode('con')">聚合性邊界</button>
+            <button type="button" class="btn" id="pb-btn-tra" aria-pressed="false" onclick="setBoundaryMode('tra')">錯動性邊界</button>
+          </div>
+
+          <svg id="pb-svg" viewBox="0 0 460 225" style="width:100%;height:auto;display:block;background:var(--background);border:1px solid var(--outline-variant);border-radius:var(--rounded);margin-bottom:var(--space-sm);" role="img" aria-label="板塊邊界運動剖面示意圖">
+            <!-- Populated cleanly by JS based on mode -->
+          </svg>
+          <p id="pb-desc" style="font-size:0.9rem;margin:0;color:var(--on-surface);"></p>
+        </div>
+
+        <!-- 4-3B: Taiwan Plate Tectonics & GPS -->
+        <div class="diagram-card">
+          <div class="diagram-header">
+            <div>
+              <h3 class="diagram-title" style="font-size:1.15rem;">互動圖表 4-3B：臺灣板塊碰撞與隱沒反轉構造</h3>
+              <p class="diagram-sub">TAIWAN TECTONICS · 點擊構造帶檢視花東縱谷與南北隱沒方向差異</p>
+            </div>
+          </div>
+
+          <div class="btn-row" style="margin-bottom:var(--space-sm);" role="group" aria-label="臺灣地質分區選擇">
+            <button type="button" class="btn" id="tw-btn-valley" aria-pressed="true" onclick="selectTaiwanZone('valley')">花東縱谷交界</button>
+            <button type="button" class="btn" id="tw-btn-north" aria-pressed="false" onclick="selectTaiwanZone('north')">北部隱沒（琉球）</button>
+            <button type="button" class="btn" id="tw-btn-south" aria-pressed="false" onclick="selectTaiwanZone('south')">南部隱沒（馬尼拉）</button>
+          </div>
+
+          <svg viewBox="0 0 460 225" style="width:100%;height:auto;display:block;background:var(--secondary-soft);border:1px solid var(--outline-variant);border-radius:var(--rounded);margin-bottom:var(--space-sm);" role="img" aria-label="臺灣附近歐亞板塊與菲律賓海板塊邊界示意圖">
+            <!-- Penghu / S01R -->
+            <circle cx="115" cy="118" r="5" fill="var(--data-1)"/>
+            <text x="95" y="135" font-size="10" font-weight="700" fill="var(--data-1)">S01R 澎湖</text>
+
+            <!-- Taiwan Island Silhouette (schematic vector) -->
+            <path d="M210,38 L228,48 L222,82 L205,135 L196,178 L184,172 L166,132 L172,88 L195,46 Z"
+              fill="var(--crust-cont)" stroke="var(--outline)" stroke-width="1.5"/>
+
+            <!-- Longitudinal Valley Fault Line -->
+            <path id="tw-hl-valley" d="M214,82 L198,156" stroke="var(--error)" stroke-width="4" stroke-linecap="round"/>
+            <text x="220" y="122" font-size="10.5" font-weight="700" fill="var(--error)">花東縱谷</text>
+
+            <!-- Northern Ryukyu Trench -->
+            <path id="tw-hl-north" d="M225,65 Q285,78 365,62" fill="none" stroke="var(--data-1)" stroke-width="3.5" stroke-dasharray="5 3"/>
+            <text x="295" y="55" text-anchor="middle" font-size="10" font-weight="700" fill="var(--data-1)">琉球海溝（菲律賓海向北隱沒）</text>
+            <!-- North subduction arrow -->
+            <path d="M300,98 L300,66" stroke="var(--data-1)" stroke-width="2.5"/>
+            <polygon points="300,59 295,69 305,69" fill="var(--data-1)"/>
+
+            <!-- Southern Manila Trench -->
+            <path id="tw-hl-south" d="M172,175 Q176,198 188,218" fill="none" stroke="var(--data-3)" stroke-width="3.5" stroke-dasharray="5 3"/>
+            <text x="115" y="205" text-anchor="middle" font-size="10" font-weight="700" fill="var(--data-3)">馬尼拉海溝（歐亞向東隱沒）</text>
+            <!-- South subduction arrow -->
+            <path d="M150,185 L182,185" stroke="var(--data-3)" stroke-width="2.5"/>
+            <polygon points="189,185 179,180 179,190" fill="var(--data-3)"/>
+
+            <!-- Philippine Sea Plate Northwest Motion -->
+            <path d="M365,165 L285,125" stroke="var(--data-4)" stroke-width="3.5"/>
+            <polygon points="276,120 284,131 290,121" fill="var(--data-4)"/>
+            <text x="348" y="180" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--data-4)">菲律賓海板塊 (~8 cm/yr)</text>
+            <text x="72" y="42" font-size="11" font-weight="700" fill="var(--on-surface)">歐亞板塊</text>
+          </svg>
+          <p id="tw-desc" style="font-size:0.9rem;margin:0;color:var(--on-surface);"></p>
+        </div>
+      </div>
+
+      <!-- EXTENSION TOPICS: GEOMAGNETIC REVERSAL & TAMBORA 1816 -->
+      <div class="split-equal" style="margin-bottom: var(--space-lg);">
+        <article class="aside-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-xs);">
+            <span class="tag tag-blue">延伸專題 01 · 地磁反轉</span>
+            <span class="mono-num" style="font-size:0.78rem;color:var(--on-surface-variant);">86–202 年完成倒轉</span>
+          </div>
+          <h4 style="margin:0.25rem 0 0.5rem 0;font-family:var(--font-headline);font-size:1.15rem;">地球磁場四要素與「百年尺度」地磁快速反轉</h4>
+          <p style="margin:0 0 0.5rem 0;font-size:0.92rem;">固體行星擁有磁場需具足四要素：<strong>南北軸狀磁場、螺旋狀磁場、行星自轉、液態核運動</strong>。磁場能偏轉太陽風與宇宙射線保護生命。</p>
+          <p style="margin:0;font-size:0.92rem;">臺大地質系團隊分析貴州三星洞含磁鐵礦石筍，選用半衰期約 <strong>7 萬 5 千年的釷-230</strong>（鈾釷定年技術）建立高解析度紀錄，發現 9 萬 8 千年前地磁在短短 <strong>86 至 202 年</strong>內便完全反轉，比傳統認知的萬年尺度快上 10 倍！若磁極飄移至低緯度，不僅中緯度可見極光，更可能造成衛星、通訊與電網癱瘓。</p>
+        </article>
+
+        <article class="aside-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-xs);">
+            <span class="tag">延伸專題 02 · 火山與氣候</span>
+            <span class="mono-num" style="font-size:0.78rem;color:var(--on-surface-variant);">1816 無夏之年</span>
+          </div>
+          <h4 style="margin:0.25rem 0 0.5rem 0;font-family:var(--font-headline);font-size:1.15rem;">1815 年坦博拉火山大爆發與全球降溫機制</h4>
+          <p style="margin:0 0 0.5rem 0;font-size:0.92rem;">1815 年印尼坦博拉火山發生近兩世紀最大規模爆發，將火山灰與五千多萬公噸 <strong>SO<sub>2</sub></strong> 噴上 30 公里高空的<strong>平流層</strong>。</p>
+          <p style="margin:0;font-size:0.92rem;">SO<sub>2</sub> 在大氣中轉化為<strong>硫酸微滴（氣膠）</strong>，隨平流層氣流在 2 週內環繞地球、1 年內覆蓋全球，將大量陽光反射回太空，導致 1816 年北半球平均氣溫下降近 <strong>2 °C</strong>，進而引發北大西洋兩岸夏季降雪、農作欠收與社會動盪的「無夏之年」。</p>
+        </article>
+      </div>
+
+      <!-- CLASSIC EXAMPLES 4-3 -->
+      <div class="example-grid">
+        <article class="example-card">
+          <div>
+            <span class="dossier-pill" style="margin-bottom:var(--space-xs);">經典範例 E · 4-3</span>
+            <h4 style="margin:0.25rem 0;font-family:var(--font-headline);">張裂性與聚合性板塊邊界的共同特徵</h4>
+            <p style="margin:0;font-size:0.93rem;">比較板塊張裂分離的交界處與板塊聚合擠壓的交界處，下列何者是這兩類交界處的共同特性？</p>
+          </div>
+          <div class="example-options" id="ex-e-opts">
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('e', 0, 1)">(A) 交界處一定都位於海平面以下</button>
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('e', 1, 1)">(B) 交界處發生地震的頻率都很高</button>
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('e', 2, 1)">(C) 兩側的地殼必有一邊是海洋地殼</button>
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('e', 3, 1)">(D) 兩側板塊必有一邊會在此隱沒消失</button>
+          </div>
+          <div class="solution-box" id="ex-e-sol">
+            <strong>詳解說明：</strong>正確答案為 <strong>(B)</strong>。無論張裂性（淺源地震）或聚合性（淺、中、深源地震），皆因板塊持續相對運動與斷層錯動而頻繁發生地震。(A) 誤，張裂可在陸地如東非大裂谷、聚合如喜馬拉雅山；(C)(D) 誤，陸-陸聚合碰撞（歐亞與印度板塊）皆為大陸地殼且未發生明顯隱沒消失，張裂帶更是生成地殼而非隱沒。
+          </div>
+        </article>
+
+        <article class="example-card">
+          <div>
+            <span class="dossier-pill" style="margin-bottom:var(--space-xs);">經典範例 F · 4-3</span>
+            <h4 style="margin:0.25rem 0;font-family:var(--font-headline);">臺灣 GPS 測站地殼應變率定量計算</h4>
+            <p style="margin:0;font-size:0.93rem;">已知東部測站 1 與澎湖測站 S01R 距離為 <strong>250 公里</strong>，測站 1 相對 S01R 以每年 <strong>8 公分</strong>的速率移動（1 年約有 3.15 × 10<sup>7</sup> 秒），其應變率最接近何值？（單位：1/秒）</p>
+          </div>
+          <div class="example-options" id="ex-f-opts">
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('f', 0, 3)">(A) 10<sup>-8</sup> s<sup>-1</sup></button>
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('f', 1, 3)">(B) 10<sup>-10</sup> s<sup>-1</sup></button>
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('f', 2, 3)">(C) 10<sup>-12</sup> s<sup>-1</sup></button>
+            <button type="button" class="btn ex-opt-btn" onclick="checkExample('f', 3, 3)">(D) 10<sup>-14</sup> s<sup>-1</sup></button>
+          </div>
+          <div class="solution-box" id="ex-f-sol">
+            <strong>詳解說明：</strong>正確答案為 <strong>(D) 10<sup>-14</sup> s<sup>-1</sup></strong>。<br>
+            計算步驟：<br>
+            1. 單位統一：距離 L = 250 km = 2.5 × 10<sup>7</sup> cm；年位移量 ΔL = 8 cm。<br>
+            2. 年應變量 ε = ΔL / L = 8 / (2.5 × 10<sup>7</sup>) = 3.2 × 10<sup>-7</sup>。<br>
+            3. 應變率 = ε / Δt = (3.2 × 10<sup>-7</sup>) / (3.15 × 10<sup>7</sup> s) ≈ <strong>1.01 × 10<sup>-14</sup> s<sup>-1</sup></strong>。
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 20 INTERACTIVE PRACTICE QUESTIONS -->
+    <section id="quiz-lab" aria-labelledby="quiz-heading">
+      <div class="dossier-bar">
+        <span class="dossier-pill">05 · ASSESSMENT LAB</span>
+        <span class="dossier-meta">20 題互動練習題庫｜單選與多選實戰 × 即時判題與完整解析 × 學習紀錄自動保存</span>
+      </div>
+      <h2 id="quiz-heading" class="section-title">固體地球 20 題互動實戰評量</h2>
+      <p class="prose">完成每題作答後即刻顯示詳細解析與考點剖析。所有作答紀錄會自動儲存在您的學習工作區，您也可篩選錯題反覆複習，或一鍵匯出個人錯題筆記。</p>
+
+      <!-- Score & Filter Toolbar -->
+      <div class="quiz-toolbar" style="margin-bottom: var(--space-lg);">
+        <div class="kpi-grid">
+          <div>
+            <div class="figure-card-label"><span>作答進度</span><span class="mono-num" id="qz-progress-text">0 / 20 題</span></div>
+            <div class="progress-track"><div class="progress-fill" id="qz-progress-bar" style="width:0%;"></div></div>
+          </div>
+          <div>
+            <div class="figure-card-label"><span>已作答正確率</span><span class="mono-num" id="qz-accuracy-text">—</span></div>
+            <div class="progress-track"><div class="progress-fill" id="qz-accuracy-bar" style="width:0%;background:var(--positive);"></div></div>
+          </div>
+          <div>
+            <div class="figure-card-label"><span>目前得分 / 滿分</span><span class="mono-num" id="qz-score-text">0 / 20</span></div>
+            <p style="margin:0.25rem 0 0 0;font-size:0.82rem;color:var(--on-surface-variant);">包含 18 題單選與 2 題實戰複選題</p>
+          </div>
+        </div>
+
+        <div class="quiz-controls-row">
+          <div style="display:flex;flex-wrap:wrap;gap:var(--space-md);align-items:flex-end;">
+            <div class="control-field">
+              <label for="qz-topic-filter" class="control-label">單元篩選</label>
+              <select id="qz-topic-filter" class="select-styled" onchange="renderQuizList()">
+                <option value="all">全部題目 (20 題)</option>
+                <option value="4-1">4-1 地球內部與震波 (8 題)</option>
+                <option value="4-2">4-2 板塊學說演進 (5 題)</option>
+                <option value="4-3">4-3 邊界特徵與臺灣 (4 題)</option>
+                <option value="reading">素養閱讀與延伸專題 (3 題)</option>
+              </select>
+            </div>
+            <div class="control-field">
+              <label for="qz-status-filter" class="control-label">作答狀態篩選</label>
+              <select id="qz-status-filter" class="select-styled" onchange="renderQuizList()">
+                <option value="all">顯示全部狀態</option>
+                <option value="unanswered">只看尚未作答</option>
+                <option value="wrong">只看答錯複習</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="exportQuizNotes()">匯出作答與解析筆記 (.txt)</button>
+            <button type="button" class="btn" id="qz-reset-btn" onclick="handleQuizReset(this)">重設全部作答</button>
+          </div>
+        </div>
+        <div class="status-msg" id="qz-status-msg" role="status" aria-live="polite"></div>
+      </div>
+
+      <!-- Quiz Cards Container -->
+      <div class="quiz-list" id="quiz-list-container"></div>
+    </section>
+
+    <footer class="dossier-footer">
+      <div>資料整理自高中地球科學第四章「固體地球」課程教材與歷屆大考概念試題。</div>
+      <div class="mono-num">SOLID EARTH INTERACTIVE DOSSIER · ZH-TW</div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       DATA: MIND MAP NODES
+       ============================================================ */
+    const mindMapNodes = {
+      root: {
+        code: `NODE · ROOT`,
+        tag: `核心架構`,
+        title: `固體地球全章脈絡`,
+        summary: `固體地球單元以「如何探知地球內部構造」為起點，接著回顧板塊構造學說的三階段發展史，最終統整三大板塊邊界與臺灣本土的地質現象。`,
+        tip: `區分「化學分層（地殼、地函、地核）」與「力學分層（岩石圈、軟流圈）」是本單元最核心的高頻考點！`,
+        link: `#sec-4-1`,
+        trackable: false
+      },
+      b1: {
+        code: `BRANCH · 4-1`,
+        tag: `4-1 主軸`,
+        title: `如何看穿地球內部？`,
+        summary: `藉由地球平均密度（5.5 g/cm³）遠高於地表岩石（2.8 g/cm³），以及地震波在不同介質的波速變化與折射反射，推論地球內部具有明顯分層。`,
+        tip: `鑽井只能觸及最表層，地震波才是科學家透視地心的核心「聽診器」。`,
+        link: `#sec-4-1`,
+        trackable: false
+      },
+      n1_1: {
+        code: `NODE · 4-1-1`,
+        tag: `4-1 地震波`,
+        title: `P 波、S 波與表面波特性`,
+        summary: `P 波為縱波（疏密波），速度最快且任何物態皆可傳遞；S 波為橫波，速度次快且僅能在固態傳遞；表面波最慢但對地表破壞力最強。`,
+        tip: `同一測站依序收到 P 波 → S 波 → 表面波；外地核無 S 波通過造成地球另一側的 S 波陰影區。`,
+        link: `#sec-4-1`,
+        trackable: true
+      },
+      n1_2: {
+        code: `NODE · 4-1-2`,
+        tag: `4-1 不連續面`,
+        title: `三大不連續面與組成差異`,
+        summary: `莫氏不連續面分隔地殼與地函；2,900 km 古騰堡不連續面分隔地函與液態外地核；5,150 km 雷氏不連續面分隔液態外核與固態內核。`,
+        tip: `海洋地殼（玄武岩質，較薄且密度較大）vs. 大陸地殼（花岡岩質，較厚且密度較小、體積佔比較大）。`,
+        link: `#sec-4-1`,
+        trackable: true
+      },
+      n1_3: {
+        code: `NODE · 4-1-3`,
+        tag: `4-1 力學分層`,
+        title: `岩石圈（板塊）與軟流圈（低速帶）`,
+        summary: `上部地函約 100–200 km 深處為 S 波波速顯著下降的低速帶，稱為軟流圈（部分熔融固態，具可塑性與熱對流）；軟流圈以上合稱岩石圈（即板塊）。`,
+        tip: `必考易錯題：軟流圈不是全液態岩漿！S 波仍可穿過軟流圈，且至約 225 km 深處波速再度增大。`,
+        link: `#sec-4-1`,
+        trackable: true
+      },
+      b2: {
+        code: `BRANCH · 4-2`,
+        tag: `4-2 主軸`,
+        title: `板塊構造學說的演進三部曲`,
+        summary: `從韋格納提出盤古大陸漂移概念，到 1960 年代海底地形與古地磁揭示海底擴張機制，最終整合出解釋全球地震火山分布的板塊構造學說。`,
+        tip: `記清楚每個學說的「核心證據」：大陸漂移看化石冰河海岸線；海底擴張看古地磁反轉條帶與洋殼年齡對稱。`,
+        link: `#sec-4-2`,
+        trackable: false
+      },
+      n2_1: {
+        code: `NODE · 4-2-1`,
+        tag: `4-2 大陸漂移`,
+        title: `韋格納大陸漂移說（1915）`,
+        summary: `2 億多年前曾存在單一超級大陸「盤古大陸」，證據包含海岸線吻合、化石（中龍、舌羊齒、水龍、犬頭龍）、冰河氣候與地質構造連續性。`,
+        tip: `韋格納認為日、月引力與地球自轉是漂移動力，因力量遠不足以切過洋殼而不被當時學界接受。`,
+        link: `#sec-4-2`,
+        trackable: true
+      },
+      n2_2: {
+        code: `NODE · 4-2-2`,
+        tag: `4-2 海底擴張`,
+        title: `海底擴張說與古地磁對稱紀錄`,
+        summary: `地函熱對流使岩漿在中洋脊湧出形成新海洋地殼並向兩側推開，在海溝隱沒消失；中洋脊兩側呈現年齡對稱變老與地磁反轉對稱條帶。`,
+        tip: `海洋地殼越靠近中洋脊越年輕，越靠近海溝越古老，且地球上幾乎找不到超過 2 億年的海洋地殼。`,
+        link: `#sec-4-2`,
+        trackable: true
+      },
+      n2_3: {
+        code: `NODE · 4-2-3`,
+        tag: `4-2 學說整合`,
+        title: `板塊構造學說的核心主張`,
+        summary: `地球最外層的岩石圈裂成數塊板塊（可包含大陸地殼與海洋地殼），漂浮在軟流圈上因地函熱對流水平移動，邊界帶集中了全球地震與火山。`,
+        tip: `板塊指的是「岩石圈」，不等同於「地殼」，也不是單純指海洋或大陸其中一種地殼。`,
+        link: `#sec-4-2`,
+        trackable: true
+      },
+      b3: {
+        code: `BRANCH · 4-3`,
+        tag: `4-3 主軸`,
+        title: `板塊邊界類型與臺灣碰撞實景`,
+        summary: `依相對運動方向分為張裂性、聚合性與錯動性三類邊界；臺灣正是位於歐亞板塊與菲律賓海板塊的聚合性邊界上。`,
+        tip: `判斷邊界型態的四把鑰匙：應力方向、斷層種類、地形特徵、震源深度範圍。`,
+        link: `#sec-4-3`,
+        trackable: false
+      },
+      n3_1: {
+        code: `NODE · 4-3-1`,
+        tag: `4-3 張裂性`,
+        title: `張裂性邊界：中洋脊與正斷層`,
+        summary: `板塊受張力向兩側分離，形成正斷層、中洋脊或大陸大裂谷；伴隨淺源地震與玄武岩質岩漿噴發。`,
+        tip: `冰島位於大西洋中洋脊露出海面的張裂帶上，兼具火山與地熱活動。`,
+        link: `#sec-4-3`,
+        trackable: true
+      },
+      n3_2: {
+        code: `NODE · 4-3-2`,
+        tag: `4-3 聚合性`,
+        title: `聚合性邊界：海溝、逆斷層與全深度地震`,
+        summary: `板塊受壓力擠壓，密度較大的海洋板塊隱沒形成海溝與島弧（或陸陸碰撞成褶皺山脈），形成逆斷層，淺、中、深源地震皆有。`,
+        tip: `唯一會產生「深源地震（>300 km）」的只有聚合性板塊邊界的隱沒帶！`,
+        link: `#sec-4-3`,
+        trackable: true
+      },
+      n3_3: {
+        code: `NODE · 4-3-3`,
+        tag: `4-3 錯動性`,
+        title: `錯動性邊界：轉形斷層與平移斷層`,
+        summary: `兩板塊沿邊界水平錯動，形成平移斷層（如連接錯斷中洋脊的轉形斷層、聖安德烈斯斷層），僅發生淺源地震且少火山。`,
+        tip: `注意區分「轉形斷層」屬於錯動性邊界，僅有淺源地震，不生滅岩石圈。`,
+        link: `#sec-4-3`,
+        trackable: true
+      },
+      n3_4: {
+        code: `NODE · 4-3-4`,
+        tag: `4-3 臺灣構造`,
+        title: `花東縱谷邊界與南北隱沒反轉`,
+        summary: `菲律賓海板塊以約 8 cm/yr 向西北擠壓歐亞板塊，交界位於花東縱谷。北部菲律賓海板塊向北隱沒（琉球海溝、大屯火山）；南部歐亞板塊向東隱沒（馬尼拉海溝、呂宋島弧）。`,
+        tip: `GPS 應變率計算需將距離公分與時間秒數統一換算，東部縱谷附近展現強烈壓縮變形。`,
+        link: `#sec-4-3`,
+        trackable: true
+      },
+      b4: {
+        code: `BRANCH · EXT`,
+        tag: `延伸專題`,
+        title: `地磁快速反轉與火山全球降溫`,
+        summary: `結合地球物理、同位素定年與大氣科學的跨章節素養議題，連結「固體地球」對人類科技與氣候的深遠影響。`,
+        tip: `閱讀長文題組時，注意抓取「時間尺度」、「放射性元素半衰期」與「平流層氣膠機制」。`,
+        link: `#sec-4-3`,
+        trackable: false
+      },
+      n4_1: {
+        code: `NODE · EXT-1`,
+        tag: `素養 · 地磁`,
+        title: `地磁四要素與石筍鈾釷定年`,
+        summary: `地磁需南北軸狀磁場、螺旋狀磁場、自轉與液態核運動。貴州石筍採用半衰期 7.5 萬年的釷-230 定年，發現 9.8 萬年前地磁可在 86–202 年內快速反轉。`,
+        tip: `定年元素半衰期須與待測年代尺度相匹配（十萬年尺度選 7.5 萬年半衰期的釷-230）。`,
+        link: `#sec-4-3`,
+        trackable: true
+      },
+      n4_2: {
+        code: `NODE · EXT-2`,
+        tag: `素養 · 火山`,
+        title: `坦博拉火山爆發與 1816 無夏之年`,
+        summary: `1815 年坦博拉火山將大量二氧化硫噴入平流層並轉化為硫酸微滴，反射太陽光使 1816 年北半球平均氣溫下降近 2 °C，引發全球農損與饑荒。`,
+        tip: `能造成全球跨年降溫的關鍵是「進入平流層的硫酸氣膠」，而非僅停留在對流層的火山灰。`,
+        link: `#sec-4-3`,
+        trackable: true
+      }
+    };
+
+    /* ============================================================
+       DATA: 20 INTERACTIVE QUIZ QUESTIONS
+       ============================================================ */
+    const quizQuestions = [
+      {
+        id: 1,
+        unit: `4-1`,
+        unitLabel: `4-1 地球內部`,
+        type: `single`,
+        stem: `科學家推論地球內部存在「軟流圈」，下列何者為此推論的最佳依據？`,
+        options: [
+          `直接從地表向下鑽探取樣驗證`,
+          `觀察地表火山噴發的岩漿活動`,
+          `分析地震波在地下傳播的速度變化`,
+          `由太陽系中其他類地行星的結構來推測`
+        ],
+        answer: [2],
+        exp: `人類鑽探深度僅約十餘公里，無法觸及 100–200 公里深的軟流圈。科學家是依據 S 波與 P 波在地下 100–200 公里深處波速顯著降低（低速帶），推論存在部分熔融、具可塑性的軟流圈。`
+      },
+      {
+        id: 2,
+        unit: `4-1`,
+        unitLabel: `4-1 地震波`,
+        type: `single`,
+        stem: `某測站收到一筆地震波紀錄，依抵達時間先後記錄到 A 波（120 秒後）、B 波（300 秒後）與 C 波（600 秒後）。下列敘述何者正確？`,
+        options: [
+          `A 波屬縱波（疏密波），最早抵達測站`,
+          `B 波為表面波，波速次快`,
+          `A 波對地表建築物的破壞程度最大`,
+          `B 波能順利穿越液態外地核介質`
+        ],
+        answer: [0],
+        exp: `地震發生後抵達測站的順序依序為：P 波（A 波，縱波／疏密波，波速最快）→ S 波（B 波，橫波，僅能在固態傳遞、無法穿越液態）→ 表面波（C 波，最慢但振幅與地表破壞程度最大）。`
+      },
+      {
+        id: 3,
+        unit: `4-1`,
+        unitLabel: `4-1 地球內部`,
+        type: `single`,
+        stem: `地球內部地震波波速變化圖中，深約 2,900 至 5,150 公里的外核區域（甲處），下列敘述何者「錯誤」？`,
+        options: [
+          `主要化學成分為鐵與鎳`,
+          `S 波無法通過此處`,
+          `P 波波速進入此處驟降後，大致隨深度增加而略增`,
+          `此處的物質狀態屬於固態`
+        ],
+        answer: [3],
+        exp: `在 2,900 公里深處（古騰堡不連續面），S 波波速驟降為零而無法通過，證明外地核屬於「液態」鐵、鎳金屬，而非固態。`
+      },
+      {
+        id: 4,
+        unit: `4-1`,
+        unitLabel: `4-1 地震波`,
+        type: `single`,
+        stem: `地震波穿過地球內部時，震央對面的 A 點可測得兩種實體波，但在較遠側的 B 點（地震波陰影區附近）僅有一種類型的地震波被偵測到，其主要原因為何？`,
+        options: [
+          `S 波不能在液態外核中傳播`,
+          `S 波不能在固態內核中傳播`,
+          `P 波不能在液態外核中傳播`,
+          `P 波不能在固態內核中傳播`
+        ],
+        answer: [0],
+        exp: `P 波可以穿透固態地函與液態外核（經折射後抵達較遠處），但 S 波屬於橫波，無法在液態外核中傳播，因此在 B 點僅能偵測到 P 波。`
+      },
+      {
+        id: 5,
+        unit: `4-1`,
+        unitLabel: `4-1 分層構造`,
+        type: `single`,
+        stem: `以下有關固體地球層圈構造的描述，何者正確？`,
+        options: [
+          `海洋地殼的平均厚度比大陸地殼厚`,
+          `地函的總體積比地核小`,
+          `整個地核完全是由固態的鐵與鎳組成`,
+          `地殼是由各式岩石組成的最外層固態構造`
+        ],
+        answer: [3],
+        exp: `(A) 大陸地殼約 35 km 比海洋地殼 5–10 km 厚；(B) 地函佔地球體積約 82% 遠大於地核；(C) 地核分為液態外地核與固態內地核；(D) 地殼確由花岡岩質與玄武岩質等岩石組成，故選 (D)。`
+      },
+      {
+        id: 6,
+        unit: `4-1`,
+        unitLabel: `4-1 岩石圈`,
+        type: `single`,
+        stem: `以下有關「岩石圈」和「軟流圈」的描述，何者正確？`,
+        options: [
+          `岩石圈裂成好幾塊大小不一的板塊`,
+          `軟流圈內的物質完全是液態岩漿`,
+          `地表上的岩層不屬於岩石圈的範圍`,
+          `軟流圈位於下部地函深處`
+        ],
+        answer: [0],
+        exp: `岩石圈包含地殼（含地表岩層）與上部地函頂部堅硬部分，並破裂成多個板塊；軟流圈位於上部地函 100–200 公里深處，屬於部分熔融的固態而非全液態岩漿。`
+      },
+      {
+        id: 7,
+        unit: `4-1`,
+        unitLabel: `4-1 探測方法`,
+        type: `single`,
+        stem: `如果以醫生的診斷法來類比人類探測地球的方式，下列哪一項類比「最不適合」？`,
+        options: [
+          `體重測量 ↔ 重力異常觀測`,
+          `人體排尿和排汗 ↔ 火山噴出的熔岩或氣體`,
+          `聽診器 ↔ 地震波震測`,
+          `照 X 光透視全身 ↔ 地表向下鑽井`
+        ],
+        answer: [3],
+        exp: `鑽井只能取得地下最表層（約十餘公里）的岩心樣本，無法像 X 光一樣透視整個地球深部；能透視地球內部的類比應為地震波震測（聽診器或斷層掃描）。`
+      },
+      {
+        id: 8,
+        unit: `4-1`,
+        unitLabel: `4-1 低速帶與莫氏面`,
+        type: `single`,
+        stem: `有關地下 100–200 公里處「低速帶」與「莫氏不連續面」的敘述，何者正確？`,
+        options: [
+          `低速帶深度在大陸地區與海洋地區完全相同`,
+          `與 S 波相反，P 波波速在低速帶內不減反增`,
+          `已變慢的 S 波波速，大致在地下 225 公里深處又開始增大`,
+          `莫氏不連續面是因下方岩漿密集噴發而被發現`
+        ],
+        answer: [2],
+        exp: `在軟流圈低速帶（100–200 km）中，P 波與 S 波波速皆會下降，且在海洋地區較淺、大陸地區較深；約至 225 km 以下因高壓效應增強，S 波波速再次開始回升。莫氏不連續面是因地函波速顯著高於地殼而發生折射反射所發現。`
+      },
+      {
+        id: 9,
+        unit: `4-1`,
+        unitLabel: `4-1 地殼比較 (應選3項)`,
+        type: `multi`,
+        requiredCount: 3,
+        stem: `【多選題｜應選 3 項】有關「大陸地殼」與「海洋地殼」的比較，下列敘述哪些正確？`,
+        options: [
+          `前者組成岩石多為安山岩`,
+          `後者組成岩石多為玄武岩`,
+          `前者在整個地殼的體積含量較大`,
+          `前者的岩石平均密度較大`,
+          `前者的平均厚度較厚`
+        ],
+        answer: [1, 2, 4],
+        exp: `大陸地殼主要由花岡岩質岩石組成（A 錯），平均厚度約 35 km（E 對），體積佔地殼含量較大（C 對），密度約 2.7 g/cm³ 小於海洋地殼的 3.0 g/cm³（D 錯）；海洋地殼主要由玄武岩質岩石組成（B 對）。故應選 B、C、E。`
+      },
+      {
+        id: 10,
+        unit: `4-2`,
+        unitLabel: `4-2 大陸漂移`,
+        type: `single`,
+        stem: `下列何者「不是」韋格納在 1915 年提出盤古大陸漂移的證據之一？`,
+        options: [
+          `中龍、舌羊齒等化石於各大陸間呈連續帶狀分布`,
+          `非洲西岸與南美洲東岸的海岸線形狀高度吻合`,
+          `古冰河侵蝕痕跡與岩層於大陸間呈連續分布`,
+          `中洋脊兩側的海洋地磁反轉紀錄呈對稱分布`
+        ],
+        answer: [3],
+        exp: `韋格納主要依據海岸線吻合、古生物化石、古氣候冰河痕跡與地質構造四項證據。「中洋脊兩側地磁反轉對稱紀錄」是 1960 年代支持「海底擴張說」的關鍵證據。`
+      },
+      {
+        id: 11,
+        unit: `4-2`,
+        unitLabel: `4-2 學說演進`,
+        type: `single`,
+        stem: `韋格納提出的大陸漂移說在當時未被地質學界普遍接受，最主要的原因為何？`,
+        options: [
+          `當時尚未發現任何陸相生物化石`,
+          `大陸漂移的動力來源無法說服當時的學者`,
+          `南美洲與非洲的海岸線完全無法拼合`,
+          `當時已有衛星 GPS 測量證明大陸靜止不動`
+        ],
+        answer: [1],
+        exp: `韋格納認為大陸是在海床上受地球自轉與日、月引力作用而漂移，但物理學家計算後發現此力量遠不足以推動大陸切過堅硬的海洋地殼，動力機制不足使該學說曾沉寂數十年。`
+      },
+      {
+        id: 12,
+        unit: `4-2`,
+        unitLabel: `4-2 海底擴張`,
+        type: `single`,
+        stem: `下列哪一項證據最能直接支持 1960 年代提出的海底擴張學說？`,
+        options: [
+          `南美洲與非洲陸相地層出現相同的中龍化石`,
+          `大西洋兩岸的古老造山帶岩層相連`,
+          `中洋脊兩側海洋地殼年齡與古地磁異常條帶呈對稱分布`,
+          `全球大陸表面皆能找到兩億年前的冰川刮痕`
+        ],
+        answer: [2],
+        exp: `中洋脊兩側岩石越靠近脊軸越年輕、向外對稱變老，且記錄著對稱的正反向地磁條帶，直接證實新海洋地殼不斷從中洋脊生成並向兩側擴張。`
+      },
+      {
+        id: 13,
+        unit: `4-2`,
+        unitLabel: `4-2 板塊概念`,
+        type: `single`,
+        stem: `關於現代「板塊構造學說」的敘述，下列何者「有誤」？`,
+        options: [
+          `板塊僅由海洋地殼組成，不包含大陸地殼`,
+          `板塊漂浮在軟流圈上，因地函熱對流而產生水平運動`,
+          `板塊邊界因不同型態的相對運動，常有地震產生`,
+          `根據全球地震帶分布大致可劃分出各個板塊邊界`
+        ],
+        answer: [0],
+        exp: `板塊即「岩石圈」，同時包含上方的地殼（可同時含有大陸地殼與海洋地殼，例如歐亞板塊、美洲板塊）以及最上部堅硬地函，因此 (A) 敘述有誤。`
+      },
+      {
+        id: 14,
+        unit: `4-2`,
+        unitLabel: `4-2 海底地形`,
+        type: `single`,
+        stem: `科學頻道介紹大西洋中央有一條綿延數千公里的海底山脈（中洋脊）。在此海底山脈附近最可能發現下列何種地質現象？`,
+        options: [
+          `深海海溝與深源地震活動`,
+          `活躍的板塊擠壓造山運動`,
+          `地函熱對流上升帶來的岩漿湧出`,
+          `地球上年齡最古老的海洋地殼`
+        ],
+        answer: [2],
+        exp: `大西洋海底山脈即為「中洋脊」，屬於張裂性板塊邊界，地函熱對流上升使玄武岩質岩漿湧出冷卻形成地球上最年輕的海洋地殼，僅有淺源地震。`
+      },
+      {
+        id: 15,
+        unit: `4-3`,
+        unitLabel: `4-3 板塊邊界`,
+        type: `single`,
+        stem: `下列何種地質構造或地形屬於板塊構造學說中「板塊聚合」的產物？`,
+        options: [
+          `東非大裂谷`,
+          `大西洋中洋脊`,
+          `錯斷中洋脊的轉形斷層`,
+          `太平洋西岸的深海海溝`
+        ],
+        answer: [3],
+        exp: `大裂谷與中洋脊皆屬於「張裂性邊界」；轉形斷層屬於「錯動性邊界」；海溝則是海洋板塊相互擠壓並隱沒下沉所形成的「聚合性邊界」地形。`
+      },
+      {
+        id: 16,
+        unit: `4-3`,
+        unitLabel: `4-3 邊界比較`,
+        type: `single`,
+        stem: `阿寶想在展覽中尋找「平移斷層、正斷層、逆斷層」與板塊邊界活動類型的對照資料，下列配對何者完全正確？`,
+        options: [
+          `張裂性邊界：正斷層、僅淺源地震`,
+          `聚合性邊界：正斷層、僅深源地震`,
+          `錯動性邊界：逆斷層、淺中深源地震都有`,
+          `聚合性邊界：平移斷層、少有火山活動`
+        ],
+        answer: [0],
+        exp: `張裂性邊界受張力形成「正斷層」且僅有淺源地震；聚合性邊界受壓力形成「逆斷層」，淺、中、深源地震皆有；錯動性邊界形成「平移斷層」，僅有淺源地震。`
+      },
+      {
+        id: 17,
+        unit: `4-3`,
+        unitLabel: `4-3 臺灣 GPS 觀測 (應選2項)`,
+        type: `multi`,
+        requiredCount: 2,
+        stem: `【多選題｜應選 2 項】根據臺灣各地 GPS 測站相對於澎湖（S01R）的移動速度矢量觀測，下列敘述哪些正確？`,
+        options: [
+          `東部測站普遍呈現向西北方大陸靠近的趨勢，反映菲律賓海板塊約以每年 8 cm 碰撞歐亞板塊`,
+          `花東縱谷東西兩側測站距離不斷拉大，顯示縱谷以伸張變形為主`,
+          `花東縱谷附近東西兩側測站距離減小，顯示縱谷斷層以壓縮變形為主`,
+          `臺灣全島地殼變形速率均勻一致，東部與西部幾乎無差異`,
+          `臺灣本島完全位於錯動性板塊邊界上，沒有聚合運動`
+        ],
+        answer: [0, 2],
+        exp: `菲律賓海板塊以每年約 8 公分向西北擠壓歐亞板塊，兩板塊以花東縱谷為主要聚合邊界。縱谷東側測站向西北移動速率大於西側，使兩側距離不斷縮短，呈現明顯的「壓縮變形」（A、C 正確）；西部受應力較小而變形較緩和，各地並非均勻一致。`
+      },
+      {
+        id: 18,
+        unit: `4-3`,
+        unitLabel: `4-3 臺灣隱沒構造`,
+        type: `single`,
+        stem: `關於臺灣附近板塊隱沒方向與對應地質構造的敘述，下列何者正確？`,
+        options: [
+          `臺灣北部外海為歐亞板塊向東隱沒於菲律賓海板塊之下`,
+          `臺灣南部外海為歐亞板塊向東隱沒於菲律賓海板塊之下，形成馬尼拉海溝與呂宋島弧`,
+          `中央山脈屬於菲律賓海板塊，海岸山脈屬於歐亞板塊`,
+          `大屯火山群的形成與南部馬尼拉海溝的隱沒作用直接相關`
+        ],
+        answer: [1],
+        exp: `臺灣北部是菲律賓海板塊向北隱沒於歐亞板塊之下（琉球海溝、大屯火山群）；南部則是歐亞板塊向東隱沒於菲律賓海板塊之下（馬尼拉海溝、呂宋島弧與海岸山脈）；中央山脈則屬歐亞板塊。`
+      },
+      {
+        id: 19,
+        unit: `reading`,
+        unitLabel: `素養閱讀 · 地磁定年`,
+        type: `single`,
+        stem: `科學家指出地球磁場存在需具足南北軸狀磁場、螺旋狀磁場、自轉與液態核運動四要素。臺大地質系團隊於貴州三星洞採集含磁鐵礦石筍，採用「鈾釷定年技術」重建 10 萬年前、具百年解析度的地磁反轉紀錄，推翻過去認為反轉需數萬年的認知。為達成此年代尺度與百年解析度，團隊最可能參考下列哪一個放射性同位素資料？`,
+        options: [
+          `鈾-238（半衰期約 45 億年）`,
+          `釷-234（半衰期約 24 天）`,
+          `釷-230（半衰期約 7 萬 5 千年）`,
+          `釷-232（半衰期約 140 億年）`
+        ],
+        answer: [2],
+        exp: `放射性定年所選用的同位素半衰期必須與樣本年齡處於相近數量級。石筍記錄距今約 10 萬年前的地磁事件，半衰期 7 萬 5 千年的「釷-230」最符合該時間尺度；45 億年與 140 億年過長，24 天則過短而早已衰變殆盡。`
+      },
+      {
+        id: 20,
+        unit: `reading`,
+        unitLabel: `素養閱讀 · 火山氣候`,
+        type: `single`,
+        stem: `1815 年印尼坦博拉火山大爆發，導致 1816 年北半球出現「無夏之年」（平均氣溫下降近 2 °C）。根據課程閱讀資料，造成半個地球之外的北大西洋兩岸氣溫驟降的最關鍵機制為何？`,
+        options: [
+          `火山爆發消耗了全球大氣中大量的氧氣與熱能`,
+          `大量熔岩流入大海造成全球洋流瞬間停止`,
+          `大量二氧化硫噴至平流層轉化為硫酸微滴並隨氣流擴散，將陽光反射回太空`,
+          `地磁極因強烈火山地震發生快速反轉而阻斷太陽輻射`
+        ],
+        answer: [2],
+        exp: `坦博拉火山將五千多萬公噸的二氧化硫噴入 30 公里高空的平流層，轉化為懸浮硫酸氣膠微滴並在一年內覆蓋全球，大量把太陽輻射反射回太空，使北半球均溫下降近 2 °C。`
+      }
+    ];
+
+    /* ============================================================
+       APP STATE (Persisted via window.notebookAppApi)
+       ============================================================ */
+    let appState = {
+      activeNode: `root`,
+      masteredNodes: [],
+      quizAnswers: {} // { qId: { selected: number[], submitted: boolean } }
+    };
+
+    /* ============================================================
+       MIND MAP INTERACTIONS
+       ============================================================ */
+    function selectMindNode(nodeId) {
+      const data = mindMapNodes[nodeId];
+      if (!data) return;
+      appState.activeNode = nodeId;
+
+      const insTag = document.getElementById(`mm-ins-tag`);
+      const insCode = document.getElementById(`mm-ins-code`);
+      const insTitle = document.getElementById(`mm-ins-title`);
+      const insSum = document.getElementById(`mm-ins-summary`);
+      const insTip = document.getElementById(`mm-ins-tip`);
+      const insLink = document.getElementById(`mm-ins-link`);
+      const masterBtn = document.getElementById(`mm-ins-master-btn`);
+
+      if (insTag) insTag.textContent = data.tag;
+      if (insCode) insCode.textContent = data.code;
+      if (insTitle) insTitle.textContent = data.title;
+      if (insSum) insSum.textContent = data.summary;
+      if (insTip) insTip.textContent = data.tip;
+      if (insLink) insLink.setAttribute(`href`, data.link);
+
+      if (masterBtn) {
+        if (!data.trackable) {
+          masterBtn.style.display = `none`;
+        } else {
+          masterBtn.style.display = `inline-flex`;
+          const isMastered = appState.masteredNodes.indexOf(nodeId) !== -1;
+          masterBtn.textContent = isMastered ? `已掌握（點擊取消）` : `標記為已掌握`;
+          masterBtn.setAttribute(`aria-pressed`, isMastered ? `true` : `false`);
+        }
+      }
+
+      const nodes = document.querySelectorAll(`.mm-node`);
+      nodes.forEach(function (el) {
+        const rect = el.querySelector(`rect`);
+        if (!rect) return;
+        if (el.getAttribute(`data-id`) === nodeId) {
+          rect.setAttribute(`stroke-width`, `3`);
+        } else {
+          const isBranch = [`root`, `b1`, `b2`, `b3`, `b4`].indexOf(el.getAttribute(`data-id`)) !== -1;
+          rect.setAttribute(`stroke-width`, isBranch ? `2` : `1.5`);
+        }
+      });
+
+      saveAppState();
+    }
+
+    function handleMindKey(event, nodeId) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectMindNode(nodeId);
+      }
+    }
+
+    function filterMindMap(branchKey) {
+      const btnIds = [`all`, `b1`, `b2`, `b3`, `b4`];
+      btnIds.forEach(function (key) {
+        const btn = document.getElementById(`mm-filter-` + key);
+        if (btn) btn.setAttribute(`aria-pressed`, key === branchKey ? `true` : `false`);
+      });
+
+      const nodes = document.querySelectorAll(`.mm-node`);
+      nodes.forEach(function (el) {
+        const b = el.getAttribute(`data-branch`);
+        if (branchKey === `all` || b === `all` || b === branchKey) {
+          el.classList.remove(`dimmed`);
+        } else {
+          el.classList.add(`dimmed`);
+        }
+      });
+
+      const links = document.querySelectorAll(`.mm-link`);
+      links.forEach(function (el) {
+        const b = el.getAttribute(`data-branch`);
+        if (branchKey === `all` || b === branchKey) {
+          el.classList.remove(`dimmed`);
+        } else {
+          el.classList.add(`dimmed`);
+        }
+      });
+
+      if (branchKey !== `all` && mindMapNodes[branchKey]) {
+        selectMindNode(branchKey);
+      }
+    }
+
+    function toggleMindMastery() {
+      const id = appState.activeNode;
+      if (!mindMapNodes[id] || !mindMapNodes[id].trackable) return;
+      const idx = appState.masteredNodes.indexOf(id);
+      if (idx === -1) {
+        appState.masteredNodes.push(id);
+      } else {
+        appState.masteredNodes.splice(idx, 1);
+      }
+      updateMasteryUI();
+      selectMindNode(id);
+    }
+
+    function updateMasteryUI() {
+      const badge = document.getElementById(`mm-mastery-badge`);
+      if (badge) {
+        badge.textContent = `已掌握：` + appState.masteredNodes.length + ` / 12 節點`;
+      }
+      const nodes = document.querySelectorAll(`.mm-node`);
+      nodes.forEach(function (el) {
+        const id = el.getAttribute(`data-id`);
+        const rect = el.querySelector(`rect`);
+        if (!rect || !mindMapNodes[id] || !mindMapNodes[id].trackable) return;
+        if (appState.masteredNodes.indexOf(id) !== -1) {
+          rect.setAttribute(`fill`, `var(--positive-soft)`);
+        } else {
+          rect.setAttribute(`fill`, `var(--surface-container-low)`);
+        }
+      });
+    }
+
+    /* ============================================================
+       INTERACTIVE 4-1A: SEISMIC DEPTH EXPLORER
+       ============================================================ */
+    function interpolateVelocity(depth) {
+      // Piece-wise realistic PREM-like values for P and S waves
+      const d = Number(depth);
+      if (d <= 35) {
+        return { vp: 6.2 + (d / 35) * 0.7, vs: 3.5 + (d / 35) * 0.4, chem: `地殼（花岡岩／玄武岩質）`, mech: `岩石圈（堅硬固態）` };
+      } else if (d < 100) {
+        return { vp: 8.0 + ((d - 35) / 65) * 0.2, vs: 4.5 - ((d - 35) / 65) * 0.1, chem: `最上部地函（橄欖岩質）`, mech: `岩石圈（堅硬固態）` };
+      } else if (d <= 225) {
+        const dip = Math.sin(((d - 100) / 125) * Math.PI);
+        return { vp: 8.1 - dip * 0.35, vs: 4.4 - dip * 0.38, chem: `上部地函（橄欖岩質）`, mech: `軟流圈低速帶（部分熔融固態）` };
+      } else if (d < 670) {
+        return { vp: 8.3 + ((d - 225) / 445) * 2.0, vs: 4.5 + ((d - 225) / 445) * 1.2, chem: `上部地函過渡帶（橄欖岩質）`, mech: `上部地函（高壓固態）` };
+      } else if (d < 2900) {
+        return { vp: 10.7 + ((d - 670) / 2230) * 3.0, vs: 6.0 + ((d - 670) / 2230) * 1.3, chem: `下部地函（橄欖岩質）`, mech: `中層圈（高壓固態）` };
+      } else if (d < 5150) {
+        return { vp: 8.0 + ((d - 2900) / 2250) * 2.3, vs: 0, chem: `外地核（鐵、鎳金屬）`, mech: `液態外地核（S 波消失）` };
+      } else {
+        return { vp: 11.1 + ((d - 5150) / 1220) * 0.2, vs: 3.5 + ((d - 5150) / 1220) * 0.1, chem: `內地核（鐵、鎳金屬）`, mech: `固態內地核（極高壓凝固）` };
+      }
+    }
+
+    function setSeismicDepth(val) {
+      const slider = document.getElementById(`depth-slider`);
+      if (slider) slider.value = val;
+      updateSeismicDepth(val);
+    }
+
+    function updateSeismicDepth(val) {
+      const d = Math.max(0, Math.min(6370, Number(val)));
+      const info = interpolateVelocity(d);
+
+      const lbl = document.getElementById(`depth-val-label`);
+      const telChem = document.getElementById(`tel-chem`);
+      const telMech = document.getElementById(`tel-mech`);
+      const telVp = document.getElementById(`tel-vp`);
+      const telVs = document.getElementById(`tel-vs`);
+
+      if (lbl) lbl.textContent = d.toLocaleString() + ` km`;
+      if (telChem) telChem.textContent = info.chem;
+      if (telMech) telMech.textContent = info.mech;
+      if (telVp) telVp.textContent = `~` + info.vp.toFixed(1) + ` km/s`;
+      if (telVs) {
+        telVs.textContent = info.vs === 0 ? `0.0 km/s（液態無法傳遞）` : `~` + info.vs.toFixed(1) + ` km/s`;
+      }
+
+      // Move cursor on velocity chart: x in [55, 405], y = 200 - v*(170/15)
+      const xPos = 55 + (d / 6370) * 350;
+      const yp = 200 - info.vp * (170 / 15);
+      const ys = 200 - info.vs * (170 / 15);
+
+      const cursor = document.getElementById(`seismic-cursor`);
+      const dotP = document.getElementById(`seismic-dot-p`);
+      const dotS = document.getElementById(`seismic-dot-s`);
+      const ring = document.getElementById(`earth-depth-ring`);
+
+      if (cursor) { cursor.setAttribute(`x1`, xPos.toFixed(1)); cursor.setAttribute(`x2`, xPos.toFixed(1)); }
+      if (dotP) { dotP.setAttribute(`cx`, xPos.toFixed(1)); dotP.setAttribute(`cy`, yp.toFixed(1)); }
+      if (dotS) { dotS.setAttribute(`cx`, xPos.toFixed(1)); dotS.setAttribute(`cy`, ys.toFixed(1)); }
+      if (ring) {
+        const r = Math.max(2, 142 * (1 - d / 6370));
+        ring.setAttribute(`r`, r.toFixed(1));
+      }
+    }
+
+    /* ============================================================
+       INTERACTIVE 4-2A: SEAFLOOR SPREADING SIMULATOR
+       ============================================================ */
+    function updateSpreading(millionYears) {
+      const age = Number(millionYears);
+      const label = document.getElementById(`spread-age-label`);
+      if (label) label.textContent = age + ` 百萬年`;
+
+      const group = document.getElementById(`crust-stripes-group`);
+      if (!group) return;
+
+      const bands = age / 4; // 1 to 5 pairs
+      const halfSpan = 180;
+      const bandWidth = halfSpan / 5;
+      let html = ``;
+
+      for (let i = 0; i < bands; i++) {
+        const isNormal = i % 2 === 0;
+        const fill = isNormal ? `var(--data-1)` : `var(--data-2)`;
+        const xLeft = 230 - (i + 1) * bandWidth;
+        const xRight = 230 + i * bandWidth;
+        const ageNum = (i + 1) * 4;
+
+        html += `<rect x="${xLeft}" y="92" width="${bandWidth}" height="34" fill="${fill}" stroke="var(--background)" stroke-width="1"/>`;
+        html += `<rect x="${xRight}" y="92" width="${bandWidth}" height="34" fill="${fill}" stroke="var(--background)" stroke-width="1"/>`;
+        html += `<text x="${xLeft + bandWidth / 2}" y="113" text-anchor="middle" font-size="10" font-family="var(--font-label)" font-weight="700" fill="var(--on-primary)">${ageNum} Ma</text>`;
+        html += `<text x="${xRight + bandWidth / 2}" y="113" text-anchor="middle" font-size="10" font-family="var(--font-label)" font-weight="700" fill="var(--on-primary)">${ageNum} Ma</text>`;
+      }
+      group.innerHTML = html;
+    }
+
+    /* ============================================================
+       INTERACTIVE 4-2B: PANGAEA EVIDENCE SWITCHER
+       ============================================================ */
+    function setPangaeaMode(mode) {
+      const fBtn = document.getElementById(`pg-btn-fossil`);
+      const gBtn = document.getElementById(`pg-btn-glacial`);
+      const fLayer = document.getElementById(`pg-fossil-layer`);
+      const gLayer = document.getElementById(`pg-glacial-layer`);
+      const caption = document.getElementById(`pg-caption`);
+
+      if (fBtn) fBtn.setAttribute(`aria-pressed`, mode === `fossil` ? `true` : `false`);
+      if (gBtn) gBtn.setAttribute(`aria-pressed`, mode === `glacial` ? `true` : `false`);
+      if (fLayer) fLayer.style.display = mode === `fossil` ? `block` : `none`;
+      if (gLayer) gLayer.style.display = mode === `glacial` ? `block` : `none`;
+
+      if (caption) {
+        caption.innerHTML = mode === `fossil`
+          ? `<strong>古生物化石證據：</strong>中龍、舌羊齒等陸生生物無法橫渡大洋，但將各大陸拼合為盤古大陸後，化石分布帶能完美相連。`
+          : `<strong>古氣候與冰川證據：</strong>現今位於熱帶與溫帶的印度、非洲與南美洲皆發現 2 億多年前冰川擦痕，拼合後恰好由南極向低緯度輻射。`;
+      }
+    }
+
+    /* ============================================================
+       INTERACTIVE 4-3A: PLATE BOUNDARY DIAGRAMS
+       ============================================================ */
+    function setBoundaryMode(mode) {
+      const btns = [`div`, `con`, `tra`];
+      btns.forEach(function (k) {
+        const b = document.getElementById(`pb-btn-` + k);
+        if (b) b.setAttribute(`aria-pressed`, k === mode ? `true` : `false`);
+      });
+
+      const svg = document.getElementById(`pb-svg`);
+      const desc = document.getElementById(`pb-desc`);
+      if (!svg || !desc) return;
+
+      if (mode === `div`) {
+        svg.innerHTML = `
+          <rect x="0" y="0" width="460" height="75" fill="var(--secondary-soft)"/>
+          <path d="M20,95 L195,95 L230,72 L265,95 L440,95 L440,145 L20,145 Z" fill="var(--crust-ocean)" stroke="var(--outline)" stroke-width="1.2"/>
+          <rect x="20" y="145" width="420" height="70" fill="var(--surface-container)"/>
+          <path d="M230,210 L230,85" stroke="var(--data-4)" stroke-width="4"/>
+          <polygon points="230,73 222,90 238,90" fill="var(--data-4)"/>
+          <path d="M165,118 L105,118" stroke="var(--on-primary)" stroke-width="2.5"/>
+          <polygon points="97,118 109,112 109,124" fill="var(--on-primary)"/>
+          <path d="M295,118 L355,118" stroke="var(--on-primary)" stroke-width="2.5"/>
+          <polygon points="363,118 351,112 351,124" fill="var(--on-primary)"/>
+          <circle cx="215" cy="96" r="4" fill="var(--primary-container)" stroke="var(--outline)"/>
+          <circle cx="246" cy="102" r="4" fill="var(--primary-container)" stroke="var(--outline)"/>
+          <text x="230" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--secondary)">中洋脊（正斷層張裂，僅淺源地震）</text>
+        `;
+        desc.innerHTML = `<strong>張裂性邊界特徵：</strong>受張力作用形成<strong>正斷層</strong>，地函熱對流上升湧出玄武岩質岩漿，主要地形為中洋脊或大裂谷，僅產生<strong>淺源地震</strong>。`;
+      } else if (mode === `con`) {
+        svg.innerHTML = `
+          <rect x="0" y="0" width="240" height="78" fill="var(--secondary-soft)"/>
+          <path d="M20,92 L175,92 L220,122 L330,212 L270,212 L185,140 L20,140 Z" fill="var(--crust-ocean)" stroke="var(--outline)" stroke-width="1.2"/>
+          <path d="M205,105 L245,62 L440,62 L440,145 L245,145 Z" fill="var(--crust-cont)" stroke="var(--outline)" stroke-width="1.2"/>
+          <polygon points="300,62 315,34 330,62" fill="var(--data-4)" stroke="var(--outline)" stroke-width="1"/>
+          <path d="M295,170 L315,62" stroke="var(--data-4)" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <path d="M85,114 L150,114" stroke="var(--on-primary)" stroke-width="2.5"/>
+          <polygon points="158,114 146,108 146,120" fill="var(--on-primary)"/>
+          <path d="M385,105 L325,105" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <polygon points="317,105 329,99 329,111" fill="var(--on-surface)"/>
+          <circle cx="205" cy="112" r="4" fill="var(--primary-container)" stroke="var(--outline)"/>
+          <circle cx="242" cy="142" r="4" fill="var(--data-2)" stroke="var(--outline)"/>
+          <circle cx="288" cy="182" r="4.5" fill="var(--data-4)" stroke="var(--outline)"/>
+          <text x="195" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">海溝（隱沒帶）</text>
+          <text x="350" y="34" font-size="10.5" font-weight="700" fill="var(--data-4)">火山島弧</text>
+        `;
+        desc.innerHTML = `<strong>聚合性邊界特徵：</strong>受壓力擠壓形成<strong>逆斷層</strong>，海洋板塊隱沒形成海溝與火山島弧（或陸陸碰撞成褶皺山脈），<strong>淺、中、深源地震皆有</strong>。`;
+      } else {
+        svg.innerHTML = `
+          <rect x="35" y="38" width="190" height="145" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"/>
+          <rect x="235" y="38" width="190" height="145" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="230" y1="22" x2="230" y2="202" stroke="var(--error)" stroke-width="3.5" stroke-dasharray="6 3"/>
+          <path d="M185,150 L185,72" stroke="var(--data-1)" stroke-width="3"/>
+          <polygon points="185,62 178,76 192,76" fill="var(--data-1)"/>
+          <path d="M275,72 L275,150" stroke="var(--data-3)" stroke-width="3"/>
+          <polygon points="275,160 268,146 282,146" fill="var(--data-3)"/>
+          <circle cx="230" cy="88" r="4.5" fill="var(--primary-container)" stroke="var(--outline)"/>
+          <circle cx="230" cy="134" r="4.5" fill="var(--primary-container)" stroke="var(--outline)"/>
+          <text x="230" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)">水平俯視圖：平移斷層／轉形斷層（僅淺源地震，少火山）</text>
+        `;
+        desc.innerHTML = `<strong>錯動性邊界特徵：</strong>兩板塊沿邊界水平錯移，形成<strong>平移斷層</strong>（如錯斷中洋脊的轉形斷層），僅產生<strong>淺源地震</strong>且少有火山活動。`;
+      }
+    }
+
+    /* ============================================================
+       INTERACTIVE 4-3B: TAIWAN TECTONICS ZONE
+       ============================================================ */
+    function selectTaiwanZone(zone) {
+      const btns = [`valley`, `north`, `south`];
+      btns.forEach(function (k) {
+        const b = document.getElementById(`tw-btn-` + k);
+        if (b) b.setAttribute(`aria-pressed`, k === zone ? `true` : `false`);
+      });
+
+      const desc = document.getElementById(`tw-desc`);
+      const vEl = document.getElementById(`tw-hl-valley`);
+      const nEl = document.getElementById(`tw-hl-north`);
+      const sEl = document.getElementById(`tw-hl-south`);
+
+      if (vEl) vEl.setAttribute(`stroke-width`, zone === `valley` ? `5.5` : `2.5`);
+      if (nEl) nEl.setAttribute(`stroke-width`, zone === `north` ? `5.5` : `2.5`);
+      if (sEl) sEl.setAttribute(`stroke-width`, zone === `south` ? `5.5` : `2.5`);
+
+      if (!desc) return;
+      if (zone === `valley`) {
+        desc.innerHTML = `<strong>花東縱谷（主碰撞帶）：</strong>歐亞板塊與菲律賓海板塊的陸上交界線。西側中央山脈屬歐亞板塊，東側海岸山脈屬菲律賓海板塊，GPS 測站證實縱谷呈現強烈壓縮變形。`;
+      } else if (zone === `north`) {
+        desc.innerHTML = `<strong>北部外海（琉球隱沒帶）：</strong>菲律賓海板塊向北隱沒於歐亞板塊之下，形成琉球海溝與沖繩海槽擴張，並孕育大屯火山群與龜山島火山活動。`;
+      } else {
+        desc.innerHTML = `<strong>南部外海（馬尼拉隱沒帶）：</strong>隱沒方向反轉，改由歐亞板塊向東隱沒於菲律賓海板塊之下，形成馬尼拉海溝以及綠島、蘭嶼等呂宋島弧火山島。`;
+      }
+    }
+
+    /* ============================================================
+       CLASSIC EXAMPLES CHECKER (4-1, 4-2, 4-3)
+       ============================================================ */
+    function checkExample(exKey, chosenIdx, correctIdx) {
+      const container = document.getElementById(`ex-` + exKey + `-opts`);
+      const solBox = document.getElementById(`ex-` + exKey + `-sol`);
+      if (!container || !solBox) return;
+
+      const buttons = container.querySelectorAll(`button`);
+      buttons.forEach(function (btn, idx) {
+        btn.classList.remove(`opt-correct`, `opt-wrong`);
+        if (idx === correctIdx) {
+          btn.classList.add(`opt-correct`);
+        } else if (idx === chosenIdx) {
+          btn.classList.add(`opt-wrong`);
+        }
+      });
+      solBox.classList.add(`visible`);
+    }
+
+    /* ============================================================
+       20-QUESTION QUIZ ENGINE
+       ============================================================ */
+    const letters = [`A`, `B`, `C`, `D`, `E`];
+
+    function toggleQuizOption(qId, optIdx) {
+      const q = quizQuestions.find(function (item) { return item.id === qId; });
+      if (!q) return;
+
+      if (!appState.quizAnswers[qId]) {
+        appState.quizAnswers[qId] = { selected: [], submitted: false };
+      }
+      const entry = appState.quizAnswers[qId];
+
+      if (q.type === `single`) {
+        entry.selected = [optIdx];
+        entry.submitted = true;
+        saveAppState();
+        renderQuizList();
+      } else {
+        if (entry.submitted) return;
+        const pos = entry.selected.indexOf(optIdx);
+        if (pos === -1) {
+          entry.selected.push(optIdx);
+        } else {
+          entry.selected.splice(pos, 1);
+        }
+        entry.selected.sort(function (a, b) { return a - b; });
+        saveAppState();
+        renderQuizList();
+      }
+    }
+
+    function submitMultiQuestion(qId) {
+      const entry = appState.quizAnswers[qId];
+      const msgEl = document.getElementById(`qz-multi-msg-` + qId);
+      if (!entry || entry.selected.length === 0) {
+        if (msgEl) msgEl.textContent = `請至少勾選一個選項後再送出作答。`;
+        return;
+      }
+      entry.submitted = true;
+      saveAppState();
+      renderQuizList();
+    }
+
+    function isAnswerCorrect(q, entry) {
+      if (!entry || !entry.submitted) return false;
+      if (entry.selected.length !== q.answer.length) return false;
+      for (let i = 0; i < q.answer.length; i++) {
+        if (entry.selected[i] !== q.answer[i]) return false;
+      }
+      return true;
+    }
+
+    function updateQuizStats() {
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      quizQuestions.forEach(function (q) {
+        const entry = appState.quizAnswers[q.id];
+        if (entry && entry.submitted) {
+          answeredCount++;
+          if (isAnswerCorrect(q, entry)) correctCount++;
+        }
+      });
+
+      const progText = document.getElementById(`qz-progress-text`);
+      const progBar = document.getElementById(`qz-progress-bar`);
+      const accText = document.getElementById(`qz-accuracy-text`);
+      const accBar = document.getElementById(`qz-accuracy-bar`);
+      const scoreText = document.getElementById(`qz-score-text`);
+
+      const progPct = (answeredCount / quizQuestions.length) * 100;
+      const accPct = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+      if (progText) progText.textContent = answeredCount + ` / ` + quizQuestions.length + ` 題`;
+      if (progBar) progBar.style.width = progPct + `%`;
+      if (accText) accText.textContent = answeredCount > 0 ? accPct + `%` : `—`;
+      if (accBar) accBar.style.width = accPct + `%`;
+      if (scoreText) scoreText.textContent = correctCount + ` / ` + quizQuestions.length;
+    }
+
+    function renderQuizList() {
+      updateQuizStats();
+      const container = document.getElementById(`quiz-list-container`);
+      const topicEl = document.getElementById(`qz-topic-filter`);
+      const statusEl = document.getElementById(`qz-status-filter`);
+      if (!container) return;
+
+      const topicFilter = topicEl ? topicEl.value : `all`;
+      const statusFilter = statusEl ? statusEl.value : `all`;
+
+      const filtered = quizQuestions.filter(function (q) {
+        if (topicFilter !== `all` && q.unit !== topicFilter) return false;
+        const entry = appState.quizAnswers[q.id];
+        const submitted = Boolean(entry && entry.submitted);
+        if (statusFilter === `unanswered` && submitted) return false;
+        if (statusFilter === `wrong` && (!submitted || isAnswerCorrect(q, entry))) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="figure-card"><p style="margin:0;color:var(--on-surface-variant);">目前篩選條件下沒有符合的題目。請切換「單元篩選」或「作答狀態篩選」檢視其他試題。</p></div>`;
+        return;
+      }
+
+      let html = ``;
+      filtered.forEach(function (q) {
+        const entry = appState.quizAnswers[q.id] || { selected: [], submitted: false };
+        const submitted = entry.submitted;
+        const correct = isAnswerCorrect(q, entry);
+        let cardClass = `quiz-card`;
+        if (submitted) cardClass += correct ? ` answered-correct` : ` answered-wrong`;
+
+        html += `<article class="${cardClass}" id="quiz-q-${q.id}">`;
+        html += `<div class="quiz-meta-row">`;
+        html += `<div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">`;
+        html += `<span class="index-num">Q${String(q.id).padStart(2, `0`)}</span>`;
+        html += `<span class="tag tag-blue">${q.unitLabel}</span>`;
+        if (q.type === `multi`) html += `<span class="tag">多選題 · 應選 ${q.requiredCount} 項</span>`;
+        html += `</div>`;
+        if (submitted) {
+          html += correct
+            ? `<span class="tag tag-green">答對</span>`
+            : `<span class="tag" style="background:var(--error-soft);color:var(--error);">待複習</span>`;
+        }
+        html += `</div>`;
+
+        html += `<p class="quiz-stem">${q.stem}</p>`;
+        html += `<div class="quiz-options">`;
+
+        q.options.forEach(function (optText, idx) {
+          const isSelected = entry.selected.indexOf(idx) !== -1;
+          const isAns = q.answer.indexOf(idx) !== -1;
+          let cls = `q-opt`;
+          if (submitted) {
+            if (isAns) cls += ` is-correct`;
+            else if (isSelected && !isAns) cls += ` is-wrong`;
+          } else if (isSelected) {
+            cls += ` selected`;
+          }
+
+          html += `<button type="button" class="${cls}" ${submitted && q.type === `multi` ? `disabled` : ``} onclick="toggleQuizOption(${q.id}, ${idx})">`;
+          html += `<span class="q-opt-badge">${letters[idx]}</span>`;
+          html += `<span>${optText}</span>`;
+          html += `</button>`;
+        });
+
+        html += `</div>`;
+
+        if (q.type === `multi` && !submitted) {
+          html += `<div style="margin-top:var(--space-sm);display:flex;align-items:center;gap:var(--space-md);flex-wrap:wrap;">`;
+          html += `<button type="button" class="btn btn-primary" onclick="submitMultiQuestion(${q.id})">確認送出多選答案</button>`;
+          html += `<span id="qz-multi-msg-${q.id}" style="font-size:0.86rem;color:var(--error);font-weight:600;"></span>`;
+          html += `</div>`;
+        }
+
+        if (submitted) {
+          const ansLetters = q.answer.map(function (i) { return letters[i]; }).join(`、`);
+          html += `<div class="quiz-feedback ${correct ? `fb-correct` : `fb-wrong`}">`;
+          html += `<div style="font-weight:700;margin-bottom:0.25rem;color:${correct ? `var(--positive)` : `var(--error)`};">${correct ? `作答正確` : `作答有誤`}｜正確答案：(${ansLetters})</div>`;
+          html += `<div><strong>詳細解析：</strong>${q.exp}</div>`;
+          html += `</div>`;
+        }
+
+        html += `</article>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function handleQuizReset(btn) {
+      const msg = document.getElementById(`qz-status-msg`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = `再點一次確認重設`;
+        if (msg) msg.textContent = `請在確認清除全部 20 題作答紀錄時再次點擊按鈕。`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      btn.textContent = `重設全部作答`;
+      appState.quizAnswers = {};
+      if (msg) msg.textContent = `已重設全部 20 題作答紀錄。`;
+      saveAppState();
+      renderQuizList();
+    }
+
+    function exportQuizNotes() {
+      const msg = document.getElementById(`qz-status-msg`);
+      let lines = [
+        `高中地球科學｜第四章「固體地球」測驗筆記與詳解`,
+        `==================================================`,
+        ``
+      ];
+      let wrongCount = 0;
+
+      quizQuestions.forEach(function (q) {
+        const entry = appState.quizAnswers[q.id];
+        const submitted = Boolean(entry && entry.submitted);
+        const correct = isAnswerCorrect(q, entry);
+        const ansLetters = q.answer.map(function (i) { return letters[i]; }).join(`、`);
+        const userLetters = submitted ? entry.selected.map(function (i) { return letters[i]; }).join(`、`) : `未作答`;
+        const statusLabel = submitted ? (correct ? `[正確]` : `[錯題複習]`) : `[未作答]`;
+        if (submitted && !correct) wrongCount++;
+
+        lines.push(`Q${String(q.id).padStart(2, `0`)} ${statusLabel} (${q.unitLabel})`);
+        lines.push(`題目：${q.stem}`);
+        lines.push(`您的作答：${userLetters} ｜ 正確答案：(${ansLetters})`);
+        lines.push(`詳解：${q.exp}`);
+        lines.push(``);
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `solid_earth_ch04_notes.txt`
+        });
+        if (msg) msg.textContent = `已匯出 20 題完整筆記（含 ${wrongCount} 題錯題標記）。`;
+      } else {
+        if (msg) msg.textContent = `無法呼叫匯出介面，請確認執行環境。`;
+      }
+    }
+
+    /* ============================================================
+       PERSISTENCE & INITIALIZATION
+       ============================================================ */
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore persistence errors silently in non-host environments
+        }
+      }
+    }
+
+    async function initApp() {
+      // Restore saved progress
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.activeNode && mindMapNodes[saved.activeNode]) {
+              appState.activeNode = saved.activeNode;
+            }
+            if (Array.isArray(saved.masteredNodes)) {
+              appState.masteredNodes = saved.masteredNodes;
+            }
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+          }
+        } catch (err) {
+          // Default empty state
+        }
+      }
+
+      // Initialize all interactive views
+      updateMasteryUI();
+      selectMindNode(appState.activeNode);
+      updateSeismicDepth(150);
+      updateSpreading(16);
+      setPangaeaMode(`fossil`);
+      setBoundaryMode(`div`);
+      selectTaiwanZone(`valley`);
+      renderQuizList();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
