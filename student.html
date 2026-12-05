@@ -559,26 +559,26 @@
           </div>
         </a>
 
-        <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold">
-          <button onclick="goHomeSection('top')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-space-800 transition-colors">
+        <nav class="hidden lg:flex items-center gap-0.5 text-sm font-semibold">
+          <button onclick="goHomeSection('top')" class="whitespace-nowrap flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-space-800 transition-colors">
             <i data-lucide="home" class="w-4 h-4 text-physics-500"></i>首頁總覽
           </button>
-          <button onclick="goHomeSection('courses-section')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-space-800 transition-colors">
+          <button onclick="goHomeSection('courses-section')" class="whitespace-nowrap flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-space-800 transition-colors">
             <i data-lucide="book-open" class="w-4 h-4 text-physics-500"></i>課程教學
           </button>
-          <button onclick="goHomeSection('announcements-section')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-space-800 transition-colors">
+          <button onclick="goHomeSection('announcements-section')" class="whitespace-nowrap flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-space-800 transition-colors">
             <i data-lucide="megaphone" class="w-4 h-4 text-amber-500"></i>公佈欄
           </button>
-          <button onclick="goHomeSection('resources-section')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-space-800 transition-colors">
+          <button onclick="goHomeSection('resources-section')" class="whitespace-nowrap flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-space-800 transition-colors">
             <i data-lucide="compass" class="w-4 h-4 text-earth-500"></i>資源連結
           </button>
-          <button onclick="goHomeSection('guestbook-section')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-space-800 transition-colors">
+          <button onclick="goHomeSection('guestbook-section')" class="whitespace-nowrap flex items-center gap-1.5 px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-space-800 transition-colors">
             <i data-lucide="message-square-text" class="w-4 h-4 text-indigo-500"></i>提問留言板
           </button>
         </nav>
 
         <div class="flex items-center gap-2">
-          <div class="relative hidden xl:block w-52">
+          <div class="relative hidden 2xl:block w-52">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
             <input id="nav-search-input" type="text" oninput="handleSearchInput(this.value)" placeholder="搜尋單元或關鍵字..."
               class="w-full pl-9 pr-7 py-1.5 rounded-xl bg-slate-100 dark:bg-space-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-physics-500" />
@@ -587,13 +587,13 @@
             </button>
           </div>
 
-          <div title="全站累積訪客人次" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-space-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+          <div title="全站累積訪客人次" class="whitespace-nowrap hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-space-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
             <span class="w-2 h-2 rounded-full bg-earth-500 live-dot"></span>
             <span class="text-slate-500 dark:text-slate-400">訪客</span>
             <span class="visitor-count-display font-mono font-extrabold text-physics-600 dark:text-physics-400">---</span>
           </div>
 
-          <a href="index.html" title="返回分流首頁" class="px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-space-800 hover:border-physics-500 text-xs font-bold flex items-center gap-1 transition">
+          <a href="index.html" title="返回分流首頁" class="whitespace-nowrap px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-space-800 hover:border-physics-500 text-xs font-bold flex items-center gap-1 transition">
             <i data-lucide="log-out" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">分流頁</span>
           </a>
 
@@ -869,7 +869,8 @@
         return unitMatches.length > 0 ? { ...cat, units: unitMatches } : null;
       }).filter(Boolean);
 
-      const annCategories = ['全部', '課程通知', '學測資訊', '實驗提醒'];
+      const annCategories = ['全部'].concat(getAnnCategories());
+      if (!annCategories.includes(selectedAnnCategory)) selectedAnnCategory = '全部';
       const filteredAnnouncements = appData.announcements
         .filter(a => selectedAnnCategory === '全部' || a.category === selectedAnnCategory)
         .sort((a, b) => (a.pinned !== b.pinned ? (a.pinned ? -1 : 1) : new Date(b.date) - new Date(a.date)));
@@ -983,9 +984,9 @@
                 <h2 class="text-2xl sm:text-3xl font-extrabold">最新公佈欄</h2>
               </div>
               <div class="flex flex-wrap gap-1.5">
-                ${annCategories.map(c => `
-                  <button onclick="selectedAnnCategory='${c}'; renderHomePage(); lucide.createIcons();"
-                    class="px-3 py-1.5 rounded-xl text-xs font-bold ${selectedAnnCategory === c ? 'bg-amber-500 text-slate-950' : 'bg-slate-100 dark:bg-space-800 text-slate-600 dark:text-slate-300'}">${c}</button>
+                ${annCategories.map((c, ci) => `
+                  <button onclick="selectAnnCategory(${ci})"
+                    class="px-3 py-1.5 rounded-xl text-xs font-bold ${selectedAnnCategory === c ? 'bg-amber-500 text-slate-950' : 'bg-slate-100 dark:bg-space-800 text-slate-600 dark:text-slate-300'}">${escapeHTML(c)}</button>
                 `).join('')}
               </div>
             </div>
@@ -1115,6 +1116,21 @@
           </div>
         </section>
       `;
+    }
+
+
+    // ================= 公告分類（可由老師於教師頁增刪管理） =================
+    const DEFAULT_ANN_CATEGORIES = ['課程通知', '學測資訊', '實驗提醒'];
+    function getAnnCategories() {
+      const base = (Array.isArray(appData.annCategories) && appData.annCategories.length) ? appData.annCategories.slice() : DEFAULT_ANN_CATEGORIES.slice();
+      (appData.announcements || []).forEach(a => { if (a.category && !base.includes(a.category)) base.push(a.category); });
+      return base;
+    }
+    function selectAnnCategory(i) {
+      const list = ['全部'].concat(getAnnCategories());
+      selectedAnnCategory = list[i] || '全部';
+      renderHomePage();
+      if (window.lucide) lucide.createIcons();
     }
 
     function renderCategoryDetailPage(catId) {

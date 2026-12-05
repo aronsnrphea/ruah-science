@@ -709,6 +709,7 @@
     function renderDashboard() {
       const root = document.getElementById('teacher-root');
       const unapprovedCount = messages.filter(m => !m.approved).length;
+      const annCats = getAnnCategories();
 
       root.innerHTML = `
         <!-- 控制台一：訪客記錄器管理 + 留言板防攻擊開關 -->
@@ -850,6 +851,29 @@
             <h2 class="text-2xl font-extrabold">公佈欄管理</h2>
             <button onclick="openAnnModal(-1)" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">＋ 新增公告</button>
           </div>
+          <!-- 公告分類管理 -->
+          <div class="mb-6 p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-space-950 border border-slate-200 dark:border-slate-800">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-sm font-extrabold flex items-center gap-1.5"><i data-lucide="tags" class="w-4 h-4 text-amber-500"></i>公告分類管理</span>
+              <span class="text-xs text-slate-500">學生頁會依此順序顯示篩選按鈕；點分類名稱可改名，括號內為使用中的公告數</span>
+            </div>
+            <div class="flex flex-wrap gap-2 mb-3">
+              ${annCats.map((c, ci) => `
+                <span class="inline-flex items-center gap-0.5 pl-3 pr-1 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-sm font-bold">
+                  <button onclick="renameAnnCategory(${ci})" title="點擊修改分類名稱" class="hover:underline">${escapeHTML(c)}</button>
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400 ml-1 mr-1">(${appData.announcements.filter(a => a.category === c).length})</span>
+                  <button onclick="moveAnnCategory(${ci}, -1)" ${ci === 0 ? 'disabled' : ''} title="往前移" class="w-6 h-6 rounded-full text-[10px] text-slate-500 hover:bg-amber-500/25 disabled:opacity-30">◀</button>
+                  <button onclick="moveAnnCategory(${ci}, 1)" ${ci === annCats.length - 1 ? 'disabled' : ''} title="往後移" class="w-6 h-6 rounded-full text-[10px] text-slate-500 hover:bg-amber-500/25 disabled:opacity-30">▶</button>
+                  <button onclick="deleteAnnCategory(${ci})" title="刪除此分類" class="w-6 h-6 rounded-full text-rose-500 hover:bg-rose-500/20 font-bold">×</button>
+                </span>`).join('')}
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="ann-cat-input" maxlength="10" placeholder="輸入新分類名稱（10 字內），例如：校外活動"
+                onkeydown="if (event.key === 'Enter') { event.preventDefault(); addAnnCategory(); }"
+                class="flex-grow px-3.5 py-2.5 rounded-xl bg-white dark:bg-space-900 border border-slate-300 dark:border-slate-700 text-sm" />
+              <button onclick="addAnnCategory()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-sm font-bold shrink-0">＋ 新增分類</button>
+            </div>
+          </div>
           <div class="divide-y divide-slate-200 dark:divide-slate-800">
             ${appData.announcements.map((ann, idx) => `
               <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -961,15 +985,13 @@
 
     // 公告新增/編輯/刪除
     function openAnnModal(idx) {
-      const a = idx >= 0 ? appData.announcements[idx] : { id: 'ann-' + Date.now(), title: '', category: '課程通知', date: new Date().toISOString().slice(0,10), pinned: false, content: '' };
+      const a = idx >= 0 ? appData.announcements[idx] : { id: 'ann-' + Date.now(), title: '', category: getAnnCategories()[0], date: new Date().toISOString().slice(0,10), pinned: false, content: '' };
       openModal(idx >= 0 ? '編輯公告' : '新增公告', `
         <form onsubmit="saveAnn(event, ${idx})" class="space-y-3">
           <input id="f-a-title" required value="${escapeHTML(a.title)}" placeholder="公告標題" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-space-950 border border-slate-700 text-sm" />
           <div class="grid grid-cols-2 gap-3">
             <select id="f-a-cat" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-space-950 border border-slate-700 text-sm">
-              <option value="課程通知" ${a.category==='課程通知'?'selected':''}>課程通知</option>
-              <option value="學測資訊" ${a.category==='學測資訊'?'selected':''}>學測資訊</option>
-              <option value="實驗提醒" ${a.category==='實驗提醒'?'selected':''}>實驗提醒</option>
+              ${getAnnCategories().map(c => `<option value="${escapeHTML(c)}" ${a.category === c ? 'selected' : ''}>${escapeHTML(c)}</option>`).join('')}
             </select>
             <input id="f-a-date" type="date" value="${escapeHTML(a.date)}" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-space-950 border border-slate-700 text-sm" />
           </div>
@@ -992,6 +1014,64 @@
       if (idx >= 0) appData.announcements[idx] = obj;
       else appData.announcements.unshift(obj);
       closeModal(); renderDashboard(); await saveAllToCloud();
+    }
+
+    // ================= 公告分類（可由老師於教師頁增刪管理） =================
+    const DEFAULT_ANN_CATEGORIES = ['課程通知', '學測資訊', '實驗提醒'];
+    function getAnnCategories() {
+      const base = (Array.isArray(appData.annCategories) && appData.annCategories.length) ? appData.annCategories.slice() : DEFAULT_ANN_CATEGORIES.slice();
+      (appData.announcements || []).forEach(a => { if (a.category && !base.includes(a.category)) base.push(a.category); });
+      return base;
+    }
+    function cleanAnnCategoryName(raw) {
+      const name = String(raw || '').trim().replace(/\s+/g, ' ');
+      if (!name) { showToast('請輸入分類名稱', 'error'); return null; }
+      if (name.length > 10) { showToast('分類名稱請在 10 字以內', 'error'); return null; }
+      if (name === '全部') { showToast('「全部」為學生頁保留的篩選名稱，請換一個名稱', 'error'); return null; }
+      return name;
+    }
+    async function addAnnCategory() {
+      const input = document.getElementById('ann-cat-input');
+      const name = cleanAnnCategoryName(input.value);
+      if (!name) return;
+      const list = getAnnCategories();
+      if (list.includes(name)) { showToast(`分類「${name}」已存在`, 'error'); return; }
+      appData.annCategories = list.concat(name);
+      renderDashboard(); await saveAllToCloud();
+    }
+    async function renameAnnCategory(i) {
+      const list = getAnnCategories();
+      const oldName = list[i];
+      const input = prompt(`修改分類名稱（使用此分類的公告會一併更新）`, oldName);
+      if (input === null) return;
+      const name = cleanAnnCategoryName(input);
+      if (!name || name === oldName) return;
+      if (list.includes(name)) { showToast(`分類「${name}」已存在`, 'error'); return; }
+      list[i] = name;
+      appData.announcements.forEach(a => { if (a.category === oldName) a.category = name; });
+      appData.annCategories = list;
+      renderDashboard(); await saveAllToCloud();
+    }
+    async function moveAnnCategory(i, dir) {
+      const list = getAnnCategories(), to = i + dir;
+      if (to < 0 || to >= list.length) return;
+      [list[i], list[to]] = [list[to], list[i]];
+      appData.annCategories = list;
+      renderDashboard(); await saveAllToCloud();
+    }
+    async function deleteAnnCategory(i) {
+      const list = getAnnCategories();
+      if (list.length <= 1) { showToast('至少需保留一個公告分類', 'error'); return; }
+      const name = list[i];
+      const remaining = list.filter((_, k) => k !== i);
+      const used = appData.announcements.filter(a => a.category === name);
+      const msg = used.length
+        ? `有 ${used.length} 則公告使用「${name}」分類。\n刪除後，這些公告會改為「${remaining[0]}」分類。\n\n確定刪除嗎？`
+        : `確定刪除公告分類「${name}」嗎？`;
+      if (!confirm(msg)) return;
+      used.forEach(a => { a.category = remaining[0]; });
+      appData.annCategories = remaining;
+      renderDashboard(); await saveAllToCloud();
     }
     async function deleteAnn(idx) {
       if (!confirm('確定刪除此公告？')) return;
