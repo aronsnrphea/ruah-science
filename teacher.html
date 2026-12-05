@@ -10,6 +10,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="config.js"></script>
+  <script src="ruah-blocks.js?v=20261205"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -566,7 +567,7 @@
 
   <!-- 通用編輯 Modal -->
   <div id="edit-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white dark:bg-space-900 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl my-8">
+    <div class="bg-white dark:bg-space-900 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl my-8">
       <div class="flex items-center justify-between mb-5">
         <h3 id="modal-title" class="text-xl font-extrabold">編輯項目</h3>
         <button onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-space-800"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -574,6 +575,9 @@
       <div id="modal-body"></div>
     </div>
   </div>
+
+  <!-- 全螢幕區塊式講義編輯器 -->
+  <div id="unit-editor" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-100 dark:bg-space-950"></div>
 
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -631,11 +635,15 @@
         if (res.ok) {
           badge.textContent = '雲端已同步';
           showToast('變更已儲存並同步至學生主頁！', 'success');
-        } else {
-          showToast(res.error || '儲存失敗', 'error');
+          return true;
         }
+        badge.textContent = '尚未同步';
+        showToast(res.error || '儲存失敗', 'error');
+        return false;
       } catch (err) {
-        showToast('儲存時發生網路錯誤', 'error');
+        badge.textContent = '尚未同步';
+        showToast('儲存時發生網路錯誤，變更尚未同步到雲端', 'error');
+        return false;
       }
     }
 
@@ -804,24 +812,31 @@
                       <h3 class="text-xl font-extrabold">${escapeHTML(cat.title)}</h3>
                     </div>
                     <div class="flex gap-1.5 shrink-0">
-                      <button onclick="openCategoryModal(${cIdx})" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-space-800 text-xs font-bold">編輯</button>
-                      <button onclick="deleteCategory(${cIdx})" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-500 text-xs font-bold">刪除</button>
+                      <button onclick="moveCategory(${cIdx}, -1)" ${cIdx === 0 ? 'disabled' : ''} title="分類上移" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-space-800 text-xs font-bold disabled:opacity-30">▲</button>
+                      <button onclick="moveCategory(${cIdx}, 1)" ${cIdx === appData.categories.length - 1 ? 'disabled' : ''} title="分類下移" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-space-800 text-xs font-bold disabled:opacity-30">▼</button>
+                      <button onclick="openCategoryModal(${cIdx})" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-space-800 text-sm font-bold">編輯</button>
+                      <button onclick="deleteCategory(${cIdx})" class="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-500 text-sm font-bold">刪除</button>
                     </div>
                   </div>
                   <p class="text-xs text-slate-500 mb-4">${escapeHTML(cat.description)}</p>
                   <div class="space-y-2 mb-4">
                     ${cat.units.map((u, uIdx) => `
-                      <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-space-950 border border-slate-200 dark:border-slate-800">
-                        <span class="text-sm font-semibold truncate">${escapeHTML(u.title)}</span>
-                        <div class="flex gap-1.5 shrink-0">
-                          <button onclick="openUnitModal(${cIdx}, ${uIdx})" class="px-2.5 py-1 rounded-lg bg-physics-500/15 text-physics-500 text-xs font-bold">編輯講義</button>
-                          <button onclick="deleteUnit(${cIdx}, ${uIdx})" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-500 text-xs font-bold">刪</button>
+                      <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-space-950 border border-slate-200 dark:border-slate-800">
+                        <div class="min-w-0">
+                          <div class="text-sm font-bold truncate">${escapeHTML(u.title)}</div>
+                          <div class="text-[11px] text-slate-400">${RuahBlocks.getBlocks(u).length} 個內容區塊${Array.isArray(u.blocks) ? '' : '（舊版格式，編輯儲存後自動轉換）'}</div>
+                        </div>
+                        <div class="flex gap-1 shrink-0">
+                          <button onclick="moveUnit(${cIdx}, ${uIdx}, -1)" ${uIdx === 0 ? 'disabled' : ''} title="上移" class="w-8 h-8 rounded-lg bg-white dark:bg-space-900 border border-slate-200 dark:border-slate-700 text-xs font-bold disabled:opacity-30">▲</button>
+                          <button onclick="moveUnit(${cIdx}, ${uIdx}, 1)" ${uIdx === cat.units.length - 1 ? 'disabled' : ''} title="下移" class="w-8 h-8 rounded-lg bg-white dark:bg-space-900 border border-slate-200 dark:border-slate-700 text-xs font-bold disabled:opacity-30">▼</button>
+                          <button onclick="openUnitEditor(${cIdx}, ${uIdx})" class="px-3 py-1.5 rounded-lg bg-physics-600 hover:bg-physics-500 text-white text-sm font-bold">編輯講義</button>
+                          <button onclick="deleteUnit(${cIdx}, ${uIdx})" title="刪除單元" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-500 text-sm font-bold">刪</button>
                         </div>
                       </div>
                     `).join('')}
                   </div>
                 </div>
-                <button onclick="openUnitModal(${cIdx}, -1)" class="w-full py-2.5 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-physics-500 text-xs font-bold text-slate-500 hover:text-physics-500">
+                <button onclick="openUnitEditor(${cIdx}, -1)" class="w-full py-3 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-physics-500 text-xs font-bold text-slate-500 hover:text-physics-500">
                   ＋ 新增單元至「${escapeHTML(cat.title)}」
                 </button>
               </div>
@@ -916,42 +931,28 @@
       else appData.categories.push(obj);
       closeModal(); renderDashboard(); await saveAllToCloud();
     }
+    async function moveCategory(cIdx, dir) {
+      const to = cIdx + dir;
+      if (to < 0 || to >= appData.categories.length) return;
+      const [c] = appData.categories.splice(cIdx, 1);
+      appData.categories.splice(to, 0, c);
+      renderDashboard(); await saveAllToCloud();
+    }
+    async function moveUnit(cIdx, uIdx, dir) {
+      const units = appData.categories[cIdx].units;
+      const to = uIdx + dir;
+      if (to < 0 || to >= units.length) return;
+      const [u] = units.splice(uIdx, 1);
+      units.splice(to, 0, u);
+      renderDashboard(); await saveAllToCloud();
+    }
     async function deleteCategory(cIdx) {
       if (!confirm('確定刪除此分類及其下所有單元？')) return;
       appData.categories.splice(cIdx, 1);
       renderDashboard(); await saveAllToCloud();
     }
 
-    // 單元新增/編輯/刪除
-    function openUnitModal(cIdx, uIdx) {
-      const u = uIdx >= 0 ? appData.categories[cIdx].units[uIdx] : { id: 'u-' + Date.now(), title: '', summary: '', goals: [], formula: '', content: '', resources: [] };
-      openModal(uIdx >= 0 ? '編輯單元講義' : '新增單元講義', `
-        <form onsubmit="saveUnit(event, ${cIdx}, ${uIdx})" class="space-y-3">
-          <input id="f-u-title" required value="${escapeHTML(u.title)}" placeholder="單元標題" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-space-950 border border-slate-700 text-sm" />
-          <input id="f-u-summary" value="${escapeHTML(u.summary)}" placeholder="單元摘要" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-space-950 border border-slate-700 text-sm" />
-          <input id="f-u-formula" value="${escapeHTML(u.formula || '')}" placeholder="核心公式（選填）" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-space-950 border border-slate-700 text-sm font-mono" />
-          <textarea id="f-u-goals" rows="2" placeholder="學習目標（每行一項）" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-space-950 border border-slate-700 text-sm">${escapeHTML((u.goals || []).join('\n'))}</textarea>
-          <textarea id="f-u-content" rows="6" placeholder="講義內文（支援 HTML 標籤如 <h3>、<p>、<strong>）" class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-space-950 border border-slate-700 text-sm font-mono">${escapeHTML(u.content || '')}</textarea>
-          <button type="submit" class="w-full py-3 rounded-xl bg-physics-600 text-white font-bold text-sm">儲存並同步雲端</button>
-        </form>
-      `);
-    }
-    async function saveUnit(e, cIdx, uIdx) {
-      e.preventDefault();
-      const prev = uIdx >= 0 ? appData.categories[cIdx].units[uIdx] : { id: 'u-' + Date.now(), resources: [] };
-      const obj = {
-        id: prev.id,
-        title: document.getElementById('f-u-title').value.trim(),
-        summary: document.getElementById('f-u-summary').value.trim(),
-        formula: document.getElementById('f-u-formula').value.trim(),
-        goals: document.getElementById('f-u-goals').value.split('\n').map(s => s.trim()).filter(Boolean),
-        content: document.getElementById('f-u-content').value.trim(),
-        resources: prev.resources || []
-      };
-      if (uIdx >= 0) appData.categories[cIdx].units[uIdx] = obj;
-      else appData.categories[cIdx].units.push(obj);
-      closeModal(); renderDashboard(); await saveAllToCloud();
-    }
+    // 單元刪除與排序（編輯請見下方「全螢幕區塊式講義編輯器」）
     async function deleteUnit(cIdx, uIdx) {
       if (!confirm('確定刪除此單元？')) return;
       appData.categories[cIdx].units.splice(uIdx, 1);
@@ -1051,6 +1052,571 @@
       c.appendChild(t);
       setTimeout(() => t.remove(), 3500);
     }
+
+    // =====================================================================
+    //  全螢幕區塊式講義編輯器
+    //  - 區塊：文字段落 / 圖片 / YouTube 影片 / 連結按鈕區 / 重點提示框
+    //  - 可插入、複製、刪除，用 ▲▼ 或拖曳 ⠿ 把手調整順序
+    //  - 「學生畫面預覽」可在儲存前確認外觀；Ctrl+S 快速儲存
+    // =====================================================================
+    const RB = window.RuahBlocks;
+    let ed = null; // { cIdx, uIdx, subject, catTitle, draft, dirty, mode, insertMenuAt, dragFrom }
+
+    const ED_INPUT = 'w-full px-4 py-3 rounded-xl bg-white dark:bg-space-950 border border-slate-300 dark:border-slate-700 text-base focus:outline-none focus:ring-2 focus:ring-physics-500';
+    const ED_LABEL = 'block text-sm font-bold text-slate-600 dark:text-slate-300 mb-1.5';
+    const ED_HINT = 'text-xs text-slate-500 dark:text-slate-400 mt-1.5';
+    const ED_ICONBTN = 'w-9 h-9 rounded-lg flex items-center justify-center text-sm font-bold bg-white dark:bg-space-900 border border-slate-200 dark:border-slate-700 hover:border-physics-500 hover:text-physics-500 disabled:opacity-30 disabled:pointer-events-none transition';
+
+    function openUnitEditor(cIdx, uIdx) {
+      const cat = appData.categories[cIdx];
+      const src = uIdx >= 0 ? cat.units[uIdx] : null;
+      const draft = src ? {
+        id: src.id,
+        title: src.title || '',
+        summary: src.summary || '',
+        goalsText: (src.goals || []).join('\n'),
+        blocks: JSON.parse(JSON.stringify(RB.getBlocks(src)))
+      } : {
+        id: 'u-' + Date.now(), title: '', summary: '', goalsText: '',
+        blocks: [RB.newBlock('text')]
+      };
+      draft.blocks.forEach(b => { if (!b.id) b.id = RB.newId(); });
+      ed = { cIdx, uIdx, subject: cat.subject, catTitle: cat.title, draft, dirty: false, mode: 'edit', insertMenuAt: null, dragFrom: null };
+      document.getElementById('unit-editor').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      renderEditor();
+      document.getElementById('unit-editor').scrollTop = 0;
+    }
+
+    function closeUnitEditor() {
+      if (!ed) return;
+      if (ed.dirty && !confirm('這個單元有尚未儲存的變更，確定要離開嗎？（變更將會遺失）')) return;
+      ed = null;
+      document.getElementById('unit-editor').classList.add('hidden');
+      document.getElementById('unit-editor').innerHTML = '';
+      document.body.style.overflow = '';
+      renderDashboard();
+    }
+
+    function markDirty() {
+      if (!ed) return;
+      ed.dirty = true;
+      const el = document.getElementById('ed-dirty');
+      if (el) el.classList.remove('hidden');
+    }
+
+    function setEditorMode(mode) {
+      flushActiveEditable();
+      ed.mode = mode;
+      renderEditor();
+      document.getElementById('unit-editor').scrollTop = 0;
+    }
+
+    function renderEditor() {
+      if (!ed) return;
+      const root = document.getElementById('unit-editor');
+      const keepScroll = root.scrollTop;
+      const tab = (m, icon, label) => `
+        <button onclick="setEditorMode('${m}')" class="px-3 sm:px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-1.5 transition ${ed.mode === m ? 'bg-white dark:bg-space-950 shadow text-physics-600 dark:text-physics-400' : 'text-slate-500 hover:text-slate-800 dark:hover:text-white'}">
+          <i data-lucide="${icon}" class="w-4 h-4"></i>${label}
+        </button>`;
+      root.innerHTML = `
+        <div class="sticky top-0 z-20 bg-white/95 dark:bg-space-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <button onclick="closeUnitEditor()" class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-physics-500 text-sm font-bold flex items-center gap-1.5 shrink-0">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>返回
+              </button>
+              <div class="min-w-0">
+                <div class="text-xs text-slate-500 truncate">${escapeHTML(ed.catTitle)}</div>
+                <div class="font-extrabold flex items-center gap-2">
+                  <span>${ed.uIdx >= 0 ? '編輯單元講義' : '新增單元講義'}</span>
+                  <span id="ed-dirty" class="${ed.dirty ? '' : 'hidden'} px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-600 dark:text-amber-400">● 尚未儲存</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex rounded-xl bg-slate-100 dark:bg-space-800 p-1">
+                ${tab('edit', 'pencil', '編輯')}
+                ${tab('preview', 'eye', '學生畫面預覽')}
+              </div>
+              <button onclick="saveUnitEditor()" title="快速鍵 Ctrl+S" class="px-5 py-2.5 rounded-xl bg-earth-600 hover:bg-earth-500 text-white text-sm font-bold flex items-center gap-1.5 shadow">
+                <i data-lucide="cloud-upload" class="w-4 h-4"></i>儲存並同步
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="max-w-5xl mx-auto px-4 py-8 pb-32">
+          ${ed.mode === 'edit' ? editorBodyHTML() : editorPreviewHTML()}
+        </div>`;
+      if (ed.mode === 'edit') bindEditorEvents();
+      if (window.lucide) lucide.createIcons();
+      root.scrollTop = keepScroll;
+    }
+
+    function editorBodyHTML() {
+      const d = ed.draft;
+      return `
+        <section class="bg-white dark:bg-space-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 mb-8 space-y-5 shadow-sm">
+          <div>
+            <label class="${ED_LABEL}">單元標題 <span class="text-rose-500">*</span></label>
+            <input id="ed-title" value="${escapeHTML(d.title)}" oninput="edSet('title', this.value)" placeholder="例如：3. 物體的運動"
+              class="${ED_INPUT} text-xl font-extrabold" />
+          </div>
+          <div>
+            <label class="${ED_LABEL}">單元摘要（顯示在標題下方，一兩句話即可）</label>
+            <input value="${escapeHTML(d.summary)}" oninput="edSet('summary', this.value)" placeholder="例如：運動學圖形分析、牛頓三大運動定律…" class="${ED_INPUT}" />
+          </div>
+          <div>
+            <label class="${ED_LABEL}">學習目標（每行一項，可留空）</label>
+            <textarea rows="3" oninput="edSet('goalsText', this.value)" placeholder="例如：精準判讀 x-t、v-t 圖的斜率與面積意義" class="${ED_INPUT}">${escapeHTML(d.goalsText)}</textarea>
+          </div>
+        </section>
+
+        <div class="flex flex-wrap items-end justify-between gap-2 mb-2">
+          <h2 class="text-xl font-extrabold">講義內容區塊 <span class="text-slate-400 font-bold">(${d.blocks.length})</span></h2>
+          <span class="text-xs text-slate-500">按住 <b>⠿</b> 拖曳，或按 <b>▲ ▼</b> 調整順序；點「＋ 在此插入區塊」新增</span>
+        </div>
+        <div id="ed-blocks">
+          ${insertSlotHTML(0)}
+          ${d.blocks.map((b, i) => blockCardHTML(b, i) + insertSlotHTML(i + 1)).join('')}
+        </div>`;
+    }
+
+    function insertSlotHTML(pos) {
+      const open = ed.insertMenuAt === pos || ed.draft.blocks.length === 0;
+      if (open) {
+        return `
+          <div class="my-4 p-4 rounded-2xl border-2 border-dashed border-physics-500 bg-physics-500/5">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-sm font-extrabold">選擇要插入的區塊類型</span>
+              ${ed.draft.blocks.length ? `<button onclick="toggleInsertMenu(null)" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-500 hover:bg-slate-200 dark:hover:bg-space-800">取消</button>` : ''}
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              ${Object.entries(RB.BLOCK_TYPES).map(([k, t]) => `
+                <button onclick="insertBlock(${pos}, '${k}')" class="p-3 rounded-xl bg-white dark:bg-space-900 border-2 border-slate-200 dark:border-slate-700 hover:border-physics-500 hover:shadow text-left transition">
+                  <i data-lucide="${t.icon}" class="w-6 h-6 text-physics-500 mb-1.5"></i>
+                  <div class="text-sm font-extrabold">${t.label}</div>
+                  <div class="text-[11px] text-slate-500">${t.desc}</div>
+                </button>`).join('')}
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="group flex items-center gap-2 my-2.5">
+          <div class="flex-grow h-px bg-slate-300/60 dark:bg-slate-800 group-hover:bg-physics-500/60"></div>
+          <button onclick="toggleInsertMenu(${pos})" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-500 border border-dashed border-slate-300 dark:border-slate-700 hover:border-physics-500 hover:text-physics-500 bg-white dark:bg-space-900 transition">＋ 在此插入區塊</button>
+          <div class="flex-grow h-px bg-slate-300/60 dark:bg-slate-800 group-hover:bg-physics-500/60"></div>
+        </div>`;
+    }
+
+    function blockCardHTML(b, i) {
+      const t = RB.BLOCK_TYPES[b.type] || { label: b.type, icon: 'square' };
+      const n = ed.draft.blocks.length;
+      return `
+        <div class="ed-block bg-white dark:bg-space-900 rounded-2xl border-2 border-slate-200 dark:border-slate-800 shadow-sm transition" data-idx="${i}">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-space-950/60 rounded-t-2xl">
+            <div class="flex items-center gap-2">
+              <span draggable="true" class="ed-handle cursor-grab active:cursor-grabbing p-1.5 rounded-lg text-slate-400 hover:text-physics-500 hover:bg-physics-500/10" title="按住拖曳以調整順序"><i data-lucide="grip-vertical" class="w-5 h-5"></i></span>
+              <span class="w-8 h-8 rounded-lg bg-physics-500/15 text-physics-500 flex items-center justify-center"><i data-lucide="${t.icon}" class="w-4 h-4"></i></span>
+              <span class="text-base font-extrabold">${i + 1}. ${t.label}</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <button onclick="moveBlock(${i}, -1)" ${i === 0 ? 'disabled' : ''} class="${ED_ICONBTN}" title="上移">▲</button>
+              <button onclick="moveBlock(${i}, 1)" ${i === n - 1 ? 'disabled' : ''} class="${ED_ICONBTN}" title="下移">▼</button>
+              <button onclick="duplicateBlock(${i})" class="${ED_ICONBTN}" title="複製此區塊"><i data-lucide="copy" class="w-4 h-4"></i></button>
+              <button onclick="deleteBlock(${i})" class="${ED_ICONBTN} text-rose-500 hover:!border-rose-500 hover:!text-rose-500" title="刪除此區塊"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+          <div class="p-4 sm:p-5">${blockFieldsHTML(b, i)}</div>
+        </div>`;
+    }
+
+    function blockFieldsHTML(b, i) {
+      if (b.type === 'text') {
+        const tb = (cmd, arg, label, title) => `<button type="button" onmousedown="event.preventDefault()" onclick="edFormat(${i}, '${cmd}', '${arg}')" title="${title}"
+          class="px-3 py-1.5 rounded-lg text-sm font-bold bg-white dark:bg-space-900 border border-slate-200 dark:border-slate-700 hover:border-physics-500 hover:text-physics-500">${label}</button>`;
+        return `
+          <div class="flex flex-wrap gap-1.5 mb-3 p-1.5 rounded-xl bg-slate-100 dark:bg-space-950">
+            ${tb('formatBlock', 'h3', '大標題', '把這一行設成標題')}
+            ${tb('formatBlock', 'h4', '小標題', '把這一行設成小標題')}
+            ${tb('formatBlock', 'p', '內文', '把這一行設回一般內文')}
+            <span class="w-px bg-slate-300 dark:bg-slate-700 mx-1"></span>
+            ${tb('bold', '', '<b>B</b> 粗體', '粗體')}
+            ${tb('underline', '', '<u>U</u> 底線', '底線')}
+            ${tb('insertUnorderedList', '', '• 條列', '項目符號清單')}
+            ${tb('insertOrderedList', '', '1. 編號', '編號清單')}
+            <span class="w-px bg-slate-300 dark:bg-slate-700 mx-1"></span>
+            ${tb('link', '', '🔗 文字連結', '把選取的文字設成超連結')}
+            ${tb('removeFormat', '', '清除格式', '清除選取文字的粗體、底線等')}
+          </div>
+          <div class="rb-editable lecture-content ${ed.subject === 'earth' ? 'earth-lecture' : ''} min-h-[180px] p-4 sm:p-5 rounded-xl bg-slate-50 dark:bg-space-950 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-physics-500 text-base"
+            contenteditable="true" data-text-idx="${i}"
+            data-placeholder="在這裡輸入講義內容……可先選取文字，再按上方按鈕設定標題、粗體或條列。"
+            oninput="edTextInput(${i}, this)" onblur="edTextInput(${i}, this)" onpaste="edTextPaste(event, ${i}, this)">${RB.sanitizeHTML(b.html || '')}</div>
+          <p class="${ED_HINT}">提示：從 Word、Google 文件貼上時，會自動清除多餘的字型與顏色，只保留標題、粗體、條列等結構。</p>`;
+      }
+
+      if (b.type === 'image') {
+        return `
+          <label class="${ED_LABEL}">圖片網址</label>
+          <input value="${escapeHTML(b.url)}" oninput="edBlock(${i}, 'url', this.value); refreshMediaPreview(${i})" placeholder="https://…（可直接貼 Google 雲端硬碟或 GitHub 的圖片連結）" class="${ED_INPUT}" />
+          <p class="${ED_HINT}">Google 雲端硬碟的圖片請先在「共用」設為<b>「知道連結的任何人」可檢視</b>，系統會自動轉換成可顯示的網址。</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+            <div class="sm:col-span-2">
+              <label class="${ED_LABEL}">圖片說明（選填）</label>
+              <input value="${escapeHTML(b.caption)}" oninput="edBlock(${i}, 'caption', this.value); refreshMediaPreview(${i})" placeholder="例如：圖 3-1 v-t 圖與位移面積" class="${ED_INPUT}" />
+            </div>
+            <div>
+              <label class="${ED_LABEL}">顯示大小</label>
+              <select onchange="edBlock(${i}, 'size', this.value); refreshMediaPreview(${i})" class="${ED_INPUT}">
+                ${Object.entries(RB.IMAGE_SIZES).map(([k, v]) => `<option value="${k}" ${(b.size || 'large') === k ? 'selected' : ''}>${v.label}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div id="ed-prev-${i}" class="mt-4">${mediaPreviewHTML(b)}</div>`;
+      }
+
+      if (b.type === 'video') {
+        return `
+          <label class="${ED_LABEL}">YouTube 影片網址</label>
+          <input value="${escapeHTML(b.url)}" oninput="edBlock(${i}, 'url', this.value); refreshMediaPreview(${i})" placeholder="https://www.youtube.com/watch?v=… 或 https://youtu.be/…" class="${ED_INPUT}" />
+          <p class="${ED_HINT}">直接複製瀏覽器網址列或 YouTube「分享」的連結即可；若網址含 <code>t=90</code> 會從第 90 秒開始播放。</p>
+          <div class="mt-4">
+            <label class="${ED_LABEL}">影片說明（選填）</label>
+            <input value="${escapeHTML(b.caption)}" oninput="edBlock(${i}, 'caption', this.value)" placeholder="例如：光電效應實驗示範（約 6 分鐘）" class="${ED_INPUT}" />
+          </div>
+          <div id="ed-prev-${i}" class="mt-4">${mediaPreviewHTML(b)}</div>`;
+      }
+
+      if (b.type === 'links') {
+        const links = b.links || [];
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+            <div class="sm:col-span-2">
+              <label class="${ED_LABEL}">區塊標題（學生會看到，可留空）</label>
+              <input value="${escapeHTML(b.title)}" oninput="edBlock(${i}, 'title', this.value)" placeholder="例如：本章程式碼與延伸資源" class="${ED_INPUT}" />
+            </div>
+            <div>
+              <label class="${ED_LABEL}">按鈕排列</label>
+              <select onchange="edBlock(${i}, 'layout', this.value)" class="${ED_INPUT}">
+                <option value="grid" ${b.layout !== 'list' ? 'selected' : ''}>兩欄大按鈕</option>
+                <option value="list" ${b.layout === 'list' ? 'selected' : ''}>單欄清單</option>
+              </select>
+            </div>
+          </div>
+          <div class="space-y-3">
+            ${links.map((l, j) => {
+              const meta = RB.linkMeta(l.url);
+              return `
+                <div class="p-3 sm:p-4 rounded-xl bg-slate-50 dark:bg-space-950 border border-slate-200 dark:border-slate-800">
+                  <div class="flex items-center gap-2 mb-2.5">
+                    <span id="ed-link-icon-${i}-${j}" class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${meta.chip}"><i data-lucide="${meta.icon}" class="w-5 h-5"></i></span>
+                    <span class="text-sm font-extrabold">連結 ${j + 1}</span>
+                    <span id="ed-link-tag-${i}-${j}" class="text-xs text-slate-400">${l.url ? escapeHTML(meta.tag) : '（貼上網址後自動辨識圖示）'}</span>
+                    <span class="ml-auto flex gap-1">
+                      <button onclick="moveLink(${i}, ${j}, -1)" ${j === 0 ? 'disabled' : ''} class="${ED_ICONBTN} !w-8 !h-8" title="上移">▲</button>
+                      <button onclick="moveLink(${i}, ${j}, 1)" ${j === links.length - 1 ? 'disabled' : ''} class="${ED_ICONBTN} !w-8 !h-8" title="下移">▼</button>
+                      <button onclick="deleteLink(${i}, ${j})" class="${ED_ICONBTN} !w-8 !h-8 text-rose-500" title="刪除此連結"><i data-lucide="x" class="w-4 h-4"></i></button>
+                    </span>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                    <input id="ed-link-label-${i}-${j}" value="${escapeHTML(l.label)}" oninput="edLink(${i}, ${j}, 'label', this.value)" placeholder="按鈕文字（例如：第 3 章範例程式 GitHub）" class="${ED_INPUT}" />
+                    <input value="${escapeHTML(l.url)}" oninput="edLink(${i}, ${j}, 'url', this.value); refreshLinkIcon(${i}, ${j})" onblur="edLinkUrlBlur(${i}, ${j}, this)" placeholder="網址（例如：https://github.com/…）" class="${ED_INPUT} font-mono text-sm" />
+                  </div>
+                  <input value="${escapeHTML(l.note)}" oninput="edLink(${i}, ${j}, 'note', this.value)" placeholder="補充說明（選填，例如：課前請先下載）" class="${ED_INPUT} mt-2 text-sm" />
+                </div>`;
+            }).join('')}
+          </div>
+          <button onclick="addLink(${i})" class="mt-3 w-full py-3 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-physics-500 text-sm font-bold text-slate-500 hover:text-physics-500">＋ 新增一個連結</button>`;
+      }
+
+      if (b.type === 'callout') {
+        const cur = b.style || 'note';
+        return `
+          <label class="${ED_LABEL}">提示框樣式</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
+            ${Object.entries(RB.CALLOUT_STYLES).map(([k, st]) => `
+              <button onclick="edBlock(${i}, 'style', '${k}'); renderEditor();" class="p-3 rounded-xl border-2 text-sm font-bold flex items-center gap-2 transition ${cur === k ? 'border-physics-500 ring-2 ring-physics-500/40 ' + st.box : 'border-slate-200 dark:border-slate-700 hover:border-slate-400 opacity-70 hover:opacity-100'}">
+                <i data-lucide="${st.icon}" class="w-4 h-4 ${cur === k ? st.title : ''}"></i>${st.label}${cur === k ? '<span class="ml-auto text-physics-500">✓</span>' : ''}
+              </button>`).join('')}
+          </div>
+          <label class="${ED_LABEL}">標題（可留空，預設為「${RB.CALLOUT_STYLES[cur].label}」）</label>
+          <input value="${escapeHTML(b.title)}" oninput="edBlock(${i}, 'title', this.value)" placeholder="${RB.CALLOUT_STYLES[cur].label}" class="${ED_INPUT}" />
+          <label class="${ED_LABEL} mt-4">內容（可按 Enter 換行）</label>
+          <textarea rows="4" oninput="edBlock(${i}, 'text', this.value)" placeholder="${cur === 'formula' ? '例如：v = v₀ + at  |  Δx = v₀t + ½at²' : '例如：作用力與反作用力作用在不同物體上，不能互相抵銷！'}" class="${ED_INPUT} ${cur === 'formula' ? 'font-mono' : ''}">${escapeHTML(b.text)}</textarea>`;
+      }
+      return '<p class="text-sm text-slate-500">未知的區塊類型</p>';
+    }
+
+    function mediaPreviewHTML(b) {
+      if (!b.url || !b.url.trim()) {
+        return `<div class="p-6 rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 text-center text-sm text-slate-400">貼上網址後，這裡會即時預覽</div>`;
+      }
+      if (b.type === 'video' && !RB.youtubeId(b.url)) {
+        return `<div class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-sm font-bold text-rose-500">⚠ 無法辨識這個 YouTube 網址，請確認是 youtube.com/watch?v=… 或 youtu.be/… 的格式。</div>`;
+      }
+      if (b.type === 'image' && !RB.imageSrc(b.url)) {
+        return `<div class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-sm font-bold text-rose-500">⚠ 網址格式不正確，請以 https:// 開頭。</div>`;
+      }
+      return `<div class="p-3 rounded-xl bg-slate-50 dark:bg-space-950 border border-slate-200 dark:border-slate-800"><div class="text-[11px] font-bold text-slate-400 mb-2">預覽</div>${RB.renderBlock(b, { subject: ed.subject })}</div>`;
+    }
+
+    function editorPreviewHTML() {
+      const d = ed.draft;
+      const isPhysics = ed.subject === 'physics';
+      const unit = { title: d.title, summary: d.summary, goals: d.goalsText.split('\n'), blocks: d.blocks };
+      return `
+        <div class="mb-5 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-sm font-bold text-amber-700 dark:text-amber-300 flex items-center gap-2">
+          <i data-lucide="eye" class="w-4 h-4"></i>這是學生看到的樣子（包含尚未儲存的變更）。確認無誤後請按右上角「儲存並同步」。
+        </div>
+        <article class="bg-white dark:bg-space-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
+          <div class="p-6 sm:p-10 bg-gradient-to-r ${isPhysics ? 'from-slate-900 to-indigo-950' : 'from-slate-900 to-emerald-950'} text-white">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10">${escapeHTML(ed.catTitle)}</span>
+            <h1 class="text-2xl sm:text-4xl font-black mt-3 mb-2">${escapeHTML(d.title || '（尚未輸入單元標題）')}</h1>
+            <p class="text-slate-300 text-sm sm:text-base">${escapeHTML(d.summary)}</p>
+          </div>
+          <div class="p-6 sm:p-10 text-slate-800 dark:text-slate-100">${RB.renderUnitBody(unit, ed.subject)}</div>
+        </article>`;
+    }
+
+    // ---------- 欄位更新（不重新繪製，避免輸入中斷） ----------
+    function edSet(key, val) { ed.draft[key] = val; markDirty(); }
+    function edBlock(i, key, val) { ed.draft.blocks[i][key] = val; markDirty(); }
+    function edLink(i, j, key, val) { ed.draft.blocks[i].links[j][key] = val; markDirty(); }
+
+    function edTextInput(i, el) {
+      if (!ed || !ed.draft.blocks[i]) return;
+      const html = el.innerHTML;
+      if (ed.draft.blocks[i].html !== html) { ed.draft.blocks[i].html = html; markDirty(); }
+    }
+    function flushActiveEditable() {
+      const a = document.activeElement;
+      if (a && a.dataset && a.dataset.textIdx !== undefined) edTextInput(+a.dataset.textIdx, a);
+    }
+    function edTextPaste(e, i, el) {
+      const cd = e.clipboardData || window.clipboardData;
+      if (!cd) return;
+      e.preventDefault();
+      const html = cd.getData('text/html');
+      if (html) {
+        document.execCommand('insertHTML', false, RB.sanitizeHTML(html));
+      } else {
+        const text = cd.getData('text/plain') || '';
+        const paragraphs = text.split(/\r?\n/).map(line => escapeHTML(line)).join('<br>');
+        document.execCommand('insertHTML', false, paragraphs);
+      }
+      edTextInput(i, el);
+    }
+    function edFormat(i, cmd, arg) {
+      const el = document.querySelector(`[data-text-idx="${i}"]`);
+      if (!el) return;
+      if (document.activeElement !== el) el.focus();
+      if (cmd === 'link') {
+        const sel = window.getSelection();
+        const range = sel.rangeCount ? sel.getRangeAt(0).cloneRange() : null;
+        if (!range || range.collapsed) { showToast('請先用滑鼠選取要設成連結的文字', 'error'); return; }
+        const input = prompt('請輸入連結網址（例如 https://github.com/...）');
+        if (!input) return;
+        const url = RB.normalizeUrl(input);
+        if (!RB.isSafeUrl(url)) { showToast('網址格式不正確，請以 https:// 開頭', 'error'); return; }
+        el.focus();
+        sel.removeAllRanges(); sel.addRange(range);
+        document.execCommand('createLink', false, url);
+      } else if (cmd === 'formatBlock') {
+        document.execCommand('formatBlock', false, '<' + arg + '>');
+      } else {
+        if (cmd === 'insertUnorderedList' || cmd === 'insertOrderedList') {
+          // 標題行要先轉回內文，避免清單被包在標題裡
+          const sel = window.getSelection();
+          const node = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
+          if (node && node.closest('h2, h3, h4') && el.contains(node)) document.execCommand('formatBlock', false, '<div>');
+        }
+        document.execCommand(cmd, false, null);
+      }
+      edTextInput(i, el);
+    }
+
+    function refreshMediaPreview(i) {
+      const box = document.getElementById(`ed-prev-${i}`);
+      if (box) { box.innerHTML = mediaPreviewHTML(ed.draft.blocks[i]); if (window.lucide) lucide.createIcons(); }
+    }
+    function refreshLinkIcon(i, j) {
+      const l = ed.draft.blocks[i].links[j];
+      const meta = RB.linkMeta(l.url);
+      const icon = document.getElementById(`ed-link-icon-${i}-${j}`);
+      const tag = document.getElementById(`ed-link-tag-${i}-${j}`);
+      if (icon) {
+        icon.className = `w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${meta.chip}`;
+        icon.innerHTML = `<i data-lucide="${meta.icon}" class="w-5 h-5"></i>`;
+        if (window.lucide) lucide.createIcons();
+      }
+      if (tag) tag.textContent = l.url ? meta.tag : '（貼上網址後自動辨識圖示）';
+    }
+    function edLinkUrlBlur(i, j, input) {
+      const l = ed.draft.blocks[i].links[j];
+      const fixed = RB.normalizeUrl(l.url);
+      if (fixed !== l.url) { l.url = fixed; input.value = fixed; refreshLinkIcon(i, j); markDirty(); }
+      const lab = document.getElementById(`ed-link-label-${i}-${j}`);
+      if (lab && fixed && RB.isSafeUrl(fixed)) lab.placeholder = `按鈕文字（留空將顯示「${RB.linkMeta(fixed).tag} 連結」）`;
+    }
+
+    // ---------- 結構變更（需要重新繪製） ----------
+    function toggleInsertMenu(pos) { flushActiveEditable(); ed.insertMenuAt = pos; renderEditor(); }
+
+    function insertBlock(pos, type) {
+      flushActiveEditable();
+      ed.draft.blocks.splice(pos, 0, RB.newBlock(type));
+      ed.insertMenuAt = null;
+      markDirty();
+      renderEditor();
+      const card = document.querySelector(`.ed-block[data-idx="${pos}"]`);
+      if (card) {
+        card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        card.classList.add('ring-4', 'ring-physics-500/40');
+        setTimeout(() => card.classList.remove('ring-4', 'ring-physics-500/40'), 1200);
+        const first = card.querySelector('[contenteditable], input, textarea');
+        if (first) setTimeout(() => first.focus({ preventScroll: true }), 300);
+      }
+    }
+    function moveBlock(i, dir) {
+      flushActiveEditable();
+      const to = i + dir, arr = ed.draft.blocks;
+      if (to < 0 || to >= arr.length) return;
+      [arr[i], arr[to]] = [arr[to], arr[i]];
+      markDirty(); renderEditor();
+    }
+    function duplicateBlock(i) {
+      flushActiveEditable();
+      const copy = JSON.parse(JSON.stringify(ed.draft.blocks[i]));
+      copy.id = RB.newId();
+      ed.draft.blocks.splice(i + 1, 0, copy);
+      markDirty(); renderEditor();
+    }
+    function deleteBlock(i) {
+      flushActiveEditable();
+      const t = RB.BLOCK_TYPES[ed.draft.blocks[i].type];
+      if (!confirm(`確定刪除第 ${i + 1} 個區塊「${t ? t.label : ''}」嗎？`)) return;
+      ed.draft.blocks.splice(i, 1);
+      markDirty(); renderEditor();
+    }
+    function addLink(i) {
+      ed.draft.blocks[i].links = ed.draft.blocks[i].links || [];
+      ed.draft.blocks[i].links.push({ label: '', url: '', note: '' });
+      markDirty(); renderEditor();
+      const j = ed.draft.blocks[i].links.length - 1;
+      const lab = document.getElementById(`ed-link-label-${i}-${j}`);
+      if (lab) lab.focus();
+    }
+    function moveLink(i, j, dir) {
+      const arr = ed.draft.blocks[i].links, to = j + dir;
+      if (to < 0 || to >= arr.length) return;
+      [arr[j], arr[to]] = [arr[to], arr[j]];
+      markDirty(); renderEditor();
+    }
+    function deleteLink(i, j) {
+      const l = ed.draft.blocks[i].links[j];
+      if ((l.label || l.url) && !confirm(`確定刪除「${l.label || l.url}」這個連結嗎？`)) return;
+      ed.draft.blocks[i].links.splice(j, 1);
+      markDirty(); renderEditor();
+    }
+
+    // ---------- 拖曳排序 ----------
+    function bindEditorEvents() {
+      document.querySelectorAll('#ed-blocks .ed-block').forEach(card => {
+        const handle = card.querySelector('.ed-handle');
+        handle.addEventListener('dragstart', e => {
+          flushActiveEditable();
+          ed.dragFrom = +card.dataset.idx;
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', 'ruah-block');
+          try { e.dataTransfer.setDragImage(card, 24, 24); } catch (err) {}
+          setTimeout(() => card.classList.add('opacity-40'), 0);
+        });
+        handle.addEventListener('dragend', () => {
+          card.classList.remove('opacity-40');
+          ed && (ed.dragFrom = null);
+          document.querySelectorAll('.rb-drag-over').forEach(x => x.classList.remove('rb-drag-over'));
+        });
+        card.addEventListener('dragover', e => {
+          if (!ed || ed.dragFrom === null) return;
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'move';
+          card.classList.add('rb-drag-over');
+        });
+        card.addEventListener('dragleave', e => {
+          if (!card.contains(e.relatedTarget)) card.classList.remove('rb-drag-over');
+        });
+        card.addEventListener('drop', e => {
+          if (!ed || ed.dragFrom === null) return;
+          e.preventDefault();
+          const from = ed.dragFrom, to = +card.dataset.idx;
+          ed.dragFrom = null;
+          if (from === to) { renderEditor(); return; }
+          const [b] = ed.draft.blocks.splice(from, 1);
+          ed.draft.blocks.splice(to, 0, b);
+          markDirty(); renderEditor();
+          showToast(`已將區塊移到第 ${to + 1} 個位置`, 'info');
+        });
+      });
+    }
+
+    // ---------- 儲存 ----------
+    async function saveUnitEditor() {
+      if (!ed) return;
+      flushActiveEditable();
+      const d = ed.draft;
+      if (!d.title.trim()) {
+        showToast('請先輸入單元標題', 'error');
+        if (ed.mode !== 'edit') setEditorMode('edit');
+        const t = document.getElementById('ed-title'); if (t) t.focus();
+        return;
+      }
+      for (let i = 0; i < d.blocks.length; i++) {
+        const b = d.blocks[i];
+        if (b.type === 'links') {
+          b.links = (b.links || []).filter(l => (l.label || '').trim() || (l.url || '').trim());
+          for (let j = 0; j < b.links.length; j++) {
+            const l = b.links[j];
+            l.url = RB.normalizeUrl(l.url);
+            if (!RB.isSafeUrl(l.url)) {
+              if (ed.mode !== 'edit') ed.mode = 'edit';
+              renderEditor();
+              showToast(`第 ${i + 1} 個區塊的「連結 ${j + 1}」網址不正確，請以 https:// 開頭`, 'error');
+              return;
+            }
+            if (!(l.label || '').trim()) l.label = RB.linkMeta(l.url).tag + ' 連結';
+          }
+        }
+        if (b.type === 'video' && (b.url || '').trim() && !RB.youtubeId(b.url)) {
+          showToast(`第 ${i + 1} 個區塊的 YouTube 網址無法辨識`, 'error');
+          return;
+        }
+      }
+      const unit = {
+        id: d.id,
+        title: d.title.trim(),
+        summary: d.summary.trim(),
+        goals: d.goalsText.split('\n').map(s => s.trim()).filter(Boolean),
+        blocks: d.blocks.map(b => b.type === 'text' ? Object.assign({}, b, { html: RB.sanitizeHTML(b.html || '') }) : b)
+      };
+      const cat = appData.categories[ed.cIdx];
+      if (ed.uIdx >= 0) cat.units[ed.uIdx] = unit;
+      else { cat.units.push(unit); ed.uIdx = cat.units.length - 1; }
+      renderDashboard();
+      const ok = await saveAllToCloud();
+      if (!ed) return;
+      if (ok) { ed.dirty = false; }
+      renderEditor();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (!ed) return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveUnitEditor(); }
+    });
+    window.addEventListener('beforeunload', e => {
+      if (ed && ed.dirty) { e.preventDefault(); e.returnValue = ''; }
+    });
 
     window.addEventListener('DOMContentLoaded', loadCloudData);
   </script>

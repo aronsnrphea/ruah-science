@@ -10,6 +10,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="config.js"></script>
+  <script src="ruah-blocks.js?v=20261205"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -859,10 +860,10 @@
       const q = searchQuery.trim().toLowerCase();
       const filteredCategories = appData.categories.map(cat => {
         if (!q) return cat;
-        const catMatch = cat.title.toLowerCase().includes(q) || cat.description.toLowerCase().includes(q);
+        const catMatch = (cat.title || '').toLowerCase().includes(q) || (cat.description || '').toLowerCase().includes(q);
         const unitMatches = cat.units.filter(u =>
-          u.title.toLowerCase().includes(q) || u.summary.toLowerCase().includes(q) ||
-          (u.formula && u.formula.toLowerCase().includes(q)) || (u.content && u.content.toLowerCase().includes(q))
+          (u.title || '').toLowerCase().includes(q) || (u.summary || '').toLowerCase().includes(q) ||
+          RuahBlocks.blocksToText(RuahBlocks.getBlocks(u)).toLowerCase().includes(q)
         );
         if (catMatch) return cat;
         return unitMatches.length > 0 ? { ...cat, units: unitMatches } : null;
@@ -1171,24 +1172,7 @@
               <p class="text-slate-300 text-sm sm:text-base">${escapeHTML(unit.summary)}</p>
             </div>
             <div class="p-6 sm:p-10 space-y-8">
-              ${unit.goals && unit.goals.length ? `
-                <div class="p-5 rounded-2xl bg-physics-500/5 border border-physics-500/20">
-                  <h2 class="text-base font-extrabold mb-3">本單元學習目標</h2>
-                  <ul class="space-y-2 text-sm">${unit.goals.map(g => `<li>✓ ${escapeHTML(g)}</li>`).join('')}</ul>
-                </div>` : ''}
-              ${unit.formula ? `
-                <div class="p-5 rounded-2xl bg-slate-900 text-cyan-300 border border-slate-700">
-                  <div class="text-xs font-bold text-slate-400 mb-1">核心公式與定律速覽</div>
-                  <div class="formula-box text-base sm:text-lg font-bold overflow-x-auto">${escapeHTML(unit.formula)}</div>
-                </div>` : ''}
-              <div class="lecture-content ${isPhysics ? '' : 'earth-lecture'} text-base">${unit.content}</div>
-              ${unit.resources && unit.resources.length ? `
-                <div class="pt-6 border-t border-slate-200 dark:border-slate-800">
-                  <h3 class="text-base font-extrabold mb-3">互動實驗與延伸資源</h3>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    ${unit.resources.map(r => `<a href="${escapeHTML(r.url)}" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-slate-50 dark:bg-space-950 border border-slate-200 dark:border-slate-800 hover:border-earth-500 font-bold text-sm flex justify-between"><span>${escapeHTML(r.label)}</span><span>↗</span></a>`).join('')}
-                  </div>
-                </div>` : ''}
+              ${RuahBlocks.renderUnitBody(unit, cat.subject)}
               <div class="pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div class="text-xs text-slate-500">完成學習後可標記進度（儲存於本機瀏覽器）</div>
                 <button onclick="toggleUnitCompleted('${unit.id}')" class="px-5 py-3 rounded-xl text-sm font-bold ${isDone ? 'bg-earth-600 text-white' : 'border-2 border-earth-500 text-earth-500'}">
